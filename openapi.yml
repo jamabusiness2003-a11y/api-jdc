@@ -46,7 +46,7 @@ paths:
           description: Carte crée avec succès
   /cartes/{carteId}:
     parameters:
-      - $ref: "#/components/parameters/carteID"
+      - $ref: "#/components/parameters/CarteId"
     get:
       tags:
         - Cartes
@@ -57,3 +57,15 @@ paths:
           description: Carte retourné avec succès
         "404":
           description: Carte introuvable
+
+components:
+  parameters:
+    CarteId:
+      name: carteId
+      in: path
+      required: true
+      description: Identifiant unique d'une carte
+      schema:
+        type: integer
+        format: int64
+        example: 123
