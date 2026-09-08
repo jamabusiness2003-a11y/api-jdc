@@ -68,9 +68,8 @@ components:
       required: false
       description: Nom de l'item de la collection
       schema:
-        type: integer
-        format: int64
-        example: 123
+        type: string
+        minLength: 1
     CarteId:
       name: carteId
       in: path
