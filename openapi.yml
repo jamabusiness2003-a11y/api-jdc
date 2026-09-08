@@ -67,10 +67,9 @@ components:
       in: query
       required: false
       description: Nom de l'item de la collection
-      shcema:
-        type: String
-        format: str
-        example: "Abc"
+      type: String
+      format: str
+      example: "Abc"
     CarteId:
       name: carteId
       in: path
