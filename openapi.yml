@@ -10,3 +10,18 @@ info:
     de cartes. Ces paquets sont ensuite 
     validé selon une collection de 
     restrictions.
+  servers: http://localhost:3000
+  description: Environnement de développement
+
+tags:
+  - name: Cartes
+    description: Collection des cartes du jeu
+
+  - name: Utilisateurs
+    description: Collection des utilisateurs
+
+  - name: Paquets
+    description: Collection des paquets des utilisateurs
+
+  - name: Restrictions
+    description: Collection des restrictions sur les cartes en tournoi
