@@ -25,3 +25,15 @@ tags:
 
   - name: Restrictions
     description: Collection des restrictions sur les cartes en tournoi
+
+paths:
+  /cartes:
+    get:
+      tags: 
+        - Cartes
+      summary: Obtenir la liste des cartes
+      operationId: obtenirCartes
+      responses:
+        "200":
+          description: Liste des cartes retournée avec succès
+          
