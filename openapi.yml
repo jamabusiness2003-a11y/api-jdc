@@ -29,9 +29,18 @@ tags:
 paths:
   /cartes:
     get:
-      tags: Cartes
+      tags: 
+        - Cartes
       summary: Obtenir la liste des cartes
       operationId: obtenirCartes
       responses:
         "200":
           description: Liste des cartes retournée avec succès
+    post:
+      tags:
+        - Cartes
+      summary: Ajouter une carte
+      operationId: ajouterCarte
+      responses:
+        "201":
+          description: Carte crée avec succès
