@@ -1,0 +1,12 @@
+openapi: 3.2.0
+
+info:
+  title: API Jeu de cartes
+  version: 0.0.1
+  description: >
+    API REST permettant de chercher les 
+    cartes d'un jeu, aux utilisateurs, de 
+    gérer, produire et suprimmer leurs paquets
+    de cartes. Ces paquets sont ensuite 
+    validé selon une collection de 
+    restrictions.
