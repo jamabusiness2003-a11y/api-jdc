@@ -21,7 +21,7 @@ tags:
     description: Collection des utilisateurs
 
   - name: Paquets
-    description: Collection des paquets des utilisateurs
+    description: Collection des paquets de cartes des utilisateurs
 
   - name: Restrictions
     description: Collection des restrictions sur les cartes en tournoi
