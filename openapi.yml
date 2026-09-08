@@ -28,6 +28,8 @@ tags:
 
 paths:
   /cartes:
+    parameters:
+      - $ref: "#/components/parameters/Nom"
     get:
       tags: 
         - Cartes
@@ -60,6 +62,15 @@ paths:
 
 components:
   parameters:
+    Nom:
+      name: nom
+      in: query
+      required: false
+      description: Nom de l'item de la collection
+      shcema:
+        type: String
+        format: str
+        example: "Abc"
     CarteId:
       name: carteId
       in: path
