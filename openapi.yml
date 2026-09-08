@@ -44,3 +44,16 @@ paths:
       responses:
         "201":
           description: Carte crée avec succès
+  /cartes/{carteId}:
+    parameters:
+      - $ref: "#/components/parameters/carteID"
+    get:
+      tags:
+        - Cartes
+      summary: Obtenir une carte
+      operationId: obtenirCarte
+      responses:
+        "200":
+          description: Carte retourné avec succès
+        "404":
+          description: Carte introuvable
