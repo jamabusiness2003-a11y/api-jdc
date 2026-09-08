@@ -67,9 +67,6 @@ components:
       in: query
       required: false
       description: Nom de l'item de la collection
-      type: String
-      format: str
-      example: "Abc"
     CarteId:
       name: carteId
       in: path
