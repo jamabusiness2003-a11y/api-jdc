@@ -29,7 +29,15 @@ tags:
 paths:
   /cartes:
     parameters:
+      - $ref: "#/components/parameters/IdCarte"
       - $ref: "#/components/parameters/Nom"
+      - $ref: "#/components/parameters/Type"
+      - $ref: "#/components/parameters/CodeIdentifiant"
+      - $ref: "#/components/parameters/Rarete"
+      - $ref: "#/components/parameters/Cout"
+      - $ref: "#/components/parameters/Puissance"
+      - $ref: "#/components/parameters/MotsClefs"
+      - $ref: "#/components/parameters/TexteEffet"
     get:
       tags: 
         - Cartes
@@ -62,6 +70,14 @@ paths:
 
 components:
   parameters:
+    IdCarte:
+      name: carte_id
+      in: query
+      description: Identifiant unique d'une carte
+      schema:
+        type: integer
+        format: int64
+      example: 1
     Nom:
       name: nom
       in: query
@@ -70,7 +86,70 @@ components:
       schema:
         type: string
         minLength: 1
-      example: Abc
+      example: Gobelin Fantassin
+    Type:
+      name: type
+      in: query
+      required: false
+      description: Type de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Invoquation / Sort / Relique
+    CodeIdentifiant:
+      name: code_identifiant
+      in: query
+      required: false
+      description: Code identifiant de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: EXT01-098
+    Rarete:
+      name: rarete
+      in: query
+      required: false
+      description: Rareté de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: C / U / R / SR / EX
+    Cout:
+      name: cout
+      in: query
+      required: false
+      description: Coût pour jouer l'item de la collection
+      schema:
+        type: integer
+        format: uint8
+      example: 3
+    Puissance:
+      name: puissance
+      in: query
+      required: false
+      description: Puissance de l'item de la collection
+      schema:
+        type: string
+        minLength: 0
+      example: 9000
+    MotsClefs:
+      name: mots_clefs
+      in: query
+      required: false
+      description: Mot(s) clef(s) de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Camouflé
+    TexteEffet:
+      name: texte_effet
+      in: query
+      required: false
+      description: Texte à effet de l'item de la collection
+      schema:
+        type: string
+        minLength: 0
+      example: Lorsque jouée, pige 2 carte.
     CarteId:
       name: carteId
       in: path
