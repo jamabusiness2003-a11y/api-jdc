@@ -9,3 +9,22 @@ Le service permet aux utilisateurs de **rechercher des cartes, consulter leurs i
 L'API permet notamment de rechercher et de récupérer les informations associé aux cartes. Elle a pour objectif de fournir aux joueurs une interface simple et accessible pour **consulter, gérer et expérimenter avec les cartes et leurs paquets.**
 
 Ce projet met en pratique les principles du développement d'un API REST, notamment la création d'endpoints, la gestion des requêtes, la manipulation de données et la validation des règles métier. Les données sont retournées dans un format structuré afin de pouvoir être facilement utilisées par différents applications clients, comme une application web ou mobile.
+
+## Fonctionnement du service:
+
+Le système doit notamment permettre de gérer:
+
+-User(admins/joueurs)
+-Liste de cartes
+-Liste des decks
+-Banlist/forbidden/restriction
+
+Les utilisateurs du service sont majoritairement des joueurs sans besoin d'abonnement. Il y a aussi des utilisateurs qui seront des administrateurs pour gérer des problèmes techniques ou des attaques de piratages.
+
+L'application te laisse en tout le temps de créer, de modifier et d'enlever un deck de cartes. Elle doit maintenir à jour sur les cartes qui seront dans la liste de restriction et la limite d'une quantité de chaque copie de cartes pendant la création d'un des decks. Lorsque le deck sera créé, le joueur peut le sauvegarder dans son compte pour le modifier plus tard.
+
+## Écosystème:
+
+## Compatibilié:
+
+## Développement du projet:
