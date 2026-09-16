@@ -1,0 +1,90 @@
+@startuml
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+
+skinparam actor {
+    BackgroundColor #F4EAF4
+    BorderColor #222222
+}
+
+skinparam component {
+    BackgroundColor #E8F4FC
+    BorderColor #245B87
+}
+
+skinparam rectangle {
+    BackgroundColor #F2E8FA
+    BorderColor #6A3286
+}
+
+
+package "Utilisateurs finaux\n(Humains qui utilisent le service)" {
+    
+    actor "Visiteur public" as Visiteur
+    actor "Membre technicien" as Membre
+    actor "Administrateur" as Admin
+    actor "Joueur public" as Joueur
+    
+    ' Force les acteurs sur une même rangée
+    Visiteur -[hidden]right- Membre
+    Membre -[hidden]right- Admin
+    Admin -[hidden]right- Joueur
+}
+
+package "Utilisateurs systèmes\n"{
+    
+    component "Consultation du site web" as Web
+    component "Connexion de compte?" as Login
+    component "Application système de support" as Assistance_incidents
+    component "Application système admin" as Application_admin
+    component "Contrôle de compte et de decks" as Controle
+    component "Création de decks" as Decks
+    
+    Web -[hidden]right- Login
+    Login -[hidden]right- Assistance_incidents
+    Assistance_incidents -[hidden]right- Application_admin
+    
+}
+
+rectangle "**API de JDC**\n\nAPI REST" as API
+
+note right of API
+    Gère notamment:
+    * liste de cartes
+    * liste de deck de cartes
+    * liste de restrictions
+    * utilisateurs
+end note
+
+'relier les acteurs avec les systèmes
+
+Visiteur -- Web
+
+Membre -- Login
+Membre -- Assistance_incidents
+Membre -- Controle
+
+Admin -- Login
+Admin -- Application_admin
+Admin -- Controle
+Admin -- Decks
+
+Joueur -- Web
+Joueur -- Login
+Joueur -- Decks
+
+'relier les systèmes à l'API
+
+API -- Web
+API -- Login
+API -- Assistance_incidents
+API -- Controle
+API -- Application_admin
+API -- Decks
+
+@enduml

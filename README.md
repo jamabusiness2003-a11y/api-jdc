@@ -25,6 +25,12 @@ L'application te laisse en tout le temps de créer, de modifier et d'enlever un 
 
 ## Écosystème:
 
+```plantuml
+@startuml
+::include{file=documentation/diagrammes/écosystème.puml}
+@enduml
+```
+
 ## Compatibilié:
 
 ## Développement du projet:
