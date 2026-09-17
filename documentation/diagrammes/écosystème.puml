@@ -48,9 +48,9 @@ package "Utilisateurs systèmes\n"{
     
     component "Site Web public\n\n(Consultation du site web)" as Web
     component "Connexion de compte?" as Login
-    component "Application système de supportn\n(Gestion de bugs et d'incidents)" as Assistance_incidents
-    component "Application système adminn\n(Gestion sur les fonctionnalités de l'application)" as Application_admin
-    component "Contrôle de compten\n(Gestion des listes de comptes)" as Controle
+    component "Application système de supportn\n\n(Gestion de bugs et d'incidents)" as Assistance_incidents
+    component "Application système adminn\n\n(Gestion sur les fonctionnalités de l'application)" as Application_admin
+    component "Contrôle de compten\n\n(Gestion des listes de comptes)" as Controle
     component "Création de decks?" as Deck
     
     Web -[hidden]right- Login
