@@ -51,7 +51,7 @@ package "Utilisateurs systèmes\n"{
     
 }
 
-rectangle "**API de JDC**\n\nAPI REST" as API
+package "**API de JDC**\n\nAPI REST" as API{}
 
 note right of API
     Gère notamment:

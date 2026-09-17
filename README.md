@@ -14,16 +14,18 @@ Ce projet met en pratique les principles du développement d'un API REST, notamm
 
 Le système doit notamment permettre de gérer:
 
--User(admins/joueurs)
--Liste de cartes
--Liste des decks
--Banlist/forbidden/restriction
+*-User(admins/joueurs)
+*-Liste de cartes
+*-Liste des decks
+*-Banlist/forbidden/restriction
 
 Les utilisateurs du service sont majoritairement des joueurs sans besoin d'abonnement. Il y a aussi des utilisateurs qui seront des administrateurs pour gérer des problèmes techniques ou des attaques de piratages.
 
 L'application te laisse en tout le temps de créer, de modifier et d'enlever un deck de cartes. Elle doit maintenir à jour sur les cartes qui seront dans la liste de restriction et la limite d'une quantité de chaque copie de cartes pendant la création d'un des decks. Lorsque le deck sera créé, le joueur peut le sauvegarder dans son compte pour le modifier plus tard.
 
 ## Écosystème:
+
+
 
 ```plantuml
 @startuml
