@@ -14,10 +14,10 @@ Ce projet met en pratique les principles du développement d'un API REST, notamm
 
 Le système doit notamment permettre de gérer:
 
-*-User(admins/joueurs)
-*-Liste de cartes
-*-Liste des decks
-*-Banlist/forbidden/restriction
+* User(admins/joueurs)
+* Liste de cartes
+* Liste des decks
+* Banlist/forbidden/restriction
 
 Les utilisateurs du service sont majoritairement des joueurs sans besoin d'abonnement. Il y a aussi des utilisateurs qui seront des administrateurs pour gérer des problèmes techniques ou des attaques de piratages.
 
