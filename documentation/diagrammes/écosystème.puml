@@ -1,4 +1,5 @@
 @startuml
+title Diagramme de contexte – API de JDC
 
 top to bottom direction
 
@@ -22,13 +23,16 @@ skinparam rectangle {
     BorderColor #6A3286
 }
 
+' ============================================================
+' Utilisateurs finaux
+' ============================================================
 
-package "Utilisateurs finaux\n(Humains qui utilisent le service)" {
+package "Utilisateurs finaux" {
     
-    actor "Visiteur public" as Visiteur
-    actor "Membre technicien" as Membre
-    actor "Administrateur" as Admin
-    actor "Joueur public" as Joueur
+    actor "Visiteur public\n(sans de compte)" as Visiteur
+    actor "Joueur \n(avec un compte)" as Joueur
+    actor "Membre technicien\n(gestionnaire de bugs et d'incidents)" as Membre
+    actor "Administrateur\n(gestionnaire de l'application)" as Admin
     
     ' Force les acteurs sur une même rangée
     Visiteur -[hidden]right- Membre
@@ -36,14 +40,18 @@ package "Utilisateurs finaux\n(Humains qui utilisent le service)" {
     Admin -[hidden]right- Joueur
 }
 
+' ============================================================
+' Utilisateurs systèmes
+' ============================================================
+
 package "Utilisateurs systèmes\n"{
     
-    component "Consultation du site web" as Web
+    component "Site Web public\n\n(Consultation du site web)" as Web
     component "Connexion de compte?" as Login
-    component "Application système de support" as Assistance_incidents
-    component "Application système admin" as Application_admin
-    component "Contrôle de compte et de decks" as Controle
-    component "Création de decks" as Decks
+    component "Application système de supportn\n(Gestion de bugs et d'incidents)" as Assistance_incidents
+    component "Application système adminn\n(Gestion sur les fonctionnalités de l'application)" as Application_admin
+    component "Contrôle de compten\n(Gestion des listes de comptes)" as Controle
+    component "Création de decks?" as Deck
     
     Web -[hidden]right- Login
     Login -[hidden]right- Assistance_incidents
@@ -51,7 +59,14 @@ package "Utilisateurs systèmes\n"{
     
 }
 
+' ============================================================
+' Systèmes
+' ============================================================
+
 rectangle "**API de JDC**\n\nAPI REST" as API
+
+' Force l'API sous le package Utilisateurs systèmes
+Decks -[hidden]down- API
 
 note right of API
     Gère notamment:
@@ -72,11 +87,11 @@ Membre -- Controle
 Admin -- Login
 Admin -- Application_admin
 Admin -- Controle
-Admin -- Decks
+Admin -- Deck
 
 Joueur -- Web
 Joueur -- Login
-Joueur -- Decks
+Joueur -- Deck
 
 'relier les systèmes à l'API
 

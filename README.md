@@ -25,7 +25,17 @@ L'application te laisse en tout le temps de créer, de modifier et d'enlever un 
 
 ## Écosystème:
 
+Notre API est utilisé comme un point central pour notre application.
 
+Elle pourra être utilisée par:
+
+* le site public qui laisse les visiteurs regarder les différents decks publiés aux visiteurs
+* le site web qui laisse gérer leur compte
+* l'application qui laisse créer des decks ainsi que chercher les cartes
+* l'application pour le support technique et la gestion des bugs
+* l'application de l'admin qui laisse gérer les autres fonctionnalités comme l'ajout des nouvelles cartes, la modification de la liste de restrictions
+
+Ces fonctionnalités dans l'application communiquent avec l'API qui fournit une espace commune pour accéder aux ressources et pour réaliser les opérations demandées.
 
 ```plantuml
 @startuml
