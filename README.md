@@ -45,4 +45,34 @@ Ces fonctionnalités dans l'application communiquent avec l'API qui fournit une 
 
 ## Compatibilié:
 
+
+
 ## Développement du projet:
+
+
+
+## Installation et exécution:
+
+
+
+## Utilisation de l'API:
+
+
+
+## Architecture et diagrammes:
+
+
+
+## Déploiement:
+
+
+
+## Créateurs et développeurs initiaux:
+
+
+
+## Licence:
+
+Ce projet est distribué sous licence **[Creative Commons Attribution – Pas d'Utilisation Commerciale – Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)**.
+
+Cette licence permet de partager et d'adapter le contenu du projet, à condition d'en attribuer la provenance, de ne pas l'utiliser à des fins commerciales et de distribuer les œuvres dérivées sous la même licence.

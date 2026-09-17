@@ -100,6 +100,6 @@ API -- Login
 API -- Assistance_incidents
 API -- Controle
 API -- Application_admin
-API -- Decks
+API -- Deck
 
 @enduml
