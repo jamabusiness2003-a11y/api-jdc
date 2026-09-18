@@ -153,6 +153,8 @@ paths:
                     texte_effet:
                       type: string
                       example: En combat, +3000 puissance
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
 
     post:
       tags:
@@ -273,6 +275,51 @@ paths:
           description: Utilisateur introuvable
 
 components:
+  schemas:
+    Probleme:
+      type: object
+      required:
+      - type
+      - title
+      - status
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+  responses:
+    RequeteInvalide:
+      description: Un ou plusieurs paramètres ou champs sont invalides.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
+    NonAuthentifie:
+      description: Le jeton d'authentification est absent, expiré ou invalide.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
+    NonAutorise:
+      description: Le jeton est valide, mais le rôle ne permet pas d'effectuer l'opération.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
+    StationIntrouvable:
+      description: Aucune station ne correspond à l'identifiant demandé.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
   parameters:
     IdCarte:
       name: carte_id
