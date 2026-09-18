@@ -55,7 +55,6 @@ paths:
         GET /cartes
 
         ```
-        |
       responses:
         "200":
           description: Liste des cartes retournée avec succès
