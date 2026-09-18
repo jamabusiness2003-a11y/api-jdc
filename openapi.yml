@@ -131,7 +131,8 @@ paths:
       responses:
         "200":
           description: Utilisateur retourné avec succès
-
+        "404":
+          description: Utilisateur introuvable
 
 components:
   parameters:
