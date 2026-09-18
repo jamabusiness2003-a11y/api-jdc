@@ -257,5 +257,5 @@ components:
       description: Date de création de l'utilisateur
       schema:
         type: string
-        format: date
-      example: 2017-10-18
+        format: date-time
+      example: "2017-10-18T10:30:00Z"
