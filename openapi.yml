@@ -43,7 +43,8 @@ paths:
         - Cartes
       summary: Obtenir la liste des cartes
       operationId: obtenirCartes
-      description: 'Retourne la liste des cartes. Ne nescéssite pas de jetons ou d''authentification.
+      description: '|
+        Retourne la liste des cartes. Ne nescéssite pas de jetons ou d''authentification.
         
         L''utilisation de filtres est possible.
 
