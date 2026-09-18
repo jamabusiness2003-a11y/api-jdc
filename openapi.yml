@@ -97,6 +97,18 @@ paths:
           description: Carte supprimée avec succès
         '404':
           description: Carte introuvable
+  /utilisateurs:
+    parameters:
+      - $ref: "#/components/parameters/NomUtilisateur"
+    get:
+      tags: 
+        - Utilisateurs
+      summary: Obtenir la liste des utilisateurs
+      operationId: obtenirUtilisateurs
+      responses:
+        "200":
+          description: Liste des utilisateurs retournée avec succès
+
 
 components:
   parameters:
@@ -189,3 +201,12 @@ components:
         type: integer
         format: int64
         example: 123
+    NomUtilisateur:
+      name: nomUtilisateur
+      in: query
+      required: false
+      description: Nom de l'utilisateur
+      schema:
+        type: string
+        minLength: 1
+      example: Utilisateur1234
