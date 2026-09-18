@@ -23,3 +23,22 @@ récits:
           - L'application demande les informations de la carte.
         alors:
           - L'API retourne les informations détaillées de la carte.
+      
+      - scenario: Consultation d'une carte inexistante
+        etant_donne:
+          - Une carte demandée n'existe pas.
+          - L'application dispose d'un jeton valide associé à un joueur. 
+        lorsque:
+          - L'application demande les informations de la carte.
+        alors:
+          - L'API ne trouve pas les informations détaillées de la carte ou il retourne rien.    
+      
+      - scenario: Consultation sans jeton valide
+        etant_donne:
+          - L'application ne dispose pas d'un jeton valide associé à un joueur. 
+        lorsque:
+          - L'application demande les informations de la carte.
+        alors:
+          - L'API refuse de rechercher les informations détaillées de la carte.
+      
+      
