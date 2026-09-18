@@ -123,6 +123,7 @@ paths:
   /utilisateurs/{utilisateur_id}:
     paramaters:
       - $ref: "#/components/parameters/UtilisateurId"
+      - $ref: "#/components/parameters/CarteId"
     get:
       tags: 
         - Utilisateurs
