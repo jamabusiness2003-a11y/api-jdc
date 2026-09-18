@@ -56,6 +56,10 @@ paths:
 
         GET /cartes?nom=Gobelin%20Fantassin
 
+        GET /cartes?cout=3&rarete=C
+
+        GET /cartes?cout3&rarete=C&nom=Gobelin%20Fantassin&puissance=9000
+
         ```
       responses:
         "200":
