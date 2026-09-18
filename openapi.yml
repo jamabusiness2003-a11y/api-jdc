@@ -1,0 +1,171 @@
+openapi: 3.2.0
+
+info:
+  title: API Jeu de cartes
+  version: 0.0.1
+  description: >
+    API REST permettant de chercher les 
+    cartes d'un jeu et aux utilisateurs de 
+    gérer, produire et suprimmer leurs paquets
+    de cartes. Ces paquets sont ensuite 
+    validé selon une collection de 
+    restrictions.
+  servers: 
+    - url: http://localhost:3000
+      description: Environnement de développement
+tags:
+  - name: Cartes
+    description: Collection des cartes du jeu
+
+  - name: Utilisateurs
+    description: Collection des utilisateurs
+
+  - name: Paquets
+    description: Collection des paquets de cartes des utilisateurs
+
+  - name: Restrictions
+    description: Collection des restrictions sur les cartes en tournoi
+
+paths:
+  /cartes:
+    parameters:
+      - $ref: "#/components/parameters/IdCarte"
+      - $ref: "#/components/parameters/Nom"
+      - $ref: "#/components/parameters/Type"
+      - $ref: "#/components/parameters/CodeIdentifiant"
+      - $ref: "#/components/parameters/Rarete"
+      - $ref: "#/components/parameters/Cout"
+      - $ref: "#/components/parameters/Puissance"
+      - $ref: "#/components/parameters/MotsClefs"
+      - $ref: "#/components/parameters/TexteEffet"
+    get:
+      tags: 
+        - Cartes
+      summary: Obtenir la liste des cartes
+      operationId: obtenirCartes
+      responses:
+        "200":
+          description: Liste des cartes retournée avec succès
+    post:
+      tags:
+        - Cartes
+      summary: Ajouter une carte
+      operationId: ajouterCarte
+      responses:
+        "201":
+          description: Carte crée avec succès
+  /cartes/{carteId}:
+    parameters:
+      - $ref: "#/components/parameters/CarteId"
+    get:
+      tags:
+        - Cartes
+      summary: Obtenir une carte
+      operationId: obtenirCarte
+      responses:
+        "200":
+          description: Carte retourné avec succès
+        "404":
+          description: Carte introuvable
+    put:
+      tags:
+        - Cartes
+      summary: Remplacer une carte
+      operationId: remplacerCarte
+      responses:
+        '200':
+          description: Carte remplacée avec succès
+        '404':
+          description: Carte introuvable
+
+components:
+  parameters:
+    IdCarte:
+      name: carte_id
+      in: query
+      description: Identifiant unique d'une carte
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    Nom:
+      name: nom
+      in: query
+      required: false
+      description: Nom de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Gobelin Fantassin
+    Type:
+      name: type
+      in: query
+      required: false
+      description: Type de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Invoquation / Sort / Relique
+    CodeIdentifiant:
+      name: code_identifiant
+      in: query
+      required: false
+      description: Code identifiant de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: EXT01-098
+    Rarete:
+      name: rarete
+      in: query
+      required: false
+      description: Rareté de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: C / U / R / SR / EX
+    Cout:
+      name: cout
+      in: query
+      required: false
+      description: Coût pour jouer l'item de la collection
+      schema:
+        type: integer
+        format: uint8
+      example: 3
+    Puissance:
+      name: puissance
+      in: query
+      required: false
+      description: Puissance de l'item de la collection
+      schema:
+        type: string
+        minLength: 0
+      example: 9000
+    MotsClefs:
+      name: mots_clefs
+      in: query
+      required: false
+      description: Mot(s) clef(s) de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Camouflé
+    TexteEffet:
+      name: texte_effet
+      in: query
+      required: false
+      description: Texte à effet de l'item de la collection
+      schema:
+        type: string
+        minLength: 0
+      example: Lorsque jouée, pige 2 carte.
+    CarteId:
+      name: carteId
+      in: path
+      required: true
+      description: Identifiant unique d'une carte
+      schema:
+        type: integer
+        format: int64
+        example: 123
