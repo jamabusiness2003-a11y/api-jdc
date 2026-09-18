@@ -133,6 +133,36 @@ paths:
           description: Utilisateur retourné avec succès
         "404":
           description: Utilisateur introuvable
+    put:
+      tags:
+        - Utilisateurs
+      summary: Remplacer un utilisateur
+      operationId: remplacerUtilisateur
+      responses:
+        '200':
+          description: Utilisateur remplacé avec succès
+        '404':
+          description: Utilisateur introuvable
+    patch:
+      tags:
+        - Utilisateurs
+      summary: Modifier un utilisateur
+      operationId: modifierUtilisateur
+      responses:
+        '200':
+          description: Utilisateur modifié avec succès
+        '404':
+          description: Utilisateur introuvable
+    delete:
+      tags:
+        - Utilisateurs
+      summary: Supprimer un utilisateur
+      operationId: supprimerUtilisateur
+      responses:
+        '204':
+          description: Utilisateur supprimé avec succès
+        '404':
+          description: Utilisateur introuvable
 
 components:
   parameters:
