@@ -161,6 +161,53 @@ paths:
         - Cartes
       summary: Ajouter une carte
       operationId: ajouterCarte
+      description: |
+        Crée une nouvelle carte. Seul les administrateurs peuvent utiliser cette opération.
+
+        Exemples de requêtes :
+
+        ```http
+
+        POST /cartes
+
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            examples:
+              example:
+                summary: Ajout de la carte; Petit Gobelin
+                value:
+                  carte_id:
+                    type: integer
+                    format: int64
+                    example: 4
+                  nom:
+                    type: string
+                    example: Petit Gobelin
+                  type:
+                    type: string
+                    example: Invoquation
+                  code_identifiant:
+                    type: string
+                    example: PP01-004
+                  rarete:
+                    type: string
+                    example: C
+                  cout:
+                    type: string
+                    example: 1
+                  puissance:
+                    type: int16
+                    example: 1000
+                  mots_clef:
+                    type: string
+                    example: null
+                  texte_effet:
+                    type: string
+                    example: Lorsque jouée, pige 1 carte.
+
       responses:
         "201":
           description: Carte créée avec succès
