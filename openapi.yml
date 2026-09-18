@@ -77,6 +77,26 @@ paths:
           description: Carte remplacée avec succès
         '404':
           description: Carte introuvable
+    patch:
+      tags:
+        - Cartes
+      summary: Modifier une carte
+      operationId: modifierCarte
+      responses:
+        '200':
+          description: Carte modifiée avec succès
+        '404':
+          description: Carte introuvable
+    delete:
+      tags:
+        - Cartes
+      summary: Supprimer une carte
+      operationId: supprimerCarte
+      responses:
+        '204':
+          description: Carte supprimée avec succès
+        '404':
+          description: Carte introuvable
 
 components:
   parameters:
