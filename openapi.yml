@@ -103,6 +103,7 @@ paths:
       - $ref: "#/components/parameters/NomUtilisateur"
       - $ref: "#/components/parameters/Courriel"
       - $ref: "#/components/parameters/MotDePasse"
+      - $ref: "#/components/parameters/DateCreation"
     get:
       tags: 
         - Utilisateurs
