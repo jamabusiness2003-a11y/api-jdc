@@ -121,9 +121,8 @@ paths:
         "201":
           description: Utilisateur créé avec succès
   /utilisateurs/{utilisateur_id}:
-    paramaters:
+    parameters:
       - $ref: "#/components/parameters/UtilisateurId"
-      - $ref: "#/components/parameters/CarteId"
     get:
       tags: 
         - Utilisateurs
