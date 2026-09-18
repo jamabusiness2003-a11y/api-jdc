@@ -249,3 +249,11 @@ components:
         type: string
         minLength: 12
       example: root1234!/$%?&*
+    DateCreation:
+      name: date_de_creation
+      in: query
+      required: false
+      description: Date de création de l'utilisateur
+      schema:
+        type: date
+      example: 12 octobre 2017
