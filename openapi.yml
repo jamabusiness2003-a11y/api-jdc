@@ -99,6 +99,7 @@ paths:
           description: Carte introuvable
   /utilisateurs:
     parameters:
+      - $ref: "#/components/parameters/UtilisateurId"
       - $ref: "#/components/parameters/NomUtilisateur"
     get:
       tags: 
@@ -123,6 +124,7 @@ components:
     IdCarte:
       name: carte_id
       in: query
+      required: false
       description: Identifiant unique d'une carte
       schema:
         type: integer
@@ -218,3 +220,12 @@ components:
         type: string
         minLength: 1
       example: Utilisateur1234
+    UtilisateurId:
+      name: utilisateurId
+      in: querry
+      required: false
+      description: Identifiant unique d'un utilisateur
+      schema:
+        type: integer
+        format: int64
+      example: 1
