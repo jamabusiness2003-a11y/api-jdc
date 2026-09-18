@@ -2,7 +2,7 @@ version : "0.1"
 
 récits:
 
-  - titre: consultation d'une carte
+  - titre: consultation les détails d'une carte
     labels: [cartes, get, recit-utilisateur]
     utilisateur_final:
       acteur: Joueur
@@ -41,4 +41,22 @@ récits:
         alors:
           - L'API refuse de rechercher les informations détaillées de la carte.
       
+  - titre: consultation l'état d'une carte pour diagnostiquer un problème
+    labels: [cartes, get, recit-utilisateur]
+    utilisateur_final:
+      acteur: Technicien
+      recit: > 
+        
+    utilisateur_système:
+      acteur: []
+      recit: >
+        
+    critères_acceptation:
+      - scenario: 
+        etant_donne:
+          
+        lorsque:
+          
+        alors:
+          
       
