@@ -97,6 +97,62 @@ paths:
                     texte_effet:
                       type: string
                       example: Lorsque jouée, pige 2 cartes.
+                  - carte_id:
+                      type: integer
+                      format: int64
+                      example: 2
+                    nom:
+                      type: string
+                      example: Gobelin Barde
+                    type:
+                      type: string
+                      example: Invoquation
+                    code_identifiant:
+                      type: string
+                      example: PP01-002
+                    rarete:
+                      type: string
+                      example: U
+                    cout:
+                      type: string
+                      example: 4
+                    puissance:
+                      type: int16
+                      example: 3000
+                    mots_clef:
+                      type: string
+                      example: null
+                    texte_effet:
+                      type: string
+                      example: En jeu, les [Gobelin] ont +1000 puissance
+                  - carte_id:
+                      type: integer
+                      format: int64
+                      example: 3
+                    nom:
+                      type: string
+                      example: Gobelin Barbare
+                    type:
+                      type: string
+                      example: Invoquation
+                    code_identifiant:
+                      type: string
+                      example: PP01-003
+                    rarete:
+                      type: string
+                      example: C
+                    cout:
+                      type: string
+                      example: 5
+                    puissance:
+                      type: int16
+                      example: 9000
+                    mots_clef:
+                      type: string
+                      example: null
+                    texte_effet:
+                      type: string
+                      example: En combat, +3000 puissance
 
     post:
       tags:
