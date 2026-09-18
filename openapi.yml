@@ -149,7 +149,7 @@ paths:
                       example: 9000
                     mots_clef:
                       type: string
-                      example: null
+                      example: Résistant (Quand cette invoquation se ferait détruire, en épuissant cette carte, cette carte n'est pas détruite)
                     texte_effet:
                       type: string
                       example: En combat, +3000 puissance
