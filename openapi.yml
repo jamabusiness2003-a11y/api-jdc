@@ -101,6 +101,8 @@ paths:
     parameters:
       - $ref: "#/components/parameters/UtilisateurId"
       - $ref: "#/components/parameters/NomUtilisateur"
+      - $ref: "#/components/parameters/Courriel"
+      - $ref: "#/components/parameters/MotDePasse"
     get:
       tags: 
         - Utilisateurs
@@ -212,7 +214,7 @@ components:
         format: int64
         example: 123
     NomUtilisateur:
-      name: nomUtilisateur
+      name: nom_utilisateur
       in: query
       required: false
       description: Nom de l'utilisateur
@@ -221,7 +223,7 @@ components:
         minLength: 1
       example: Utilisateur1234
     UtilisateurId:
-      name: utilisateurId
+      name: utilisateur_id
       in: querry
       required: false
       description: Identifiant unique d'un utilisateur
@@ -229,3 +231,21 @@ components:
         type: integer
         format: int64
       example: 1
+    Courriel:
+      name: courriel
+      in: query
+      required: false
+      description: Courriel de l'utilisateur
+      schema:
+        type: string
+        minLength: 1
+      example: utilisateur1234@gmail.com
+    MotDePasse:
+      name: mot_de_passe
+      in: query
+      required: false
+      description: Mot de passe de l'utilisateur
+      schema:
+        type: string
+        minLength: 12
+      example: root1234!/$%?&*
