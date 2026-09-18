@@ -1,62 +1,77 @@
 version : "0.1"
 
-récits:
+recits :
 
-  - titre: consultation les détails d'une carte
-    labels: [cartes, get, recit-utilisateur]
-    utilisateur_final:
-      acteur: Joueur
-      recit: > 
-        En tant que joueur, je veux consulter les détails d'une carte
-        afin de savoir si elle affiche tous les informations de la carte
-    utilisateur_système:
-      acteur: [Site Web public]
-      recit: >
-        En tant que site web public, je veux obtenir les informations détaillées
-        de la carte afin de le présenter au joueur.
-    critères_acceptation:
-      - scenario: Consultation d'une carte existante
-        etant_donne:
-          - Une carte demandée existe.
-          - L'application dispose d'un jeton valide associé à un joueur. 
-        lorsque:
-          - L'application demande les informations de la carte.
-        alors:
-          - L'API retourne les informations détaillées de la carte.
+  titre: Consulter les détails d'une carte 
+  label: [cartes, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "Joueur"
+    recit: >
+      En tant que joueur, j'ai besoin de consulter une carte 
+      afin de pouvoir le mettre dans le paquets.
+  utilsateur_systeme: 
+    acteurs: [Application système admin]
+    recit: >
+      En tant qu'application système admin, j'ai besoin d'obtenir les informations détaillés d'un carte
+      afin de les présenter au client.   
+    critere_acceptation:
+      scenario: Consultation d'une carte existante
+      etant_donne: 
+        - Une carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200
+        - Les informations détaillés de la carte 
+      scenario: Consultation d'une carte inexistante
+      etant_donne: 
+        - Une carte correspandant à l'identifiant demandé n'existe pas.
+        - L'application dispose d'un jeton valide. 
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 403
+        - L'API indique que la carte n'a pas été trouvé.
+      scenario: Consultation sans jeton valide
+      etant_donne: 
+        - L'application ne dispose pas de jeton valide. 
+      lorsque:
+        - l'application cherche la carte dans la base de donnée
+      alors:
+        - L'API retourne le code 401
+        - L'API refuse l'accès aux client.
       
-      - scenario: Consultation d'une carte inexistante
-        etant_donne:
-          - Une carte demandée n'existe pas.
-          - L'application dispose d'un jeton valide associé à un joueur. 
-        lorsque:
-          - L'application demande les informations de la carte.
-        alors:
-          - L'API ne trouve pas les informations détaillées de la carte ou il retourne rien.    
+
+  titre: Consulter les détails d'une carte public.
+  label: [cartes, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "Visiteur"
+    recit: >
+      En tant que visiteur, j'ai besoin de consulter une carte public 
+      afin de le lire seulement.
+  utilsateur_systeme: 
+    acteurs: [Site Web Public]
+    recit: >
+      En tant que site web, j'ai besoin d'obtenir les informations détaillés d'un carte
+      afin de les présenter au client.   
+  critere_acceptation:
+      scenario: Consultation d'une carte existante
+      etant_donne: 
+        - Une carte correspandant à l'identifiant demandé existe.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200
+        - Les informations détaillés de la carte 
+      scenario: Consultation d'une carte inexistante
+      etant_donne: 
+        - Une carte correspandant à l'identifiant demandé n'existe pas.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 403
+        - L'API indique que la carte n'a pas été trouvé.
       
-      - scenario: Consultation sans jeton valide
-        etant_donne:
-          - L'application ne dispose pas d'un jeton valide associé à un joueur. 
-        lorsque:
-          - L'application demande les informations de la carte.
-        alors:
-          - L'API refuse de rechercher les informations détaillées de la carte.
-      
-  - titre: consultation l'état d'une carte pour diagnostiquer un problème
-    labels: [cartes, get, recit-utilisateur]
-    utilisateur_final:
-      acteur: Technicien
-      recit: > 
-        
-    utilisateur_système:
-      acteur: []
-      recit: >
-        
-    critères_acceptation:
-      - scenario: 
-        etant_donne:
-          
-        lorsque:
-          
-        alors:
-          
-      
+
+
