@@ -58,12 +58,48 @@ paths:
 
         GET /cartes?cout=3&rarete=C
 
-        GET /cartes?cout3&rarete=C&nom=Gobelin%20Fantassin&puissance=9000
+        GET /cartes?cout=3&rarete=C&nom=Gobelin%20Fantassin&puissance=9000
 
         ```
       responses:
         "200":
           description: Liste des cartes retournée avec succès
+          content:
+            application/json:
+              schema:
+                type: array
+                  items:
+                    $ref: '#/components/schemas/CarteResume'
+                example:
+                  - carte_id:
+                      type: integer
+                      format: int64
+                      example: 1
+                    nom:
+                      type: string
+                      example: Gobelin Fantassin
+                    type:
+                      type: string
+                      example: Invoquation
+                    code_identifiant:
+                      type: string
+                      example: PP01-001
+                    rarete:
+                      type: string
+                      example: C
+                    cout:
+                      type: string
+                      example: 3
+                    puissance:
+                      type: int16
+                      example: 3000
+                    mots_clef:
+                      type: string
+                      example: null
+                    texte_effet:
+                      type: string
+                      example: Lorsque jouée, pige 2 cartes.
+
     post:
       tags:
         - Cartes
@@ -183,6 +219,49 @@ paths:
           description: Utilisateur introuvable
 
 components:
+  schemas:
+    CarteResume:
+      type: object
+      required:
+      - carte_id
+      - nom
+      - type
+      - code_identifiant
+      - rarete
+      - cout
+      - puissance
+      - mots_clefs
+      - texte_effet
+      properties:
+        carte_id:
+          type: integer
+          format: int64
+          example: 1
+        nom:
+          type: string
+          example: Gobelin Fantassin
+        type:
+          type: string
+          example: Invoquation
+        code_identifiant:
+          type: string
+          example: PP01-001
+        rarete:
+          type: string
+          example: C
+        cout:
+          type: string
+          example: 3
+        puissance:
+          type: int16
+          example: 3000
+        mots_clef:
+          type: string
+          example: null
+        texte_effet:
+          type: string
+          example: Lorsque jouée, pige 2 cartes.
+
   parameters:
     IdCarte:
       name: carte_id
