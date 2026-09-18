@@ -51,7 +51,9 @@ paths:
         Exemples de requêtes :
 
         ```http
-          GET /cartes
+
+        GET /cartes
+
         ```
         '
       responses:
