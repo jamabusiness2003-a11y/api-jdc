@@ -48,7 +48,7 @@ paths:
 
         L''utilisation de filtres est possible.
 
-        Exemples de requêtes :''
+        Exemples de requêtes :
 
         ```http
           GET /cartes
