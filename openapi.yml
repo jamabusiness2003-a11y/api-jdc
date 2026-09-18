@@ -67,6 +67,16 @@ paths:
           description: Carte retourné avec succès
         "404":
           description: Carte introuvable
+    put:
+      tags:
+        - Cartes
+      summary: Remplacer une carte
+      operationId: remplacerCarte
+      responses:
+        '200':
+          description: Carte remplacée avec succès
+        '404':
+          description: Carte introuvable
 
 components:
   parameters:
