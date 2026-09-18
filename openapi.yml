@@ -54,7 +54,7 @@ paths:
       responses:
         "201":
           description: Carte créée avec succès
-  /cartes/{carteId}:
+  /cartes/{carte_id}:
     parameters:
       - $ref: "#/components/parameters/CarteId"
     get:
@@ -99,7 +99,7 @@ paths:
           description: Carte introuvable
   /utilisateurs:
     parameters:
-      - $ref: "#/components/parameters/UtilisateurId"
+      - $ref: "#/components/parameters/IdUtilisateur"
       - $ref: "#/components/parameters/NomUtilisateur"
       - $ref: "#/components/parameters/Courriel"
       - $ref: "#/components/parameters/MotDePasse"
@@ -120,6 +120,17 @@ paths:
       responses:
         "201":
           description: Utilisateur créé avec succès
+  /utilisateurs/{utilisateur_id}:
+    paramaters:
+      - $ref: "#/components/parameters/UtilisateurId"
+    get:
+      tags: 
+        - Utilisateurs
+      summary: Obtenir un utilisateur
+      operationId: obtenirUtilisateur
+      responses:
+        "200":
+          description: Utilisateur retourné avec succès
 
 
 components:
@@ -206,7 +217,7 @@ components:
         minLength: 0
       example: Lorsque jouée, pige 2 carte.
     CarteId:
-      name: carteId
+      name: carte_id
       in: path
       required: true
       description: Identifiant unique d'une carte
@@ -223,7 +234,7 @@ components:
         type: string
         minLength: 1
       example: Utilisateur1234
-    UtilisateurId:
+    IdUtilisateur:
       name: utilisateur_id
       in: querry
       required: false
@@ -259,3 +270,12 @@ components:
         type: string
         format: date-time
       example: "2017-10-18T10:30:00Z"
+    UtilisateurId:
+      name: utilisateur_id
+      in: path
+      required: true
+      description: Identifiant unique d'un utilisateur
+      schema:
+        type: integer
+        format: int64
+        example: 123
