@@ -1,0 +1,25 @@
+version : "0.1"
+
+récits:
+
+  - titre: consultation d'une carte
+    labels: [cartes, get, recit-utilisateur]
+    utilisateur_final:
+      acteur: Joueur
+      recit: > 
+        En tant que joueur, je veux consulter les détails d'une carte
+        afin de savoir si elle affiche tous les informations de la carte
+    utilisateur_système:
+      acteur: [Site Web public]
+      recit: >
+        En tant que site web public, je veux obtenir les informations détaillées
+        de la carte afin de le présenter au joueur.
+    critères_acceptation:
+      - scenario: Consultation d'une carte existante
+        etant_donne:
+          - Une carte demandée existe.
+          - L'application dispose d'un jeton valide associé à un joueur. 
+        lorsque:
+          - L'application demande les informations de la carte.
+        alors:
+          - L'API retourne les informations détaillées de la carte.
