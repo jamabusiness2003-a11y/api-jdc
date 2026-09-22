@@ -1,0 +1,16 @@
+version : "0.1"
+
+recits :
+  titre: Créer un paquet
+  labels: [paquets, post, recit_utilisateur]
+  utilisateur_final:
+    acteur: Joueur
+    recit: >
+      En tant que joueur, je veux créer un nouveaux paquet 
+      afin que je puisse avoir mon propre paquet.
+  utilisateur_systeme:
+    acteurs: [Application Système]
+    recit: >
+      En tant qu'application système, je veux transmettre les information d'un nouveau paquet
+      afin de la créer dans le système.
+  critères_acception: 
