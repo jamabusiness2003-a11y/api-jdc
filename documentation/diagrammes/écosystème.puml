@@ -27,79 +27,88 @@ skinparam rectangle {
 ' Utilisateurs finaux
 ' ============================================================
 
-package "Utilisateurs finaux" {
-    
-    actor "Visiteur public\n(sans de compte)" as Visiteur
-    actor "Joueur \n(avec un compte)" as Joueur
-    actor "Membre technicien\n(gestionnaire de bugs et d'incidents)" as Membre
+package "Utilisateurs finaux\n(Humains qui utilisent le service)" #EAF8E8 {
+
+    actor "Visiteur public\n(sans compte)" as Visiteur
+    actor "Joueur\n(avec un compte)" as Joueur
+    actor "Membre technicien\n(gestionnaire de bugs\net d'incidents)" as Membre
     actor "Administrateur\n(gestionnaire de l'application)" as Admin
-    
+
     ' Force les acteurs sur une même rangée
-    Visiteur -[hidden]right- Membre
+    Visiteur -[hidden]right- Joueur
+    Joueur -[hidden]right- Membre
     Membre -[hidden]right- Admin
-    Admin -[hidden]right- Joueur
 }
 
 ' ============================================================
 ' Utilisateurs systèmes
 ' ============================================================
 
-package "Utilisateurs systèmes\n"{
-    
-    component "Site Web public\n\n(Consultation du site web)" as Web
-    component "Connexion de compte?" as Login
-    component "Application système de supportn\n\n(Gestion de bugs et d'incidents)" as Assistance_incidents
-    component "Application système adminn\n\n(Gestion sur les fonctionnalités de l'application)" as Application_admin
-    component "Contrôle de compten\n\n(Gestion des listes de comptes)" as Controle
-    component "Création de decks?" as Deck
-    
+package "Utilisateurs systèmes\n(Applications qui utilisent l'API)" #E8F4FC {
+
+    component "Site Web public\n\nConsultation du site Web" as Web
+
+    component "Connexion au compte\n\nAuthentification des utilisateurs" as Login
+
+    component "Système de support\n\nGestion des bugs\net des incidents" as Support
+
+    component "Système d'administration\n\nGestion des fonctionnalités\nde l'application" as AdminSystem
+
+    component "Contrôle des comptes\n\nGestion des listes\nde comptes" as Controle
+
+    component "Création de decks\n\nGestion des decks\nde cartes" as Deck
+
+    ' Force les applications sur une même rangée
     Web -[hidden]right- Login
-    Login -[hidden]right- Assistance_incidents
-    Assistance_incidents -[hidden]right- Application_admin
-    
+    Login -[hidden]right- Support
+    Support -[hidden]right- AdminSystem
+    AdminSystem -[hidden]right- Controle
+    Controle -[hidden]right- Deck
 }
 
 ' ============================================================
-' Systèmes
+' Système étudié
 ' ============================================================
 
-rectangle "**API de JDC**\n\nAPI REST" as API
-
-' Force l'API sous le package Utilisateurs systèmes
-Deck -[hidden]down- API
+rectangle "**API de JDC**\n\nAPI REST" as API #F2E8FA
 
 note right of API
-    Gère notamment:
-    * liste de cartes
-    * liste de deck de cartes
-    * liste de restrictions
-    * utilisateurs
+  Gère notamment :
+  * cartes
+  * decks de cartes
+  * restrictions
+  * utilisateurs
 end note
 
-'relier les acteurs avec les systèmes
+' ============================================================
+' Utilisateurs finaux -- applications
+' Traits simples : aucune direction ni libellé
+' ============================================================
 
 Visiteur -- Web
-
-Membre -- Login
-Membre -- Assistance_incidents
-Membre -- Controle
-
-Admin -- Login
-Admin -- Application_admin
-Admin -- Controle
-Admin -- Deck
 
 Joueur -- Web
 Joueur -- Login
 Joueur -- Deck
 
-'relier les systèmes à l'API
+Membre -- Login
+Membre -- Support
+Membre -- Controle
 
-API -- Web
-API -- Login
-API -- Assistance_incidents
-API -- Controle
-API -- Application_admin
-API -- Deck
+Admin -- Login
+Admin -- AdminSystem
+Admin -- Controle
+Admin -- Deck
+
+' ============================================================
+' Applications -- API
+' ============================================================
+
+Web -- API
+Login -- API
+Support -- API
+AdminSystem -- API
+Controle -- API
+Deck -- API
 
 @enduml
