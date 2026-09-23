@@ -1,3 +1,97 @@
 version : 0.1
 
 récit:
+#joueur
+  titre: Modifier un paquet de cartes
+  label: [deck, patch, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "joueur"
+    recit: >
+      En tant que joueur authentifié, j'ai besoin de modifier un paquet de cartes 
+      afin de changer la liste de carte qui reflète ma stratégie et à mon goût.
+  utilsateur_systeme: 
+    acteurs: [Système de création des decks de cartes]
+    recit: >
+      En tant que le système de création des decks de cartes, j'ai besoin de modifier le paquet de cartes 
+      incluant chaque carte individuelle afin de contenir les modifications de l'utilisateur.   
+    critere_acceptation:
+  #existant
+      scenario: Modifier un paquet de carte existant
+      etant_donne: 
+        - Le paquet de carte que l'utilisateur veut modifier existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - La liste de carte dans le paquet de carte sont modifiés avec succès.
+  #non existant
+      scenario: Modifier un paquet de carte non existant
+      etant_donne: 
+        - Le paquet de carte que l'utilisateur veut modifier n'existe pas.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 404 en raison que le paquet de carte n'est pas trouvé.
+        - La liste de carte dans le paquet de carte ne sont pas modifiés en raison qu'il n'existe pas
+          dans la base de donnée.
+  #change/ajoute une carte qui est dans la liste de restriction
+      scenario: Modifier un paquet de carte avec une carte dans la liste de restriction
+      etant_donne: 
+        - Le paquet de carte que l'utilisateur veut modifier existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code erreur 403.
+        - L'API n'ajoute rien ni change rien dans la liste de carte en raison que la demande est une carte dans la
+          liste de restriction. Donc, il ne peut pas l'ajouter dans le paquet de carte. Seulement l'administrateur
+          a le droit de l'ajouter.
+
+#administrateur
+  titre: Modifier un paquet de cartes
+  label: [deck, patch, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'administrateur, j'ai besoin de modifier un ou les paquets de cartes 
+      afin d'introduire le jeux au nouveau joueur et de mettre à jour les cartes dans un paquet de carte préfais
+      pour les débutants.
+  utilsateur_système: 
+    acteurs: [Système de création des decks de cartes]
+    récit: >
+      En tant que le système de création des decks de cartes, j'ai besoin de modifier le paquet de cartes 
+      incluant chaque carte individuelle afin de changer la liste de carte qui correspond à l'image du utilisateur.   
+    critère_acceptation:
+  #existant
+      scénario: Modifier un paquet de carte existant
+      étant_donné: 
+        - Le paquet de carte que l'administrateur veut modifier existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - La liste de carte dans le paquet de carte sont modifiés avec succès.
+  #non existant
+      scénario: Modifier un paquet de carte non existant
+      étant_donné: 
+        - Le paquet de carte que l'administrateur veut modifier n'existe pas.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 404 en raison que le paquet de carte n'est pas trouvé.
+        - La liste de carte dans le paquet de carte ne sont pas modifiés en raison qu'il n'existe pas
+          dans la base de donnée.
+  #change/ajoute une/des cartes qui sont dans la liste de restriction
+      scenario: Modifier un paquet de carte avec une/des cartes dans la liste de restriction
+      etant_donne: 
+        - Le paquet de carte que l'utilisateur veut modifier existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code erreur 200.
+        - L'API ajoute dans la liste de carte du paquet même s'ils sont dans la liste de restriction.
