@@ -1,0 +1,73 @@
+version : "0.1"
+
+récits:
+#visiteur
+  titre: Consulter un paquet de cartes
+  label: [deck, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "visiteur"
+    recit: >
+      En tant que visiteur, j'ai besoin de consulter un paquet de cartes 
+      afin de pouvoir consulter chaque carte individuel dans le paquet.
+  utilsateur_systeme: 
+    acteurs: [Site web public]
+    recit: >
+      En tant qu'application site web public, j'ai besoin d'obtenir chaque carte individuelle dans le paquet de cartes
+      afin de la présenter au client.   
+    critere_acceptation:
+#existant
+      scenario: Consultation d'un paquet de carte existant
+      etant_donne: 
+        - Le paquet de carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - La liste de carte du paquet s'affiche à l'écran du visiteur.
+#non existant
+      scenario: Consultation d'un paquet de carte non existant
+      etant_donne: 
+        - Un paquet de carte correspandant à l'identifiant demandé n'existe pas.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 403
+        - La liste de carte dans le paquet ne s'affiche pas à l'écran du visiteur
+
+#joueur
+  titre: Consulter un paquet de cartes en tant qu'un joueur authentifié
+  label: [deck, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "joueur"
+    recit: >
+      En tant que joueur authentifié, j'ai besoin de consulter un paquet de cartes 
+      afin de pouvoir consulter chaque carte individuel dans le paquet.
+  utilsateur_systeme: 
+    acteurs: [Site web public]
+    recit: >
+      En tant qu'application site web public, j'ai besoin d'obtenir chaque carte individuelle dans le paquet de cartes
+      afin de la présenter au client.   
+    critere_acceptation:
+#existant
+      scenario: Consultation d'un paquet de carte existant
+      etant_donne: 
+        - Le paquet de carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - La liste de carte du paquet s'affiche à l'écran du visiteur.
+#non existant
+      scenario: Consultation d'un paquet de carte non existant
+      etant_donne: 
+        - Un paquet de carte correspandant à l'identifiant demandé n'existe pas.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 403
+        - La liste de carte dans le paquet ne s'affiche pas à l'écran du visiteur
+
