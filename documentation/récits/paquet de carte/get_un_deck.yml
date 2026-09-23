@@ -33,8 +33,8 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 403
-        - La liste de carte dans le paquet ne s'affiche pas à l'écran du visiteur
+        - L'API retourne le code 404
+        - L'application retourne une erreur à l'utilisateur que le paquet de carte n'existe plus.
 
 #joueur
   titre: Consulter un paquet de cartes en tant qu'un joueur authentifié
@@ -59,7 +59,7 @@ récits:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
         - L'API retourne le code 200.
-        - La liste de carte du paquet s'affiche à l'écran du visiteur.
+        - La liste de carte du paquet s'affiche à l'écran du joueur.
 #non existant
       scenario: Consultation d'un paquet de carte non existant
       etant_donne: 
@@ -68,6 +68,6 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 403
-        - La liste de carte dans le paquet ne s'affiche pas à l'écran du visiteur
+        - L'API retourne le code 404.
+        - L'application retourne une erreur à l'utilisateur que le paquet de carte n'existe plus.
 

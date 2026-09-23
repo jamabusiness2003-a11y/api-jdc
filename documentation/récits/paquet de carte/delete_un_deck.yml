@@ -1,0 +1,83 @@
+version : 0.1
+#deck = paquet de cartes
+
+récit:
+#joueur
+  titre: Supprimer un paquet de cartes
+  label: [deck, delete, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "joueur"
+    recit: >
+      En tant que joueur authentifié, j'ai besoin de supprimer un paquet de cartes 
+      afin de le retirer définitivement de mon compte.
+  utilsateur_systeme: 
+    acteurs: [Système de création des decks de cartes]
+    recit: >
+      En tant que le système de création des decks de cartes, j'ai besoin de supprimer le paquet de cartes 
+      incluant chaque carte individuelle afin de la retirer définitivement.   
+    critere_acceptation:
+  #existant
+      scenario: Supprimer un paquet de carte existant
+      etant_donne: 
+        - Le paquet de carte que l'utilisateur veut supprimer existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - Le paquet de carte et ses contenus sont supprimés avec succès.
+  #non existant
+      scenario: Supprimer un paquet de carte non existant
+      etant_donne: 
+        - Le paquet de carte que l'utilisateur veut supprimer n'existe pas.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 404.
+        - L'application affiche une erreur que le paquet de cartes n'existe pas dans la base donnée.
+  #un paquet de carte avec aucun contenu
+      scenario: Supprimer un paquet de carte avec aucun contenu existant
+      etant_donne: 
+        - Le paquet de carte que l'utilisateur veut supprimer existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - Le paquet de carte du est supprimé avec succès.
+
+#administrateur
+  titre: Supprimer un paquet de cartes
+  label: [deck, delete, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    recit: >
+      En tant qu'administrateur, j'ai besoin de supprimer un paquet de cartes dans des comptes de joueur
+      afin de le retirer définitivement de leur compte et de la base de donnée.
+  utilsateur_systeme: 
+    acteurs: [Système de création des decks de cartes]
+    recit: >
+      En tant que le système de création des decks de cartes, j'ai besoin de supprimer ce paquet de cartes et 
+      ses contenus de la base de donnée afin de le retirer définitivement.   
+    critere_acceptation:
+  #existant
+      scenario: Supprimer un paquet de carte existant
+      etant_donne: 
+        - Le paquet de carte que l'administrateur veut supprimer existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - Le paquet de carte et ses contenus sont supprimés avec succès.
+  #non existant
+      scenario: Supprimer un paquet de carte non existant
+      etant_donne: 
+        - Le paquet de carte que l'administrateur veut supprimer n'existe pas.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 404.
+        - L'application donne un code d'erreur que le paquet de cartes n'existe pas.
