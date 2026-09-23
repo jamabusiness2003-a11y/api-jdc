@@ -7,19 +7,19 @@ recits :
     acteur: Joueur
     recit: >
       En tant que joueur, je veux créer un nouveaux paquet 
-      afin que je puisse avoir mon propre paquet.
+      afin que je puisse l'intégrer dans mon compte.
   utilisateur_systeme:
-    acteurs: [Application Système]
+    acteurs: [Système de création des decks de cartes]
     recit: >
-      En tant qu'application système, je veux transmettre les information d'un nouveau paquet
-      afin de la créer dans le système.
+      En tant que système, je veux transmettre les informations d'un nouveau paquet
+      afin de le créer dans le système.
   critères_acceptation:
     - scenario: Création d'un paquet
       etant_donne:
-        - L'application dispose d'un jeton valide associé au joueur.
+        - Le sytème dispose d'un jeton valide associé au joueur.
         - Toutes les informations requises pour créer le paquet sont valides.
       lorsque:
-        - L'application demande la création d'un paquet.
+        - Le système demande la création d'un paquet.
       alors:
         - Le paquet est créée.
         - Un identifiant unique lui est attribué.
@@ -27,28 +27,28 @@ recits :
           la code 201.
     - scenario: Données de création invalides
       etant_donne:
-        - L'application dispose d'un jeton valide associé au joueur.
+        - Le système dispose d'un jeton valide associé au joueur.
         - Une ou plusieurs informations requises sont absentes ou invalides.
       lorsque:
-        - L'application demande la création d'un paquet.
+        - Le système demande la création d'un paquet.
       alors:
         - Le paquet n'est pas créée.
         - L'API retourne une erreur décrivant les données invalide et 
           la code 400.
     - scenario: Création sans jeton valide
       etant_donne:
-        - L'application ne dispose pas d'un jeton valide.
+        - Le système ne dispose pas d'un jeton valide.
       lorsque:
-        - L'application demande la création d'un paquet.
+        - Le système demande la création d'un paquet.
       alors:
         - Le paquet n'est pas créée.
         - L'API retourne une erreur d'authentification et 
           la code 401.
     - scenario: Création avec un rôle insuffisant
       etant_donne:
-        - L'application dispose d'un jeton valide qui n'est pas associé au rôle joueur.
+        - Le système dispose d'un jeton valide qui n'est pas associé au rôle joueur.
       lorsque:
-        - L'application demande la création d'un paquet.
+        - Le système demande la création d'un paquet.
       alors:
         - Le paquet n'est pas créée.
         - L'API retourne une erreur d'autorisation et 

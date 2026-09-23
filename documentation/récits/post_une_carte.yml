@@ -1,0 +1,55 @@
+version: "0.1"
+
+recits: 
+  titre: Créer une carte
+  labels: [cartes, post, recit_utilisateur]
+  utilisateur_final:
+    acteur: Administrateur
+    recit: >
+      En tant qu'administrateur, je veux créer une nouvelle carte 
+      afin que de permettre aux joueurs de l'utilisées.
+  utilisateur_systeme:
+    acteurs: [Système d'administration]
+    recit: >
+      En tant que système d'administration, je veux transmettre les informations d'une nouvelle carte 
+      afin de la créer dans le système.
+  critères_acceptation:
+    - scenario: Création d'une carte
+      etant_donne:
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+        - Toutes les informations requises pour créer la carte sont valides.
+      lorsque:
+        - Le système demande la création d'une carte.
+      alors:
+        - La carte est créée.
+        - Un identifiant unique lui est attribué.
+        - L'API retourne l'informations de la carte et 
+          la code 201.
+    - scenario: Données de création invalides
+      etant_donne:
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+        - Une ou plusieurs informations requises sont absentes ou invalides.
+      lorsque:
+        - Le système demande la création d'une carte.
+      alors:
+        - La carte n'est pas créée.
+        - L'API retourne une erreur décrivant les données invalide et 
+          la code 400.
+    - scenario: Création sans jeton valide
+      etant_donne:
+        - Le système ne dispose pas d'un jeton valide.
+      lorsque:
+        - Le système demande la création d'une carte.
+      alors:
+        - La carte n'est pas créée.
+        - L'API retourne une erreur d'authentification et 
+          la code 401.
+    - scenario: Création avec un rôle insuffisant
+      etant_donne:
+        - Le système dispose d'un jeton valide qui n'est pas associé au rôle administrateur.
+      lorsque:
+        - Le système demande la création d'une carte.
+      alors:
+        - La carte n'est pas créée.
+        - L'API retourne une erreur d'autorisation et 
+          la code 403.
