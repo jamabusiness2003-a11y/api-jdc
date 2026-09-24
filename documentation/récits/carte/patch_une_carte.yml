@@ -3,7 +3,7 @@ version : 0.1
 récit:
 #administrateur
   titre: Modifier une carte
-  label: [deck, patch, recit_utilisateur]
+  label: [carte, patch, recit_utilisateur]
   utilisateur_final: 
     acteur: "administrateur"
     récit: >

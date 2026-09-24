@@ -1,0 +1,109 @@
+version : 0.1
+
+récit:
+#joueur
+  titre: Consulter une compte utilisateur
+  label: [utilisateur, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "joueur"
+    récit: >
+      En tant que joueur, j'ai besoin de me connecter dans mon compte
+      afin d'entrer dans mon compte.
+  utilsateur_système: 
+    acteurs: [Site web public]
+    récit: >
+      En tant que le site web public, j'ai besoin de me connecter dans mon compte
+      afin d'accéder à ma liste de paquets de carte.   
+    critère_acceptation:
+  #compte existant
+      scénario: Consulter un compte d'utilisateur existant
+      étant_donné: 
+        - Le compte du joueur existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API reconnait les informations que le joueur a entré. Donc, il lui laisse entrer dans  
+          son compte.
+  #compte non existant
+      scénario: Consulter un compte d'utilisateur non existant
+      étant_donné: 
+        - La compte du joueur n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API ne reconnait pas les informations que le joueur a entré. Donc, il ne lui laisse pas entrer dans  
+          son compte ou simplement il doit rentrer avec les bonnes informations si le compte existe.
+
+#administrateur
+  titre: Consulter un compte utilisateur
+  label: [utilisateur, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'administrateur, j'ai besoin de me connecter dans mon compte
+      afin de consulter les comptes corrompues et de changer certains fonctionnalités.
+  utilsateur_système: 
+    acteurs: [Application système admin, contrôle des comptes]
+    récit: >
+      En tant que le système d'administration, j'ai besoin de connecter au compte de l'admin
+      afin d'utiliser son application dans le rôle d'admin.   
+    critère_acceptation:
+  #existant
+      scénario: Consulter un compte d'utilisateur existant
+      étant_donné: 
+        - Le compte d'un utilisateur existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API reconnait les informations du compte que l'administrateur recherche. Donc, il affiche
+          les détails de ce compte.
+  #compte non existant
+      scénario: Consulter un compte d'utilisateur non existant
+      étant_donné: 
+        - Le compte d'un utilisateur n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API ne trouve pas le compte recherché.
+        - L'API affiche un code d'erreur 404.
+
+  #technicien
+  titre: Consulter un compte utilisateur
+  label: [utilisateur, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "membre technicien"
+    récit: >
+      En tant qu'un membre technicien, j'ai besoin de me connecter dans mon compte
+      afin de fermer ou résoudre les comptes corrompues et de changer certains fonctionnalités
+      dans les comptes utilisateurs.
+  utilsateur_système: 
+    acteurs: [Contrôle des comptes]
+    récit: >
+      En tant que le système de contrôle des comptes, j'ai besoin de connecter au compte du technicien
+      afin d'utiliser les fonctionnalités d'un technicien.   
+    critère_acceptation:
+  #existant
+      scénario: Consulter un compte d'utilisateur existant
+      étant_donné: 
+        - Le compte d'un utilisateur existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API reconnait les informations du compte que le technicien recherche. Donc, il affiche
+          les détails de ce compte.
+  #compte non existant
+      scénario: Consulter un compte d'utilisateur non existant
+      étant_donné: 
+        - Le compte d'un utilisateur n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API ne trouve pas le compte recherché.
+        - L'API affiche un code d'erreur 404.
+
