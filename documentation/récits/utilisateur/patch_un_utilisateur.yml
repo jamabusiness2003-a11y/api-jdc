@@ -1,0 +1,88 @@
+version : "0.1"
+
+récit:
+#membre technicien
+  titre: Modifier et régler les bugs d'un compte utilisateur
+  label: [utilisateur, patch, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "membre technicien"
+    récit: >
+      En tant qu'un membre technicien, j'ai besoin de modifier les paramètres d'un compte utilisateur
+      afin de m'assurer quel est fonctionnel.
+  utilsateur_système: 
+    acteurs: [système de contrôle de compte]
+    récit: >
+      En tant que le système de contrôle de compte, je veux modifier un compte
+      afin que l'utilisateur soit capable d'utiliser son compte.   
+    critère_acceptation:
+  #modifier le rôle d'un compte existant
+      scénario: Modifier le rôle d'un compte d'utilisateur existant
+      étant_donné: 
+        - Le compte d'utilisateur recherché par le technicien existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - Le rôle de l'utilisateur est changé de joueur à technicien.
+  #modifier le rôle d'un compte inexistant
+      scénario: Modifier le rôle d'un compte d'utilisateur inexistant
+      étant_donné: 
+        - Le compte d'utilisateur recherché par le technicien n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - Le compte n'est pas modifié.
+        - Il n'y a rien de changé.
+  #modifier le rôle d'un compte avec un jeton invalide
+      scénario: Modifier le rôle d'un compte d'utilisateur avec un jeton invalide
+      étant_donné: 
+        - Le compte d'utilisateur recherché par le technicien existe.
+        - L'application dispose d'un jeton invalide.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - Le compte n'est pas modifié en raison que le jeton est invalide.
+  #modifier un compte avec un rôle insuffisant
+      scénario: Modifier un compte d'administrateur avec un rôle insuffisant
+      étant_donné: 
+        - Le compte d'administrateur recherché par le technicien existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - Le compte n'est pas modifié en raison que le rôle est insuffisant à faire cette action.
+#administrateur
+  titre: Modifier un compte utilisateur
+  label: [utilisateur, patch, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'un administrateur, j'ai besoin de modifier les paramètres et les rôles d'un compte utilisateur
+      afin de m'assurer quel est fonctionnel à son rôle.
+  utilsateur_système: 
+    acteurs: [système d'administration]
+    récit: >
+      En tant que le système d'administration, je veux modifier un compte
+      afin que le compte de l'utilisateur soit fonctionnel à son rôle.   
+    critère_acceptation:
+  #modifier le rôle d'un compte existant
+      scénario: Modifier le rôle d'un compte d'utilisateur existant
+      étant_donné: 
+        - Le compte d'utilisateur recherché par l'administrateur existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - Le paramètre du compte est modifié.
+        - Le rôle de l'utilisateur est changé de technicien à administrateur.
+  #modifier le rôle d'un compte inexistant
+      scénario: Modifier le rôle d'un compte d'utilisateur inexistant
+      étant_donné: 
+        - Le compte d'utilisateur recherché par l'administrateur n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - Le compte n'est pas modifié en raison qu'il n'existe pas.
+  
