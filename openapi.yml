@@ -79,7 +79,7 @@ paths:
                       cout: 3
                       puissance: 3000
                       mots_clefs: Camouflée
-                      texte_effet: Lorsque jouée, pige 2 carte.
+                      texte_effet: Lorsque jouée, pige 1 carte.
                     - carte_id: 2
                       nom: Gobelin Barde
                       type: Invoquation
@@ -149,38 +149,20 @@ paths:
           description: Carte créée avec succès
           content:
             application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
               examples:
-                PetitGobelin:
-                  summary: Vue retourné de la création de la carte
+                administrateur:
                   value:
-                    carte_id:
-                      type: integer
-                      format: int64
-                      example: 4
-                    nom:
-                      type: string
-                      example: Petit Gobelin
-                    type:
-                      type: string
-                      example: Invoquation
-                    code_identifiant:
-                      type: string
-                      example: PP01-004
-                    rarete:
-                      type: string
-                      example: C
-                    cout:
-                      type: string
-                      example: 1
-                    puissance:
-                      type: int16
-                      example: 1000
-                    mots_clef:
-                      type: string
-                      example: null
-                    texte_effet:
-                      type: string
-                      example: Lorsque jouée, pige 1 carte. 
+                    carte_id: 1
+                    nom: Petit Gobelin
+                    type: Invoquation
+                    code_identifiant: EXT01-003
+                    rarete: U
+                    cout: 1
+                    puissance: 1000
+                    mots_clefs: null
+                    texte_effet: Lorsque jouée, pige 2 carte.
         "400":
           $ref: '#components/responses/RequeteInvalide'
         "401":
