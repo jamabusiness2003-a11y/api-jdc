@@ -1,0 +1,10 @@
+version: "0.1"
+
+recits: 
+  titre: Remplacer une carte
+  labels: [cartes, post, recit_utilisateur]
+  utilisateur_final:
+    acteur: Administrateur
+    recit: >
+      En tant qu'administrateur, je veux remplacer une carte par une nouvelle 
+      afin que de mettre à jour la qualité des cartes.
