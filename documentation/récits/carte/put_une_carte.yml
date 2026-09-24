@@ -2,7 +2,7 @@ version: "0.1"
 
 recits: 
   titre: Remplacer une carte
-  labels: [cartes, post, recit_utilisateur]
+  labels: [cartes, put, recit_utilisateur]
   utilisateur_final:
     acteur: Administrateur
     recit: >
