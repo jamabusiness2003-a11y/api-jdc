@@ -342,6 +342,18 @@ paths:
                       mot_de_passe: root1234!/$%?&*
                       date_de_creation: 2017-10-18T10:30:00Z
                       role: Utilisateur
+                    - utilisateur_id: 2
+                      nom_utilisateur: Utilisateur2345
+                      courriel: utilisateur2345@gmail.com
+                      mot_de_passe: toor1234!/$%?&*
+                      date_de_creation: 2018-10-18T10:30:00Z
+                      role: Utilisateur
+                    - utilisateur_id: 3
+                      nom_utilisateur: Admin12
+                      courriel: admin12@gmail.com
+                      mot_de_passe: admin1234!/$%?&*
+                      date_de_creation: 2019-10-18T10:30:00Z
+                      role: Administrateur
     post:
       tags:
         - Utilisateurs
