@@ -69,16 +69,17 @@ paths:
               schema:
                 $ref: '#/components/schemas/Carte'
               examples:
-                value:
-                  carte_id: 2
-                  nom: Gobelin Barde
-                  type: Invoquation
-                  code_identifiant: EXT01-002
-                  rarete: U
-                  cout: 3
-                  puissance: 3000
-                  mots_clefs: null
-                  texte_effet: En jeu, les [Gobelin] ont +1000 puissance
+                gobelinBarde:
+                  value:
+                    carte_id: 2
+                    nom: Gobelin Barde
+                    type: Invoquation
+                    code_identifiant: EXT01-002
+                    rarete: U
+                    cout: 3
+                    puissance: 3000
+                    mots_clefs: null
+                    texte_effet: En jeu, les [Gobelin] ont +1000 puissance
         "400":
           $ref: '#components/responses/RequeteInvalide'
 
