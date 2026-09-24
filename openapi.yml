@@ -262,12 +262,12 @@ paths:
                   $ref: '#/components/schemas/Carte'
             examples:
               administrateur:
-                summary: Remplacement de la carte; Petit Gobelin
+                summary: Modification de la carte; Petit Gobelin
                 value:
                   puissance: 1500
       responses:
         "200":
-          description: Carte remplacée avec succès
+          description: Carte modifiée avec succès
           content:
             application/json:
               schema:
