@@ -159,6 +159,12 @@ paths:
         - Cartes
       summary: Obtenir une carte
       operationId: obtenirCarte
+      description: |
+        Retourne la carte reliée à l'id donnée en paramètre.
+
+        ```http
+        GET /cartes/1
+        ```
       responses:
         "200":
           description: Carte retourné avec succès
