@@ -372,12 +372,13 @@ paths:
                       date_de_creation: "2019-10-18T10:30:00Z"
                       role: Administrateur
                   visiteur:
-                    - utilisateur_id: 1
-                      nom_utilisateur: Utilisateur1234
-                    - utilisateur_id: 2
-                      nom_utilisateur: Utilisateur2345
-                    - utilisateur_id: 3
-                      nom_utilisateur: Admin12
+                    value:
+                      - utilisateur_id: 1
+                        nom_utilisateur: Utilisateur1234
+                      - utilisateur_id: 2
+                        nom_utilisateur: Utilisateur2345
+                      - utilisateur_id: 3
+                        nom_utilisateur: Admin12
     post:
       tags:
         - Utilisateurs
