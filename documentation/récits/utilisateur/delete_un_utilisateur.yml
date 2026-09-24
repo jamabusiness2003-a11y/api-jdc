@@ -1,0 +1,27 @@
+version : "0.1"
+
+récit:
+#joueur
+  titre: Supprimer un compte utilisateur
+  label: [utilisateur, supprimer, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "membre technicien"
+    récit: >
+      En tant qu'un membre technicien, j'ai besoin de me connecter dans mon compte
+      afin d'entrer dans mon compte.
+  utilsateur_système: 
+    acteurs: [contrôle de compte]
+    récit: >
+      En tant que l'application de contrôle de compte, j'ai besoin de me connecter dans mon compte
+      afin d'accéder à ma liste de paquets de carte.   
+    critère_acceptation:
+  #compte existant
+      scénario: Consulter un compte d'utilisateur existant
+      étant_donné: 
+        - Le compte du joueur existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API reconnait les informations que le joueur a entré. Donc, il lui laisse entrer dans  
+          son compte.

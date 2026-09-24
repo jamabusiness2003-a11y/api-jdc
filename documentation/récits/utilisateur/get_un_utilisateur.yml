@@ -1,8 +1,8 @@
-version : 0.1
+version : "0.1"
 
 récit:
 #joueur
-  titre: Consulter une compte utilisateur
+  titre: Consulter un compte utilisateur
   label: [utilisateur, get, recit_utilisateur]
   utilisateur_final: 
     acteur: "joueur"
