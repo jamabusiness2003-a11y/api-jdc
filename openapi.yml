@@ -332,7 +332,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Utilisateur'
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Utilisateur'
               examples:
                 visiteur:
                   value:
