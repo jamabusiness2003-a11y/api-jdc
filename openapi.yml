@@ -327,7 +327,21 @@ paths:
       operationId: obtenirUtilisateurs
       responses:
         "200":
+          "200":
           description: Liste des utilisateurs retournée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Utilisateur'
+              examples:
+                visiteur:
+                  value:
+                    - utilisateur_id: 1
+                      nom_utilisateur: Utilisateur1234
+                      courriel: utilisateur1234@gmail.com
+                      mot_de_passe: root1234!/$%?&*
+                      date_de_creation: 2017-10-18T10:30:00Z
+                      role: Utilisateur
     post:
       tags:
         - Utilisateurs
@@ -453,6 +467,38 @@ components:
         texte_effet:
           type: string
           example: Lorsque jouée, pige 2 carte.
+    Utilisateur:
+      type: object
+      required:
+        - utilisateur_id
+        - nom_utilisateur
+        - courriel
+        - mot_de_passe
+        - date_de_creation
+        - role
+      properties:
+        utilisateur_id:
+          type: integer
+          format: int64
+          example: 1
+        nom_utilisateur:
+          type: string
+          example: Utilisateur1234
+        courriel:
+          type: string
+          example: utilisateur1234@gmail.com
+        mot_de_passe:
+          type: string
+          example: root1234!/$%?&*
+        date_de_creation:
+          type: string
+          format: date-time
+          example: 2017-10-18T10:30:00Z
+        role:
+          type: string
+          enum:
+            - Utilisateur
+            - Administrateur
   responses:
     RequeteInvalide:
       description: Un ou plusieurs paramètres ou champs sont invalides.
