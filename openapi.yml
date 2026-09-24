@@ -115,17 +115,17 @@ paths:
                   $ref: '#/components/schemas/Carte'
             examples:
               administrateur:
+                summary: Ajout de la carte; Petit Gobelin
                 value:
-                carte_id: 1
-                nom: Petit Gobelin
-                type: Invoquation
-                code_identifiant: EXT01-003
-                rarete: U
-                cout: 1
-                puissance: 1000
-                mots_clefs: null
-                texte_effet: Lorsque jouée, pige 2 carte.
-
+                  carte_id: 1
+                  nom: Petit Gobelin
+                  type: Invoquation
+                  code_identifiant: EXT01-003
+                  rarete: U
+                  cout: 1
+                  puissance: 1000
+                  mots_clefs: null
+                  texte_effet: Lorsque jouée, pige 2 carte.
       responses:
         "201":
           description: Carte créée avec succès
