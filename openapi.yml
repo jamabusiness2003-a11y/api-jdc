@@ -252,7 +252,7 @@ paths:
         Modifie la carte reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
 
         ```http
-        PUT /cartes/1
+        PATCH /cartes/1
         ```
       requestBody:
         required: true
@@ -297,6 +297,12 @@ paths:
         - Cartes
       summary: Supprimer une carte
       operationId: supprimerCarte
+      description: |
+        Supprime la carte reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        DELETE /cartes/1
+        ```
       responses:
         '204':
           description: Carte supprimée avec succès
