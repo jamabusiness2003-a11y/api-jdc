@@ -69,17 +69,26 @@ paths:
               schema:
                 $ref: '#/components/schemas/Carte'
               examples:
-                gobelinBarde:
+                visiteur:
                   value:
-                    carte_id: 2
-                    nom: Gobelin Barde
-                    type: Invoquation
-                    code_identifiant: EXT01-002
-                    rarete: U
-                    cout: 3
-                    puissance: 3000
-                    mots_clefs: null
-                    texte_effet: En jeu, les [Gobelin] ont +1000 puissance
+                    - carte_id: 1
+                      nom: Gobelin Fantassin
+                      type: Invoquation
+                      code_identifiant: EXT01-001
+                      rarete: C
+                      cout: 3
+                      puissance: 3000
+                      mots_clefs: Camouflé
+                      texte_effet: Lorsque jouée, pige 2 carte
+                    - carte_id: 2
+                      nom: Gobelin Barde
+                      type: Invoquation
+                      code_identifiant: EXT01-002
+                      rarete: U
+                      cout: 3
+                      puissance: 3000
+                      mots_clefs: null
+                      texte_effet: En jeu, les [Gobelin] ont +1000 puissance
         "400":
           $ref: '#components/responses/RequeteInvalide'
 
