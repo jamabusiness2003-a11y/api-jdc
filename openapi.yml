@@ -504,7 +504,6 @@ components:
           example: root1234!/$%?&*
         date_de_creation:
           type: string
-          format: date-time
           example: 2017-10-18T10:30:00Z
         role:
           type: string
