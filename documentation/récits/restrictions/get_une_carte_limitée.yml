@@ -1,0 +1,79 @@
+version : "0.1"
+
+récit:
+#joueur
+  titre: Consulter une carte dans la liste de restriction
+  label: [utilisateur, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "joueur"
+    récit: >
+      En tant que joueur, je veux consulter une carte qui fait partie de la liste de restrictions
+      afin de voir combien de copie que je peux ajouter dans mon paquet de carte.
+  utilsateur_système: 
+    acteurs: [Site web public]
+    récit: >
+      En tant que le site web public, j'ai besoin d'obtenir les informations détaillées de la carte
+      afin de le présenter à l'utilisateur.   
+    critère_acceptation:
+  #rechercher une carte limitée existante
+      scénario: Consulter une carte limitée existante
+      étant_donné: 
+        - La carte existe dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API trouve la carte recherché et il montre les détails au joueur.
+        - Les informations permettent d'identifier les différents détails de la carte.
+  #rechercher une carte limitée inexistante
+      scénario: Consulter une carte limitée inexistante
+      étant_donné: 
+        - La carte n'existe pas dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API ne trouve pas la carte dans la liste de restriction ni dans la base de donnée.
+  #rechercher une carte limitée qui ne fait pas partie de la liste de restriction 
+      scénario: Consulter une carte qui n'est pas limitée
+      étant_donné: 
+        - La carte existe dans la base de donnée.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API ne trouve pas la carte dans la liste de restriction, mais il est dans la base de donnée.
+        - Il montre les détails de la carte ainsi qu'elle peut être inlcue dans les paquets de carte.
+#administrateur
+  titre: Consulter une carte dans la liste de restriction
+  label: [utilisateur, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'administrateur, je veux consulter une carte qui fait partie de la liste de restrictions
+      afin de voir combien de copie que je peux ajouter dans un paquet de carte.
+  utilsateur_système: 
+    acteurs: [Système d'administration]
+    récit: >
+      En tant que le système d'administration, j'ai besoin d'obtenir les informations détaillées de la carte
+      afin de le présenter à l'administrateur.   
+    critère_acceptation:
+  #rechercher une carte limitée existante
+      scénario: Consulter une carte limitée existante
+      étant_donné: 
+        - La carte existe dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API trouve la carte recherché et il montre les détails au administrateur.
+        - Les informations permettent d'identifier les différentes détails de la carte.
+  #rechercher une carte limitée existante
+      scénario: Consulter une carte limitée inexistante
+      étant_donné: 
+        - La carte n'existe pas dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API ne trouve pas la carte dans la liste de restriction.

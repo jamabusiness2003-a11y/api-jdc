@@ -1,0 +1,38 @@
+version : "0.1"
+
+récit:
+#administrateur
+  titre: Supprimer une carte dans la liste de restriction
+  label: [utilisateur, supprimer, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'administrateur, je veux supprimer une carte de la liste de restriction
+      afin de l'enlever définitivement.
+  utilsateur_système: 
+    acteurs: [Système d'administration]
+    récit: >
+      En tant que le système d'administration, j'ai besoin de supprimer une carte de la liste de restriction  
+      afin de l'enlever de la base de donnée et qu'elle soit inaccessible.   
+    critère_acceptation:
+  #supprimer une carte limitée
+      scénario: Supprimer une carte limitée qui fait partie de la liste
+      étant_donné: 
+        - La carte existe dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API trouve la carte recherchée et elle est supprimée.
+        - La carte devient inaccessible. 
+  #supprimer une carte limitée inexistante
+      scénario: Supprimer une carte limitée inexistante
+      étant_donné: 
+        - La carte n'existe pas dans la liste de restriction, ni dans la base de donnée.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API ne trouve pas la carte dans la base de donnée ni dans la liste.
+        - Aucune action est requise.
+

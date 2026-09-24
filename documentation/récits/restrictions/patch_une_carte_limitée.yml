@@ -1,0 +1,49 @@
+version : "0.1"
+
+récit:
+#administrateur
+  titre: Modifier une carte dans la liste de restriction
+  label: [utilisateur, patch, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'administrateur, je veux modifier les détails d'une carte
+      afin de l'ajouter ou de l'enlever de la liste de restriction.
+  utilsateur_système: 
+    acteurs: [Système d'administration]
+    récit: >
+      En tant que le système d'administration, j'ai besoin de changer l'état de la carte 
+      afin de l'ajouter ou de l'enlever de la liste de restriction.   
+    critère_acceptation:
+  #enlever une carte limitée de la liste
+      scénario: Modifier une carte limitée qui fait partie de la liste
+      étant_donné: 
+        - La carte existe dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+        - Nouvelle état de la carte.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API trouve la carte recherché et il change à l'état qu'il peut être inclut dans tous les paquets de carte.
+        - Les informations permettent d'identifier si la carte n'est plus dans la liste de restriction.
+  #ajouter une carte limitée
+      scénario: Modifier une carte limitée qui ne fait pas partie de la liste
+      étant_donné: 
+        - La carte n'existe pas dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+        - Nouvelle état de la carte.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API trouve la carte recherché et il change l'état à une carte limitée dans la liste de restriction.
+        - Les informations détaillées permettent d'identifier si la carte est inclut dans la liste de restriction.
+  #rechercher une carte limitée inexistante
+      scénario: Modifier une carte limitée inexistante
+      étant_donné: 
+        - La carte n'existe pas dans la liste de restriction ni dans la base de donnée.
+        - L'application dispose d'un jeton valide.
+        - Nouvelle état de la carte.
+      lorsque:
+        - L'application cherche la carte dans la base de donnée.
+      alors:
+        - L'API retourne un code erreur que la carte est introuvable.
