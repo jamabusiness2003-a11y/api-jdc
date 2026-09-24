@@ -1,0 +1,39 @@
+version : "0.1"
+
+récit:
+#joueur
+  titre: Consulter plusieurs cartes
+  label: [utilisateur, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "joueur"
+    récit: >
+      En tant que joueur, je veux consulter la liste de carte qui est disponible dans l'application
+      afin de voir tous les différents types de cartes.
+  utilsateur_système: 
+    acteurs: [Site web public]
+    récit: >
+      En tant que le site web public, j'ai besoin d'obtenir tous les cartes de la base de donnée
+      incluant les cartes limitées afin de le présenter à l'utilisateur.   
+    critère_acceptation:
+  #rechercher des cartes avec des noms similaires
+      scénario: Consulter des cartes avec des noms similaires
+      étant_donné: 
+        - Les cartes existent dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+        - Recherchez une carte avec un nom générique.
+      lorsque:
+        - L'application cherche les cartes qui correspondent à ce nom dans la base de donnée.
+      alors:
+        - L'API trouve les cartes qui correspondent à ce nom et il montre la liste au joueur.
+        - Chaque carte est montrée au joueur dans une liste. Donc, le joueur doit inspecter 
+          chaque carte individuellement.
+  #rechercher des cartes sans de jeton valide
+      scénario: Consulter des cartes sans de jeton valide
+      étant_donné: 
+        - Les cartes existent dans la liste de restriction.
+        - L'application dispose d'un jeton invalide.
+        - Recherchez une carte avec un nom générique.
+      lorsque:
+        - L'application cherche les cartes qui correspondent à ce nom dans la base de donnée.
+      alors:
+        - L'API ne fait pas l'action en raison que le jeton est invalide.
