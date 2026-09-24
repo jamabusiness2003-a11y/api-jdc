@@ -160,7 +160,7 @@ paths:
       summary: Obtenir une carte
       operationId: obtenirCarte
       description: |
-        Retourne la carte reliée à l'id donnée en paramètre.
+        Retourne la carte reliée à l'id donnée en paramètre. Ne nescéssite pas de jetons ou d'authentification.
 
         ```http
         GET /cartes/1
@@ -169,7 +169,7 @@ paths:
         "200":
           description: Carte retourné avec succès
         "404":
-          description: Carte introuvable
+          $ref: '#components/responses/ElementIntrouvable'
     put:
       tags:
         - Cartes
@@ -359,8 +359,8 @@ components:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/Probleme'
-    StationIntrouvable:
-      description: Aucune station ne correspond à l'identifiant demandé.
+    ElementIntrouvable:
+      description: Aucun élement ne correspond à l'identifiant demandé.
       content:
         application/problem+json:
           schema:
