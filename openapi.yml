@@ -117,7 +117,7 @@ paths:
               administrateur:
                 summary: Ajout de la carte; Petit Gobelin
                 value:
-                  carte_id: 1
+                  carte_id: 3
                   nom: Petit Gobelin
                   type: Invoquation
                   code_identifiant: EXT01-003
@@ -136,7 +136,7 @@ paths:
               examples:
                 administrateur:
                   value:
-                    carte_id: 1
+                    carte_id: 3
                     nom: Petit Gobelin
                     type: Invoquation
                     code_identifiant: EXT01-003
@@ -168,6 +168,22 @@ paths:
       responses:
         "200":
           description: Carte retourné avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
+              examples:
+                visiteur:
+                  value:
+                    carte_id: 1
+                    nom: Gobelin Fantassin
+                    type: Invoquation
+                    code_identifiant: EXT01-001
+                    rarete: C
+                    cout: 3
+                    puissance: 3000
+                    mots_clefs: Camouflée
+                    texte_effet: Lorsque jouée, pige 1 carte.
         "404":
           $ref: '#components/responses/ElementIntrouvable'
     put:
@@ -455,7 +471,7 @@ components:
       schema:
         type: integer
         format: int64
-        example: 123
+        example: 1
     NomUtilisateur:
       name: nom_utilisateur
       in: query
