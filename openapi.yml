@@ -325,9 +325,24 @@ paths:
         - Utilisateurs
       summary: Obtenir la liste des utilisateurs
       operationId: obtenirUtilisateurs
+      description: |
+        Retourne la liste des utilisateurs. Seul les administrateurs peuvent recevoir autre information que nom_utilisateur et utilisateur_id. Les visiteurs ne peuvent pas voir de résultats.
+        
+        L'utilisation de filtres est possible.
+
+        Exemples de requêtes :
+
+        ```http
+
+        GET /utilisateurs
+
+        GET /utilisateurs?nom_utilisateur=Utilisateur
+
+        GET /cartes?nom_utilisateur=Utilisateur&id=3
+
+        ```
       responses:
         "200":
-          "200":
           description: Liste des utilisateurs retournée avec succès
           content:
             application/json:
