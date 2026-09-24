@@ -223,6 +223,7 @@ paths:
       - $ref: "#/components/parameters/Courriel"
       - $ref: "#/components/parameters/MotDePasse"
       - $ref: "#/components/parameters/DateCreation"
+      - $ref: "#/components/parameters/Role"
     get:
       tags: 
         - Utilisateurs
@@ -517,6 +518,14 @@ components:
         type: string
         format: date-time
       example: "2017-10-18T10:30:00Z"
+    Role:
+      name: role
+      in: query
+      required: false
+      description: Rôle de l'utilisateur
+      schema:
+        type: string
+      example: "Utilisateur"
     UtilisateurId:
       name: utilisateur_id
       in: path
