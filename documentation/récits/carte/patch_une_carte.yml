@@ -1,0 +1,48 @@
+version : 0.1
+
+récit:
+#administrateur
+  titre: Modifier une carte
+  label: [deck, patch, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'administrateur, j'ai besoin de modifier les détails d'une carte de la base de donnée 
+      afin de changer les détails de la carte incluant son effet.
+  utilsateur_système: 
+    acteurs: [Système d'administration]
+    récit: >
+      En tant que le système d'administration, j'ai besoin de modifier les détails de la carte
+      afin de le modifier avec les nouvelles détails et le mettre dans la base de donnée.   
+    critère_acceptation:
+  #existant
+      scénario: Modifier une carte existante
+      étant_donné: 
+        - La carte que l'administrateur veut modifier existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API modifie la carte avec les détails demandés avec succès et il remplace la vieille 
+          version de la carte avec la nouvelle.
+  #non existant
+      scénario: Modifier une carte non existante
+      étant_donné: 
+        - La carte que l'administrateur veut modifier n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API ne le trouve pas. Donc, il n'y a aucune modification de faite.
+  #modifie une carte dans la liste de restriction
+      scénario: Modifier une carte dans la liste de restriction
+      étant_donné: 
+        - La carte que l'administrateur veut modifier existe et elle est dans la liste de restriction.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API modifie la carte avec les détails demandés avec succès et il remplace la vieille 
+          version de la carte avec la nouvelle.
+        - L'API donne le choix à l'administrateur d'enlever la carte de la liste de restriction aussi si c'est
+         nécessaire.

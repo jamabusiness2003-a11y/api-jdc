@@ -9,7 +9,7 @@ récit:
     acteur: "joueur"
     recit: >
       En tant que joueur authentifié, j'ai besoin de supprimer un paquet de cartes 
-      afin de le retirer définitivement de mon compte.
+      afin de le retirer définitivement de son paquet.
   utilsateur_systeme: 
     acteurs: [Système de création des decks de cartes]
     recit: >
@@ -56,7 +56,7 @@ récit:
       En tant qu'administrateur, j'ai besoin de supprimer un paquet de cartes dans des comptes de joueur
       afin de le retirer définitivement de leur compte et de la base de donnée.
   utilsateur_systeme: 
-    acteurs: [Système de création des decks de cartes]
+    acteurs: [Application système admin]
     recit: >
       En tant que le système de création des decks de cartes, j'ai besoin de supprimer ce paquet de cartes et 
       ses contenus de la base de donnée afin de le retirer définitivement.   

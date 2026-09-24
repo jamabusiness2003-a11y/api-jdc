@@ -1,0 +1,74 @@
+version : 0.1
+
+récit:
+#joueur
+  titre: Supprimer une carte
+  label: [deck, delete, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "joueur"
+    récit: >
+      En tant que joueur authentifié, j'ai besoin de supprimer une carte de mon paquet de cartes 
+      afin de l'enlever de la liste de carte du joueur.
+  utilsateur_système: 
+    acteurs: [Système de création des decks de cartes]
+    récit: >
+      En tant que le système de création des decks de cartes, j'ai besoin de supprimer la carte du paquet
+      afin de la retirer définitivement.   
+    critère_acceptation:
+  #existant
+      scénario: Supprimer une carte existante
+      étant_donné: 
+        - La carte que l'utilisateur veut supprimer existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - La carte dans le paquet est supprimée avec succès.
+  #non existant
+      scénario: Supprimer une carte non existante
+      étant_donné: 
+        - La carte que l'utilisateur veut supprimer n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 404.
+        - L'API retourne une réponse que la carte n'existe plus ou elle est déjà supprimée.
+
+#administrateur
+  titre: Supprimer une carte de la base de donnée
+  label: [deck, delete, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'administrateur, j'ai besoin de supprimer une carte de mon paquet de cartes préfais et de la base
+      de donnée afin de l'enlever de la liste de carte ainsi que l'enlever de l'application complètement.
+  utilsateur_système: 
+    acteurs: [Système de création des decks de cartes]
+    récit: >
+      En tant que le système de création des decks de cartes, j'ai besoin de supprimer la carte du paquet
+      afin de la retirer définitivement.   
+    critère_acceptation:
+  #existant
+      scénario: Supprimer une carte existante dans la base de donnée
+      étant_donné: 
+        - La carte que l'administrateur veut supprimer existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - La carte dans la base de donnée est supprimée avec succès.
+  #non existant
+      scénario: Supprimer une carte non existante dans la base de donnée
+      étant_donné: 
+        - La carte que l'administrateur veut supprimer n'existe pas.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche cette carte dans la base de donnée
+      alors:
+        - L'API retourne le code 404.
+        - L'API retourne pour le code d'erreur pour dire qu'il n'existe pas dans la base de donnée. 
+  
+

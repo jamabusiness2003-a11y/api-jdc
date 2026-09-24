@@ -6,18 +6,18 @@ récit:
   label: [deck, patch, recit_utilisateur]
   utilisateur_final: 
     acteur: "joueur"
-    recit: >
+    récit: >
       En tant que joueur authentifié, j'ai besoin de modifier un paquet de cartes 
       afin de changer la liste de carte qui reflète ma stratégie et à mon goût.
-  utilsateur_systeme: 
+  utilsateur_système: 
     acteurs: [Système de création des decks de cartes]
-    recit: >
+    récit: >
       En tant que le système de création des decks de cartes, j'ai besoin de modifier le paquet de cartes 
       incluant chaque carte individuelle afin de contenir les modifications de l'utilisateur.   
-    critere_acceptation:
+    critère_acceptation:
   #existant
-      scenario: Modifier un paquet de carte existant
-      etant_donne: 
+      scénario: Modifier un paquet de carte existant
+      étant_donné: 
         - Le paquet de carte que l'utilisateur veut modifier existe.
         - L'application dispose d'un jeton valide 
       lorsque:
@@ -26,8 +26,8 @@ récit:
         - L'API retourne le code 200.
         - La liste de carte dans le paquet de carte sont modifiés avec succès.
   #non existant
-      scenario: Modifier un paquet de carte non existant
-      etant_donne: 
+      scénario: Modifier un paquet de carte non existant
+      étant_donné: 
         - Le paquet de carte que l'utilisateur veut modifier n'existe pas.
         - L'application dispose d'un jeton valide 
       lorsque:
@@ -37,8 +37,8 @@ récit:
         - La liste de carte dans le paquet de carte ne sont pas modifiés en raison qu'il n'existe pas
           dans la base de donnée.
   #change/ajoute une carte qui est dans la liste de restriction
-      scenario: Modifier un paquet de carte avec une carte dans la liste de restriction
-      etant_donne: 
+      scénario: Modifier un paquet de carte avec une carte dans la liste de restriction
+      étant_donné: 
         - Le paquet de carte que l'utilisateur veut modifier existe.
         - L'application dispose d'un jeton valide 
       lorsque:
@@ -86,8 +86,8 @@ récit:
         - La liste de carte dans le paquet de carte ne sont pas modifiés en raison qu'il n'existe pas
           dans la base de donnée.
   #change/ajoute une/des cartes qui sont dans la liste de restriction
-      scenario: Modifier un paquet de carte avec une/des cartes dans la liste de restriction
-      etant_donne: 
+      scénario: Modifier un paquet de carte avec une/des cartes dans la liste de restriction
+      étant_donné: 
         - Le paquet de carte que l'utilisateur veut modifier existe.
         - L'application dispose d'un jeton valide 
       lorsque:
