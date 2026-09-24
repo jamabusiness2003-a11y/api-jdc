@@ -7,4 +7,61 @@ recits:
     acteur: Administrateur
     recit: >
       En tant qu'administrateur, je veux remplacer une carte par une nouvelle 
-      afin que de mettre à jour la qualité des cartes.
+      afin que de mettre à jour la carte existante.
+  utilisateur_systeme:
+    acteurs: [Système d'administration]
+    recit: >
+      En tant que système d'administration, je veux transmettre les informations d'une nouvelle carte 
+      afin de remplacer une carte existante dans le système.
+  critères_acceptation:
+    - scenario: Remplacement d'une carte
+      etant_donne:
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+        - La carte à remplacer existe
+        - Toutes les informations requises pour remplacer la carte sont valides.
+      lorsque:
+        - Le système demande le remplacement d'une carte.
+      alors:
+        - La carte existante est remplacée par la nouvelle carte.
+        - L'API retourne l'informations de la carte remplacé et 
+          la code 200.
+    - scenario: Carte inexistante
+      etant_donne:
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+        - La carte à remplacer n'existe pas.
+      lorsque:
+        - Le système demande le remplacement d'une carte.
+      alors:
+        - Aucun carte n'est créée ou modifiée.
+        - L'API retourne une erreur indiquant que la carte n'existe pas et 
+          la code 404.
+    - scenario: Données de remplacement invalides
+      etant_donne:
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+        - La carte à remplacer existe
+        - Une ou plusieurs informations requises sont absentes ou invalides.
+      lorsque:
+        - Le système demande le remplacement d'une carte.
+      alors:
+        - La carte existante n'est pas modifiée.
+        - L'API retourne une erreur décrivant les données invalide et 
+          la code 400.
+    - scenario: Remplacement sans jeton valide
+      etant_donne:
+        - Le système ne dispose pas d'un jeton valide.
+      lorsque:
+        - Le système demande le remplacement d'une carte.
+      alors:
+        - La carte existante n'est pas modifiée.
+        - L'API retourne une erreur d'authentification et 
+          la code 401.
+    - scenario: Remplacement avec un rôle insuffisant
+      etant_donne:
+        - Le système dispose d'un jeton valide qui n'est pas associé au rôle administrateur.
+        - La carte à remplacer existe.
+      lorsque:
+        - Le système demande le remplacement d'une carte.
+      alors:
+        - La carte existante n'est pas modifiée.
+        - L'API retourne une erreur d'autorisation et 
+          la code 403.
