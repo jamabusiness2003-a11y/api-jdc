@@ -191,11 +191,58 @@ paths:
         - Cartes
       summary: Remplacer une carte
       operationId: remplacerCarte
+      description: |
+        Remplace la carte reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        PUT /cartes/1
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Carte'
+            examples:
+              administrateur:
+                summary: Modification de la carte; Petit Gobelin
+                value:
+                  carte_id: 3
+                  nom: Petit Gobelin
+                  type: Invoquation
+                  code_identifiant: EXT01-003
+                  rarete: U
+                  cout: 2
+                  puissance: 1000
+                  mots_clefs: null
+                  texte_effet: Lorsque jouée, pige 2 carte.
       responses:
-        '200':
+        "200":
           description: Carte remplacée avec succès
-        '404':
-          description: Carte introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
+              examples:
+                administrateur:
+                  value:
+                    carte_id: 3
+                    nom: Petit Gobelin
+                    type: Invoquation
+                    code_identifiant: EXT01-003
+                    rarete: U
+                    cout: 2
+                    puissance: 2000
+                    mots_clefs: null
+                    texte_effet: Lorsque jouée, pige 2 carte.
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
     patch:
       tags:
         - Cartes
