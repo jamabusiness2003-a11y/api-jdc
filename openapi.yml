@@ -68,7 +68,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Carte'
-              example:
+              examples:
                 value:
                   carte_id: 2
                   nom: Gobelin Barde
