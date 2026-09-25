@@ -680,6 +680,163 @@ paths:
           $ref: '#components/responses/NonAutorise'
         '404':
           description: Utilisateur introuvable
+  /paquets:
+    parameters:
+      - $ref: "#/components/parameters/IdPaquet"
+      - $ref: "#/components/parameters/NomPaquet"
+      - $ref: "#/components/parameters/VisibilitePaquet"
+    get:
+      tags: 
+        - Paquets
+      summary: Obtenir la liste des paquets
+      operationId: obtenirPaquets
+      description: |
+        Retourne la liste des paquets. nescéssite l'authentification à un compte utilisateur.
+        
+        L'utilisation de filtres est possible.
+
+        Exemples de requêtes :
+
+        ```http
+
+        GET /paquets
+
+        GET /paquets?nom=l'ultime%20finalité
+
+        ```
+      security: []
+      responses:
+        "200":
+          description: Liste des paquets retournée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paquet'
+              examples:
+                utilisateur:
+                    value:
+                    - paquet_id: 1
+                      nom: Famille de gobelin
+                      visibilite: publique
+                    - paquet_id: 2
+                      nom: Armée de gobelin
+                      visibilite: Privée
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+    post:
+      tags:
+        - Paquets
+      summary: Ajouter un paquet
+      operationId: ajouterPaquets
+      security: []
+      responses:
+        "201":
+          description: Paquet créée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paquet'
+              examples:
+                utilisateur:
+                  value:
+                    - paquet_id: 3
+                      nom: Troupe de gobelin
+                      visibilite: Privée
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+  /paquets/{paquetId}:
+    parameters:
+      - $ref: "#/components/parameters/PaquetId"
+    get:
+      tags:
+        - Paquets
+      summary: Obtenir un paquet
+      operationId: obtenirPaquet
+      security: []
+      responses:
+        "200":
+          description: Paquet retourné avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paquet'
+              examples:
+                utilisateur:
+                  value:
+                    - paquet_id: 3
+                      nom: Troupe de gobelin
+                      visibilite: Privée
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    patch:
+      tags:
+        - Paquets
+      summary: Modifier un paquet
+      operationId: modifierPaquet
+      description: |
+        Modifie la carte reliée à l'id donnée en paramètre. Les utilisateurs peuveut utiliser cette opération.
+
+        ```http
+        PATCH /paquets/3
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Paquet'
+            examples:
+              administrateur:
+                summary: Modification du paquet; Troupe de gobelin
+                value:
+                  nom: village de gobelin
+      security: []
+      responses:
+        '200':
+          description: Paquet modifiée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paquet'
+              examples:
+                utilisateur:
+                  value:
+                      paquet_id: 3
+                      nom: village de gobelin
+                      visibilite: Privée
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    delete:
+      tags:
+        - Paquets
+      summary: Supprimer un paquet
+      operationId: supprimerPaquet
+      description: |
+        Supprime la carte reliée à l'id donnée en paramètre. Les utilisateurs peuveut utiliser cette opération.
+
+        ```http
+        DELETE /paquets/1
+        ```
+      security: []
+      responses:
+        '204':
+          description: Paquet supprimée avec succès
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
 
 components:
   securitySchemes:
@@ -1015,3 +1172,83 @@ components:
         type: integer
         format: int64
         example: 2
+    IdPaquet:
+      name: paquet_id
+      in: query
+      required: false
+      description: Identifiant unique d'un paquet 
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    NomPaquet:
+      name: nom_paquet
+      in: query
+      required: false
+      description: Nom du paquet
+      schema:
+        type: string
+        minLength: 1
+      example: thePack
+    IdResctriction:
+      name: restriction_id
+      in: query
+      required: false
+      description: Identifiant unique d'une restriction 
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    NomRestriction:
+      name: nom_restriction
+      in: query
+      required: false
+      description: Nom de la restriction
+      schema:
+        type: string
+        minLength: 1
+      example: theOneWhoShallNotBeNamed
+    DescriptionRestriction:
+      name: description_restriction
+      in: query
+      required: false
+      description: Détails de la règle provenant de la restriction
+      schema:
+        type: string
+        minLength: 1
+      example: l'association de la carte cimetière de gobelin et le nécromancien gobelin est interdit
+    RestrictionId:
+      name: restriction_id
+      in: query
+      required: false
+      description: Identifiant unique d'une restriction 
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    VisibilitePaquet:
+      name: visibilite_paquet
+      in: query
+      required: false
+      description: visibilité du paquet (Publique, Privée)
+      schema:
+        type: string
+        minLength: 1
+      example: Privée
+    PaquetId:
+      name: paquet_id
+      in: query
+      required: false
+      description: Identifiant unique d'un paquet 
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    CarteCible:
+      name: carte_restriction
+      in: query
+      description: Id des cartes restreint
+      schema:
+        type: integer
+        format: int64 
+        example: [2, 6, 7]
