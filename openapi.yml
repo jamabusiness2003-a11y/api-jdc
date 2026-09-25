@@ -837,6 +837,182 @@ paths:
           $ref: '#components/responses/NonAutorise'
         "404":
           $ref: '#components/responses/ElementIntrouvable'
+  /restrictions:
+    parameters:
+      - $ref: "#/components/parameters/IdResctriction"
+      - $ref: "#/components/parameters/NomRestriction"
+      - $ref: "#/components/parameters/DescriptionRestriction"
+      - $ref: "#/components/parameters/CarteCible"
+    get:
+      tags: 
+        - Restrictions
+      summary: Obtenir la liste des restrictions
+      operationId: obtenirRestrictions
+      security: []
+      responses:
+        "200":
+          description: Liste des restrictions retournée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Restriction'
+              examples:
+                any:
+                  value:
+                    - restriction_id: 1
+                      nom_restriction: maléfice de gobelin
+                      description_restriction: interdit de combiner la troupe de gobelin et shaman gobelin
+                      carte_restriction: [3, 6]
+    post:
+      tags:
+        - Restrictions
+      summary: Ajouter une restriction
+      operationId: ajouterRestrictions
+      security: 
+        - bearerAuth:
+          - administrateur
+      responses:
+        "201":
+          description: Restriction créée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Restriction'
+              examples:
+                any:
+                  value:
+                    - restriction_id: 2
+                      nom_restriction: conscription de gobelin
+                      description_restriction: impossible de posséder la carte gobelin villageois
+                      carte_restriction: [7]
+  /restrictions/{restrictionId}:
+    parameters:
+      - $ref: "#/components/parameters/RestrictionId"
+    get:
+      tags:
+        - Restrictions
+      summary: Obtenir une restriction
+      operationId: obtenirRestriction
+      security: []
+      responses:
+        "200":
+          description: Restriction retourné avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Restriction'
+              examples:
+                any:
+                  value:
+                    - restriction_id: 2
+                      nom_restriction: conscription de gobelin
+                      description_restriction: impossible de posséder la carte gobelin villageois
+                      carte_restriction: [8]
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    put:
+      tags:
+        - Restrictions
+      summary: remplacer une restriction
+      operationId: remplacerRestriction
+      description: |
+        Remplace la restriction reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        PUT /restriction/1
+        ```
+      security: 
+        - bearerAuth:
+          - administrateur
+      responses:
+        '200':
+          description: Restriction remplacée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Restriction'
+              examples:
+                any:
+                  value:
+                    - restriction_id: 1
+                      nom_restriction: encyclopédie de gobelin
+                      description_restriction: interdit d'utiliser le gobelin chercheur
+                      carte_restriction: [9]
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    patch:
+      tags:
+        - Restrictions
+      summary: Modifier une restriction
+      operationId: modifierRestriction
+      description: |
+        Modifie la restriction reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        PATCH /restriction/1
+        ```
+      security: 
+        - bearerAuth:
+          - administrateur
+      responses:
+        '200':
+          description: Restriction modifiée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Restriction'
+              examples:
+                any:
+                  value:
+                    - restriction_id: 1
+                      nom_restriction: maléfice de gobelin
+                      description_restriction: interdit de combiner y et z
+                      carte_restriction: [10, 12]
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    delete:
+      tags:
+        - Restrictions
+      summary: Supprimer une restriction
+      operationId: supprimerRestrction
+      description: |
+        Modifie la restriction reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        DELETE /restriction/1
+        ```
+      security: 
+        - bearerAuth:
+          - administrateur
+      responses:
+        '204':
+          description: Restriction supprimée avec succès
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
 
 components:
   securitySchemes:
