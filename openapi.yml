@@ -488,7 +488,7 @@ paths:
                     courriel: utilisateur2345@gmail.com
                     mot_de_passe: toor1234!/$%?&*
                     date_de_creation: "2018-10-18T10:30:00Z"
-                    role: Utilisateu
+                    role: Utilisateur
                 autre_utilisateur:
                   summary: Requête par un autre utilisateur
                   value:
@@ -504,6 +504,40 @@ paths:
         - Utilisateurs
       summary: Remplacer un utilisateur
       operationId: remplacerUtilisateur
+      description: |
+        Remplace un utilisateur. Seul l'utilisateur lui même et un administrateur peuvent utiliser cette opération. 
+        
+        L'administrateur seul peut modifier l'id, la date de création et le rôle.
+        
+        Exemples de requêtes :
+
+        ```http
+
+        PUT /utilisateurs/2
+
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Utilisateur'
+            examples:
+              utilisateur:
+                summary: Remplacement des information d'un utilisateur par l'utilisateur
+                value:
+                  nom_utilisateur: Util2323
+                  courriel: Util2323@gmail.com
+                  mot_de_passe: a1b2c31234!/$%?&*
+              administrateur:
+                summary: Remplacement des information d'un utilisateur par administrateur
+                value:
+                  utilisateur_id: 2323
+                  nom_utilisateur: Util2323
+                  courriel: Util2323@gmail.com
+                  mot_de_passe: a1b2c31234!/$%?&*
+                  date_de_creation: "2010-10-18T10:30:00Z"
+                  role: Administrateur
       responses:
         '200':
           description: Utilisateur remplacé avec succès
