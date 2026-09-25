@@ -1,76 +1,84 @@
 version : "0.1"
 
 recits:
-
+#joueur
   titre: Consulter les détails d'une carte 
   label: [cartes, get, recit_utilisateur]
   utilisateur_final: 
     acteur: "Joueur"
     recit: >
       En tant que joueur, j'ai besoin de consulter une carte 
-      afin de pouvoir le mettre dans le paquets.
+      afin de pouvoir l'ajouter dans le paquets.
   utilsateur_systeme: 
-    acteurs: [Application système admin]
+    acteurs: [Site web public ]
     recit: >
-      En tant qu'application système admin, j'ai besoin d'obtenir les informations détaillés d'un carte
+      En tant qu'un site web public, j'ai besoin d'obtenir les informations détaillés d'un carte
       afin de les présenter au client.   
     critere_acceptation:
+    #carte existante
       scenario: Consultation d'une carte existante
       etant_donne: 
-        - Une carte correspandant à l'identifiant demandé existe.
-        - L'application dispose d'un jeton valide 
+        - La carte recherchée par le joueur existe.
+        - L'application dispose d'un jeton valide.
       lorsque:
-        - l'application cherche cette carte dans la base de donnée
+        - L'application cherche cette carte dans la base de donnée.
       alors:
-        - L'API retourne le code 200
-        - Les informations détaillés de la carte 
+        - L'API trouve la carte dans la base de donnée.
+        - Les informations détaillés sont affichés de la carte. 
+    #carte inexistante
       scenario: Consultation d'une carte inexistante
       etant_donne: 
-        - Une carte correspandant à l'identifiant demandé n'existe pas.
+        - La carte recherchée par le joueur n'existe pas.
         - L'application dispose d'un jeton valide. 
       lorsque:
-        - l'application cherche cette carte dans la base de donnée
+        - l'application cherche cette carte dans la base de donnée.
       alors:
-        - L'API retourne le code 403
+        - L'API retourne une erreur en raison qu'il n'existe pas dans la base de donnée.
         - L'API indique que la carte n'a pas été trouvé.
+    #sans un jeton valide
       scenario: Consultation sans jeton valide
       etant_donne: 
+        - La carte recherchée par le joueur carte exite.
         - L'application ne dispose pas de jeton valide. 
       lorsque:
         - l'application cherche la carte dans la base de donnée
       alors:
-        - L'API retourne le code 401
+        - L'API retourne le code 401 en raison qu'il n'y a pas de jeton valide.
         - L'API refuse l'accès aux client.
       
-
+#visiteur
   titre: Consulter les détails d'une carte public.
   label: [cartes, get, recit_utilisateur]
   utilisateur_final: 
     acteur: "Visiteur"
     recit: >
       En tant que visiteur, j'ai besoin de consulter une carte public 
-      afin de le lire seulement.
+      afin de la lire seulement.
   utilsateur_systeme: 
     acteurs: [Site Web Public]
     recit: >
-      En tant que site web, j'ai besoin d'obtenir les informations détaillés d'un carte
+      En tant qu'un site web public, j'ai besoin d'obtenir les informations détaillés d'un carte
       afin de les présenter au client.   
   critere_acceptation:
+    #consulter une carte existante
       scenario: Consultation d'une carte existante
       etant_donne: 
         - Une carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton valide.
       lorsque:
-        - l'application cherche cette carte dans la base de donnée
+        - l'application cherche cette carte dans la base de donnée.
       alors:
-        - L'API retourne le code 200
+        - L'API retourne la carte recherchée.
         - Les informations détaillés de la carte 
+    #consulter une carte inexistante
       scenario: Consultation d'une carte inexistante
       etant_donne: 
         - Une carte correspandant à l'identifiant demandé n'existe pas.
+        - L'application dispose d'un jeton valide.
       lorsque:
-        - l'application cherche cette carte dans la base de donnée
+        - L'application cherche cette carte dans la base de donnée.
       alors:
-        - L'API retourne le code 403
+        - L'API ne retourne rien en raison qu'il n'existe pas dans la base de donnée.
         - L'API indique que la carte n'a pas été trouvé.
       
 
