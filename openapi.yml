@@ -628,6 +628,16 @@ paths:
         - Utilisateurs
       summary: Supprimer un utilisateur
       operationId: supprimerUtilisateur
+      description: |
+        Supprimer un utilisateur. Seul les administrateurs et l'utilisateur lui même peuvent utiliser cette opération.
+        
+        Exemples de requêtes :
+
+        ```http
+
+        DELETE /utilisateurs/2
+
+        ```
       responses:
         '204':
           description: Utilisateur supprimé avec succès
