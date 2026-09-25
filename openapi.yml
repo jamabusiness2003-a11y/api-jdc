@@ -355,6 +355,10 @@ paths:
         GET /cartes?nom_utilisateur=Utilisateur&id=3
 
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
+          - utilisateur
       responses:
         "200":
           description: Liste des utilisateurs retournée avec succès
@@ -412,6 +416,7 @@ paths:
         POST /utilisateurs
 
         ```
+      security: []
       requestBody:
         required: true
         content:
@@ -486,6 +491,10 @@ paths:
         GET /utilisateurs/2
 
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
+          - utilisateur
       responses:
         "200":
           description: Utilisateur retourné avec succès
@@ -528,6 +537,9 @@ paths:
         PUT /utilisateurs/2
 
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
       requestBody:
         required: true
         content:
@@ -584,6 +596,10 @@ paths:
         PATCH /utilisateurs/2
 
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
+          - utilisateur
       requestBody:
         required: true
         content:
@@ -652,6 +668,10 @@ paths:
         DELETE /utilisateurs/2
 
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
+          - utilisateur
       responses:
         '204':
           description: Utilisateur supprimé avec succès
