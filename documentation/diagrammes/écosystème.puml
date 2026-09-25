@@ -31,13 +31,11 @@ package "Utilisateurs finaux\n(Humains qui utilisent le service)" #EAF8E8 {
 
     actor "Visiteur public\n(sans compte)" as Visiteur
     actor "Joueur\n(avec un compte)" as Joueur
-    actor "Membre technicien\n(gestionnaire de bugs\net d'incidents)" as Membre
     actor "Administrateur\n(gestionnaire de l'application)" as Admin
 
     ' Force les acteurs sur une même rangée
     Visiteur -[hidden]right- Joueur
-    Joueur -[hidden]right- Membre
-    Membre -[hidden]right- Admin
+    Joueur -[hidden]right- Admin
 }
 
 ' ============================================================
@@ -91,12 +89,9 @@ Joueur -- Web
 Joueur -- Login
 Joueur -- Deck
 
-Membre -- Login
-Membre -- Support
-Membre -- Controle
-
 Admin -- Login
 Admin -- AdminSystem
+Admin -- Support
 Admin -- Controle
 Admin -- Deck
 
