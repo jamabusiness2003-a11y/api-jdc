@@ -406,7 +406,7 @@ paths:
                   $ref: '#/components/schemas/Utilisateur'
             examples:
               administrateur:
-                summary: Ajout de la carte; Petit Gobelin
+                summary: Création par administrateur
                 value:
                   utilisateur_id: 4
                   nom_utilisateur: Admin13
@@ -415,7 +415,7 @@ paths:
                   date_de_creation: "2020-10-18T10:30:00Z"
                   role: Administrateur
               visiteur:
-                summary: Ajout de la carte; Petit Gobelin
+                summary: Création par visiteur
                 value:
                   nom_utilisateur: Util13
                   courriel: util13@gmail.com
