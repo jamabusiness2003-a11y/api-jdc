@@ -379,6 +379,10 @@ paths:
                       nom_utilisateur: Utilisateur2345
                     - utilisateur_id: 3
                       nom_utilisateur: Admin12
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
     post:
       tags:
         - Utilisateurs
