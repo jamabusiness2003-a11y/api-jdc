@@ -1,60 +1,6 @@
 version : "0.1"
 
 récit:
-#membre technicien
-  titre: Supprimer un compte utilisateur
-  label: [utilisateur, delete, recit_utilisateur]
-  utilisateur_final: 
-    acteur: "membre technicien"
-    récit: >
-      En tant qu'un membre technicien, j'ai besoin de me connecter dans mon compte
-      afin d'entrer dans mon compte et de compléter mes tâches.
-  utilsateur_système: 
-    acteurs: [contrôle de compte]
-    récit: >
-      En tant que l'application de contrôle de compte, je veux demander la suppression d'un compte
-      afin qu'il soit retirée définitivement de la base de donnée.   
-    critère_acceptation:
-  #compte existant
-      scénario: Supprimer un compte d'utilisateur existant
-      étant_donné: 
-        - Le compte d'utilisateur recherché par le technicien existe.
-        - L'application dispose d'un jeton valide.
-      lorsque:
-        - l'application cherche ce compte dans la base de donnée
-      alors:
-        - Le compte est supprimé.
-        - Il n'existe plus et il n'est plus accessible.
-  #compte non existant
-      scénario: Supprimer un compte d'utilisateur non existant
-      étant_donné: 
-        - Le compte d'utilisateur recherché par le technicien n'existe pas.
-        - L'application demande la suppression de ce compte.
-      lorsque:
-        - l'application cherche ce compte dans la base de donnée
-      alors:
-        - Le compte n'est pas supprimé.
-        - Il n'y a aucune suppression dans la base de donnée.
-  #suppression de compte sans jeton valide
-      scénario: Supprimer un compte d'utilisateur existant sans de jeton valide
-      étant_donné: 
-        - Le compte d'utilisateur recherché par le technicien existe.
-        - L'application dispose d'un jeton invalide.
-      lorsque:
-        - L'application cherche ce compte dans la base de donnée.
-      alors:
-        - Le compte n'est pas supprimé.
-        - L'action est annulé en raison que le jeton est invalide.
-  #suppression avec un rôle insuffisant
-      scénario: Supprimer un compte d'administrateur existant
-      étant_donné: 
-        - Le compte d'administrateur recherché par le technicien existe.
-        - L'application dispose d'un jeton valide.
-      lorsque:
-        - L'application cherche ce compte dans la base de donnée
-      alors:
-        - Le compte n'est pas supprimé.
-        - Il ne peut pas se faire supprimer en raison qu'il ne possède pas le rôle administrateur.
 
 #administrateur
   titre: Supprimer un compte utilisateur
@@ -63,14 +9,14 @@ récit:
     acteur: "administateur"
     récit: >
       En tant qu'un administrateur, je veux supprimer un compte d'utilisateur
-      afin qu'il n'existe plus dans la base de donnée de l'application.
+      afin qu'il n'existe plus dans l'application.
   utilsateur_système: 
     acteurs: [système d'administration]
     récit: >
       En tant que le système d'administration, je veux demander la suppression d'un compte
       afin qu'il soit retirée définitivement de la base de donnée.   
     critère_acceptation:
-  #compte existant
+  #suppression d'un compte existant
       scénario: Supprimer un compte d'utilisateur existant
       étant_donné: 
         - Le compte d'utilisateur recherché par l'administrateur existe.
@@ -80,7 +26,7 @@ récit:
       alors:
         - Le compte est supprimé.
         - Il n'existe plus et il n'est plus accessible.
-  #compte inexistant
+  #suppression d'un compte inexistant
       scénario: Supprimer un compte d'utilisateur inexistant
       étant_donné: 
         - Le compte d'utilisateur recherché par l'administrateur n'existe pas.
@@ -90,5 +36,14 @@ récit:
       alors:
         - Le compte n'est pas supprimé.
         - L'action ne peut pas être accompli en raison que le compte n'existe pas ou il est déjà supprimé.
-
+  #suppression de compte sans jeton valide
+      scénario: Supprimer un compte d'utilisateur existant sans de jeton valide
+      étant_donné: 
+        - Le compte d'utilisateur recherché par l'administrateur existe.
+        - L'application dispose d'un jeton invalide.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - Le compte n'est pas supprimé.
+        - L'action est annulé en raison que le jeton est invalide.
 
