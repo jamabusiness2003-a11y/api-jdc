@@ -59,7 +59,7 @@ recit:
         - L'API retourne le code 401.
 
   titre: Remplacer un compte utilisateur
-  label: [utilisateur, post, recit_utilisateur]
+  label: [utilisateur, put, recit_utilisateur]
   utilisateur_final: 
     acteur: Administrateur
     recit: >
