@@ -407,7 +407,7 @@ paths:
       summary: Ajouter un utilisateur
       operationId: ajouterUtilisateur
       description: |
-        Ajoute un utilisateur. Ne nescéssite pas de jetons ou d'authentification pour un ajout simple. Un ajout précisant l'id et le role nescessite d'être un administrateur.
+        Ajoute un utilisateur. Ne nescéssite pas de jetons ou d'authentification pour un ajout simple. Un ajout précisant l'id, le role ou la date de création nescessite d'être un administrateur.
         
         Exemples de requêtes :
 
@@ -439,7 +439,6 @@ paths:
                   nom_utilisateur: Util13
                   courriel: util13@gmail.com
                   mot_de_passe: util1234!/$%?&*
-                  date_de_creation: "2021-10-18T10:30:00Z"
       responses:
         "201":
           description: Utilisateur créé avec succès
