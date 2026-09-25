@@ -61,6 +61,7 @@ paths:
         GET /cartes?cout=3&rarete=C&nom=Gobelin%20Fantassin&puissance=9000
 
         ```
+      security: []
       responses:
         "200":
           description: Liste des cartes retournée avec succès
@@ -107,6 +108,9 @@ paths:
         POST /cartes
 
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
       requestBody:
         required: true
         content:
