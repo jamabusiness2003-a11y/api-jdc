@@ -595,28 +595,28 @@ paths:
         '200':
           description: Utilisateur modifié avec succès
           content:
-          application/json:
-            schema:
-                  $ref: '#/components/schemas/Utilisateur'
-            examples:
-              utilisateur:
-                summary: Remplacement des information d'un utilisateur par l'utilisateur
-                value:
-                  utilisateur_id: 2
-                  nom_utilisateur: Util2323
-                  courriel: Util2323@gmail.com
-                  mot_de_passe: a1b2c31234!/$%?&*
-                  date_de_creation: "2017-10-18T10:30:00Z"
-                  role: Utilisateur
-              administrateur:
-                summary: Remplacement des information d'un utilisateur par administrateur
-                value:
-                  utilisateur_id: 2323
-                  nom_utilisateur: Util2323
-                  courriel: Util2323@gmail.com
-                  mot_de_passe: a1b2c31234!/$%?&*
-                  date_de_creation: "2017-10-18T10:30:00Z"
-                  role: Administrateur
+            application/json:
+              schema:
+                    $ref: '#/components/schemas/Utilisateur'
+              examples:
+                utilisateur:
+                  summary: Remplacement des information d'un utilisateur par l'utilisateur
+                  value:
+                    utilisateur_id: 2
+                    nom_utilisateur: Util2323
+                    courriel: Util2323@gmail.com
+                    mot_de_passe: a1b2c31234!/$%?&*
+                    date_de_creation: "2017-10-18T10:30:00Z"
+                    role: Utilisateur
+                administrateur:
+                  summary: Remplacement des information d'un utilisateur par administrateur
+                  value:
+                    utilisateur_id: 2323
+                    nom_utilisateur: Util2323
+                    courriel: Util2323@gmail.com
+                    mot_de_passe: a1b2c31234!/$%?&*
+                    date_de_creation: "2017-10-18T10:30:00Z"
+                    role: Administrateur
         "401":
           $ref: '#components/responses/NonAuthentifie'
         "403":
