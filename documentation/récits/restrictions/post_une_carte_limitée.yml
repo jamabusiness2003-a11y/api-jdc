@@ -1,0 +1,83 @@
+version: "0.1"
+
+recits:
+  titre:
+  label: [restrictions, post, recit_utilisateur]
+  utilisateur_final:
+    acteur: Administration
+    recit: >
+      En tant qu'administrateur, je veux créer une restriction pour une carte 
+      afin de définir le nombre de copies de cette carte qui peuvent être ajoutées dans un paquet de carte.
+  utilisateur_systeme: 
+    acteurs: [Système d'administration]
+    recit: >
+      En tant que système d'administration, je veux transmettre les informations de restriction d'une carte 
+      afin de créer sa restriction dans le système.
+  critere_acceptation:
+    - scenario: Créer une restriction dans une carte
+      etant_donne:
+        - La carte existe dans la base de donnée. 
+        - La carte ne possède pas déjà une restriction. 
+        - Le système dispose d'un jeton valide associé à l'administrateur. 
+        - Toutes les informations requises pour créer la restriction sont valides.
+      lorsque:
+        - Le système demande la création d'une restriction pour la carte.
+      alors:
+        - La restriction est créée et associée à la carte. 
+        - Un identifiant unique est attribué à la restriction. 
+        - L'API retourne les informations de la restriction créée. 
+        - L'API retourne le code 201.
+    - scenario: Créer une restriction pour une carte inexistante 
+      etant_donne: 
+        - La carte n'existe pas dans la base de donnée. 
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+      lorsque:
+        - Le système demande la création d'une restriction pour la carte.
+      alors:
+        - La restriction n'est pas créée. 
+        - L'API retourne une erreur indiquant que la carte n'existe pas. 
+        - L'API retourne le code 404.
+    - scenario: Créer une restriction déjà existante
+      etant_donne: 
+        - La carte existe dans la base de donnée. 
+        - La carte possède déjà une restriction. 
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+      lorsque:
+        - Le système demande la création d'une restriction pour la carte.
+      alors:
+        - Aucune nouvelle restriction n'est créée. 
+        - L'API retourne une erreur indiquant que la restriction existe déjà. 
+        - L'API retourne le code 409.
+    - scenario: Créer une restriction avec des données invalides
+      etant_donne: 
+        - La carte existe dans la base de donnée. 
+        - La carte ne possède pas déjà une restriction. 
+        - Le système dispose d'un jeton valide associé à l'administrateur. 
+        - Une ou plusieurs informations requises sont absentes ou invalides.
+      lorsque:
+        - Le système demande la création d'une restriction pour la carte.
+      alors:
+        - La restriction n'est pas créée. 
+        - L'API retourne une erreur décrivant les données invalides. 
+        - L'API retourne le code 400.
+    - scenario: Créer une restriction sans jeton valide
+      etant_donne:
+        - La carte existe dans la base de donnée. 
+        - Le système ne dispose pas d'un jeton valide.
+      lorsque:
+        - Le système demande la création d'une restriction pour la carte.
+      alors:
+        - La restriction n'est pas créée. 
+        - L'API retourne une erreur d'authentification. 
+        - L'API retourne le code 401.
+    - scenario: Créer une restriction avec un rôle insuffisant
+      etant_donne:
+        - La carte existe dans la base de donnée. 
+        - Le système dispose d'un jeton valide. 
+        - Le jeton n'est pas associé au rôle administrateur.
+      lorsque:
+        - Le système demande la création d'une restriction pour la carte.
+      alors:
+        - La restriction n'est pas créée. 
+        - L'API retourne une erreur d'autorisation. 
+        - L'API retourne le code 403.
