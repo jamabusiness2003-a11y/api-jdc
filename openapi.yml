@@ -795,6 +795,48 @@ components:
           enum:
             - Utilisateur
             - Administrateur
+      Paquet:
+        type: object
+        required:
+          - paquet_id
+          - nom
+          - visibilite
+        properties:
+          paquet_id:
+            type: integer
+            format: int64
+            example: 1
+        nom:
+          type: string
+          example: lePaquet
+        visibilite:
+          type: string
+          enum:
+            - Publique
+            - Privée
+          example: Publique
+    Restriction:
+      type: object
+      required:
+        - restriction_id
+        - nom_restriction
+        - description_restriction
+        - CarteCible
+      properties:
+        restriction_id:
+          type: integer
+          format: int64
+          example: 1
+        nom_restriction:
+          type: string
+          example: Guerre interne
+        description_restriction:
+          type: string
+          example: interdit d'avoir la carte x et y
+        CarteCible:
+          type: integer
+          format: int64 
+          example: [2, 6, 7]
   responses:
     RequeteInvalide:
       description: Un ou plusieurs paramètres ou champs sont invalides.
