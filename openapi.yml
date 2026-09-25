@@ -462,9 +462,41 @@ paths:
         - Utilisateurs
       summary: Obtenir un utilisateur
       operationId: obtenirUtilisateur
+      description: |
+        Retourne un utilisateur. Seul l'utilisateur lui même et un administrateur peuvent voir tout les attributs. Un utilisateur peut voir le nom d'un autre utilisateur. Un visiteur ne peut rien voir.
+        
+        Exemples de requêtes :
+
+        ```http
+
+        GET /utilisateurs/2
+
+        ```
       responses:
         "200":
           description: Utilisateur retourné avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Utilisateur'
+              examples:
+                utilisateur_ou_administrateur:
+                  summary: Requête par l'utilisateur ou administrateur
+                  value:
+                    utilisateur_id: 2
+                    nom_utilisateur: Utilisateur2345
+                    courriel: utilisateur2345@gmail.com
+                    mot_de_passe: toor1234!/$%?&*
+                    date_de_creation: "2018-10-18T10:30:00Z"
+                    role: Utilisateu
+                autre_utilisateur:
+                  summary: Requête par un autre utilisateur
+                  value:
+                    nom_utilisateur: Utilisateur2345
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
         "404":
           description: Utilisateur introuvable
     put:
