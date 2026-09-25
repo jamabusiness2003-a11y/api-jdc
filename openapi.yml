@@ -351,7 +351,7 @@ paths:
                 items: 
                   $ref: '#/components/schemas/Utilisateur'
               examples:
-                - administrateur:
+                administrateur:
                   value:
                     - utilisateur_id: 1
                       nom_utilisateur: Utilisateur1234
@@ -371,14 +371,14 @@ paths:
                       mot_de_passe: admin1234!/$%?&*
                       date_de_creation: "2019-10-18T10:30:00Z"
                       role: Administrateur
-                  - visiteur:
-                    value:
-                      - utilisateur_id: 1
-                        nom_utilisateur: Utilisateur1234
-                      - utilisateur_id: 2
-                        nom_utilisateur: Utilisateur2345
-                      - utilisateur_id: 3
-                        nom_utilisateur: Admin12
+                utilisateur:
+                  value:
+                    - utilisateur_id: 1
+                      nom_utilisateur: Utilisateur1234
+                    - utilisateur_id: 2
+                      nom_utilisateur: Utilisateur2345
+                    - utilisateur_id: 3
+                      nom_utilisateur: Admin12
     post:
       tags:
         - Utilisateurs
