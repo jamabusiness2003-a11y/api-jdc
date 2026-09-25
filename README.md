@@ -43,34 +43,6 @@ Ces fonctionnalités dans l'application communiquent avec l'API qui fournit une 
 @enduml
 ```
 
-## Compatibilié:
-
-
-
-## Développement du projet:
-
-
-
-## Installation et exécution:
-
-
-
-## Utilisation de l'API:
-
-
-
-## Architecture et diagrammes:
-
-
-
-## Déploiement:
-
-
-
-## Créateurs et développeurs initiaux:
-
-
-
 ## Licence:
 
 Ce projet est distribué sous licence **[Creative Commons Attribution – Pas d'Utilisation Commerciale – Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)**.
