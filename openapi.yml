@@ -388,9 +388,66 @@ paths:
         - Utilisateurs
       summary: Ajouter un utilisateur
       operationId: ajouterUtilisateur
+      description: |
+        Ajoute un utilisateur. Ne nescéssite pas de jetons ou d'authentification pour un ajout simple. Un ajout précisant l'id et le role nescessite d'être un administrateur.
+        
+        Exemples de requêtes :
+
+        ```http
+
+        POST /utilisateurs
+
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Utilisateur'
+            examples:
+              administrateur:
+                summary: Ajout de la carte; Petit Gobelin
+                value:
+                  utilisateur_id: 4
+                  nom_utilisateur: Admin13
+                  courriel: admin13@gmail.com
+                  mot_de_passe: nimda1234!/$%?&*
+                  date_de_creation: "2020-10-18T10:30:00Z"
+                  role: Administrateur
+              visiteur:
+                summary: Ajout de la carte; Petit Gobelin
+                value:
+                  nom_utilisateur: Util13
+                  courriel: util13@gmail.com
+                  mot_de_passe: util1234!/$%?&*
+                  date_de_creation: "2021-10-18T10:30:00Z"
       responses:
         "201":
           description: Utilisateur créé avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Utilisateur'
+              examples:
+                administrateur:
+                  summary: Création par administrateur
+                  value:
+                    utilisateur_id: 4
+                    nom_utilisateur: Admin13
+                    courriel: admin13@gmail.com
+                    mot_de_passe: nimda1234!/$%?&*
+                    date_de_creation: "2020-10-18T10:30:00Z"
+                    role: Administrateur
+                visiteur:
+                  summary: Création par visiteur
+                  value:
+                    utilisateur_id: 5
+                    nom_utilisateur: Util13
+                    courriel: util13@gmail.com
+                    mot_de_passe: util1234!/$%?&*
+                    date_de_creation: "2021-10-18T10:30:00Z"
+                    role: Utilisateur
+
   /utilisateurs/{utilisateur_id}:
     parameters:
       - $ref: "#/components/parameters/UtilisateurId"
