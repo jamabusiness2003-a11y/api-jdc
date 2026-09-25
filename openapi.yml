@@ -795,17 +795,17 @@ components:
           enum:
             - Utilisateur
             - Administrateur
-      Paquet:
-        type: object
-        required:
-          - paquet_id
-          - nom
-          - visibilite
-        properties:
-          paquet_id:
-            type: integer
-            format: int64
-            example: 1
+    Paquet:
+      type: object
+      required:
+        - paquet_id
+        - nom
+        - visibilite
+      properties:
+        paquet_id:
+          type: integer
+          format: int64
+          example: 1
         nom:
           type: string
           example: lePaquet
