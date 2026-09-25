@@ -920,4 +920,4 @@ components:
       schema:
         type: integer
         format: int64
-        example: 123
+        example: 2
