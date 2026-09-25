@@ -35,6 +35,16 @@ récits:
       alors:
         - L'API retourne une erreur qu'il ne trouve pas la carte dans le paquet.
         - L'API retourne une réponse que la carte n'existe plus ou elle est déjà supprimée.
+  #jeton invalide
+      scénario: Supprimer une carte avec un jeton invalide
+      étant_donné: 
+        - La carte que l'utilisateur veut supprimer dans son paquet de carte existe.
+        - L'application dispose d'un jeton invalide.
+      lorsque:
+        - L'application cherche cette carte dans son paquet de carte.
+      alors:
+        - L'API ne fait pas l'action ou la demande.
+        - Le jeton invalide prévente la demande.
 
 #administrateur
   titre: Supprimer une carte de la base de donnée
