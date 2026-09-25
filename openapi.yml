@@ -541,6 +541,26 @@ paths:
       responses:
         '200':
           description: Utilisateur remplacé avec succès
+          content:
+            application/json:
+              schema:
+                    $ref: '#/components/schemas/Utilisateur'
+              examples:
+                utilisateur:
+                  summary: Remplacement des information d'un utilisateur par l'utilisateur
+                  value:
+                    nom_utilisateur: Util2323
+                    courriel: Util2323@gmail.com
+                    mot_de_passe: a1b2c31234!/$%?&*
+                administrateur:
+                  summary: Remplacement des information d'un utilisateur par administrateur
+                  value:
+                    utilisateur_id: 2323
+                    nom_utilisateur: Util2323
+                    courriel: Util2323@gmail.com
+                    mot_de_passe: a1b2c31234!/$%?&*
+                    date_de_creation: "2010-10-18T10:30:00Z"
+                    role: Administrateur
         '404':
           description: Utilisateur introuvable
     patch:
