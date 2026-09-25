@@ -1,0 +1,72 @@
+version: "0.1"
+
+recits:
+  titre: Remplacer une restriction dans la carte
+  label: [restrictions, put, recit_utilisateur]
+  utilisateur_final:
+    acteur: Administrateur
+    recit: >
+      En tant qu'administrateur, je veux remplacer les informations d'une restriction 
+      afin de mettre à jour les restrictions associées à cette carte.
+  utilisateur_systeme: 
+    acteurs: [Système d'administration]
+    recit: >
+      En tant que système d'administration, je veux transmettre les nouvelles informations de restriction d'une carte 
+      afin de remplacer sa restriction dans le système.
+  critere_acceptation:
+    - scenario: Remplacer une restriction existante dans une carte
+      etant_donne:
+        - La carte existe dans la base de donnée. 
+        - La carte possède une restriction. 
+        - Le système dispose d'un jeton valide associé à l'administrateur. 
+        - La nouvelle restriction est valide.
+      lorsque:
+        - Le système demande le remplacement de la restriction.
+      alors:
+        - La restriction de la carte est remplacée par la nouvelle restriction. 
+        - Les autres informations de la carte ne sont pas modifiées. 
+        - L'API retourne les informations de la carte avec la nouvelle restriction. 
+        - L'API retourne le code 200.
+    - scenario: Remplacer une restriction inexistante
+      etant_donne:
+        - La carte existe dans la base de donnée. 
+        - La carte ne possède pas de restriction. 
+        - Le système dispose d'un jeton valide associé à l'administrateur.
+      lorsque:
+        - Le système demande le remplacement de la restriction.
+      alors:
+        - La carte n'est pas modifiée. 
+        - L'API retourne une erreur indiquant que la restriction n'existe pas. 
+        - L'API retourne le code 404.
+    - scenario: Remplacer une restriction avec des données invalides
+      etant_donne:
+        - La carte possède une restriction. 
+        - Le système dispose d'un jeton valide associé à l'administrateur. 
+        - La nouvelle restriction est absente ou invalide.
+      lorsque:
+        - Le système demande le remplacement de la restriction.
+      alors:
+        - La restriction existante n'est pas remplacée. 
+        - L'API retourne une erreur décrivant les données invalides. 
+        - L'API retourne le code 400.
+    - scenario: Remplacer une restriction sans jeton valide
+      etant_donne:
+        - La carte possède une restriction. 
+        - Le système ne dispose pas d'un jeton valide.
+      lorsque:
+        - Le système demande le remplacement de la restriction.
+      alors:
+        - La restriction n'est pas remplacée. 
+        - L'API retourne une erreur d'authentification. 
+        - L'API retourne le code 401.
+    - scenario: Remplacer une restriction avec un rôle insuffisant
+      etant_donne:
+        - La carte possède une restriction. 
+        - Le système dispose d'un jeton valide. 
+        - Le jeton n'est pas associé au rôle administrateur.
+      lorsque:
+        - Le système demande le remplacement de la restriction.
+      alors:
+        - La restriction n'est pas remplacée. 
+        - L'API retourne une erreur d'autorisation. 
+        - L'API retourne le code 403.
