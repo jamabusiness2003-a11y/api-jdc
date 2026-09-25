@@ -1,6 +1,6 @@
 version : "0.1"
 
-récit:
+récits:
 #joueur
   titre: Consulter un compte utilisateur
   label: [utilisateur, get, recit_utilisateur]

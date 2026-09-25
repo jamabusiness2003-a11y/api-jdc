@@ -1,6 +1,6 @@
 version : "0.1"
 
-récit:
+récits:
 #joueur
   titre: Supprimer une carte
   label: [cartes, delete, recit_utilisateur]

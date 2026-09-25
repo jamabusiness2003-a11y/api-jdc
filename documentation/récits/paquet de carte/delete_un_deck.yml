@@ -1,7 +1,7 @@
 version : "0.1"
 #deck = paquet de cartes
 
-récit:
+récits:
 #joueur
   titre: Supprimer un paquet de cartes
   label: [deck, delete, recit_utilisateur]

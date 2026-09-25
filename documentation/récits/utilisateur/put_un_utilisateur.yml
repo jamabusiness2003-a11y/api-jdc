@@ -1,6 +1,6 @@
 version: "0.1"
 
-recit:
+recits:
   titre: Remplacer un compte utilisateur
   label: [utilisateur, post, recit_utilisateur]
   utilisateur_final: 

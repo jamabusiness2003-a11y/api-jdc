@@ -1,6 +1,6 @@
 version : "0.1"
 
-recits :
+recits:
   titre: Créer un paquet
   labels: [paquets, post, recit_utilisateur]
   utilisateur_final:

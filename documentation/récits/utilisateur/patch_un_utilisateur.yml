@@ -1,6 +1,6 @@
 version : "0.1"
 
-récit:
+récits:
 #administrateur
   titre: Modifier un compte utilisateur
   label: [utilisateur, patch, recit_utilisateur]

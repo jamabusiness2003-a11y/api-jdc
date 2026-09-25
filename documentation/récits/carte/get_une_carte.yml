@@ -1,6 +1,6 @@
 version : "0.1"
 
-recits :
+recits:
 
   titre: Consulter les détails d'une carte 
   label: [cartes, get, recit_utilisateur]

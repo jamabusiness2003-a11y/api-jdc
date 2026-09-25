@@ -1,6 +1,6 @@
 version : "0.1"
 
-récit:
+récits:
 #joueur
   titre: Modifier un paquet de cartes
   label: [deck, patch, recit_utilisateur]

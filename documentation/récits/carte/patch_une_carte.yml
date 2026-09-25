@@ -1,6 +1,6 @@
 version : "0.1"
 
-récit:
+récits:
 #administrateur
   titre: Modifier une carte
   label: [carte, patch, recit_utilisateur]
