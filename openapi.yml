@@ -653,6 +653,15 @@ paths:
           description: Utilisateur introuvable
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Jeton d''accès JWT. Les rôles indiqués dans les exigences de sécurité documentent le rôle attendu
+        pour l''opération.
+
+        '
   schemas:
     Probleme:
       type: object
