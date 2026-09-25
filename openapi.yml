@@ -505,15 +505,69 @@ paths:
       summary: Remplacer un utilisateur
       operationId: remplacerUtilisateur
       description: |
-        Remplace un utilisateur. Seul l'utilisateur lui même et un administrateur peuvent utiliser cette opération. 
-        
-        L'administrateur seul peut modifier l'id, la date de création et le rôle.
+        Remplacer les informations d'un utilisateur. Seul les administrateurs peuvent changer tout les champs des utilisateurs.
         
         Exemples de requêtes :
 
         ```http
 
         PUT /utilisateurs/2
+
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Utilisateur'
+            examples:
+              administrateur:
+                summary: Remplacement des information d'un utilisateur par administrateur
+                value:
+                  utilisateur_id: 2323
+                  nom_utilisateur: Util2323
+                  courriel: Util2323@gmail.com
+                  mot_de_passe: a1b2c31234!/$%?&*
+                  date_de_creation: "2010-10-18T10:30:00Z"
+                  role: Administrateur
+      responses:
+        '200':
+          description: Utilisateur remplacé avec succès
+          content:
+            application/json:
+              schema:
+                    $ref: '#/components/schemas/Utilisateur'
+              examples:
+                administrateur:
+                  summary: Remplacement des information d'un utilisateur par administrateur
+                  value:
+                    utilisateur_id: 2323
+                    nom_utilisateur: Util2323
+                    courriel: Util2323@gmail.com
+                    mot_de_passe: a1b2c31234!/$%?&*
+                    date_de_creation: "2010-10-18T10:30:00Z"
+                    role: Administrateur
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        '404':
+          description: Utilisateur introuvable
+    patch:
+      tags:
+        - Utilisateurs
+      summary: Modifier un utilisateur
+      operationId: modifierUtilisateur
+      description: |
+        Modifier les informations d'un utilisateur. Seul les administrateurs et l'utilisateur lui même peuvent utiliser cette opération.
+        
+        Seul l'administrateur peut modifier le rôle, l'id et la date de création
+
+        Exemples de requêtes :
+
+        ```http
+
+        PATCH /utilisateurs/2
 
         ```
       requestBody:
@@ -536,43 +590,37 @@ paths:
                   nom_utilisateur: Util2323
                   courriel: Util2323@gmail.com
                   mot_de_passe: a1b2c31234!/$%?&*
-                  date_de_creation: "2010-10-18T10:30:00Z"
                   role: Administrateur
       responses:
         '200':
-          description: Utilisateur remplacé avec succès
-          content:
-            application/json:
-              schema:
-                    $ref: '#/components/schemas/Utilisateur'
-              examples:
-                utilisateur:
-                  summary: Remplacement des information d'un utilisateur par l'utilisateur
-                  value:
-                    utilisateur_id: 2
-                    nom_utilisateur: Util2323
-                    courriel: Util2323@gmail.com
-                    mot_de_passe: a1b2c31234!/$%?&*
-                    role: Utilisateur
-                administrateur:
-                  summary: Remplacement des information d'un utilisateur par administrateur
-                  value:
-                    utilisateur_id: 2323
-                    nom_utilisateur: Util2323
-                    courriel: Util2323@gmail.com
-                    mot_de_passe: a1b2c31234!/$%?&*
-                    date_de_creation: "2010-10-18T10:30:00Z"
-                    role: Administrateur
-        '404':
-          description: Utilisateur introuvable
-    patch:
-      tags:
-        - Utilisateurs
-      summary: Modifier un utilisateur
-      operationId: modifierUtilisateur
-      responses:
-        '200':
           description: Utilisateur modifié avec succès
+          content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Utilisateur'
+            examples:
+              utilisateur:
+                summary: Remplacement des information d'un utilisateur par l'utilisateur
+                value:
+                  utilisateur_id: 2
+                  nom_utilisateur: Util2323
+                  courriel: Util2323@gmail.com
+                  mot_de_passe: a1b2c31234!/$%?&*
+                  date_de_creation: "2017-10-18T10:30:00Z"
+                  role: Utilisateur
+              administrateur:
+                summary: Remplacement des information d'un utilisateur par administrateur
+                value:
+                  utilisateur_id: 2323
+                  nom_utilisateur: Util2323
+                  courriel: Util2323@gmail.com
+                  mot_de_passe: a1b2c31234!/$%?&*
+                  date_de_creation: "2017-10-18T10:30:00Z"
+                  role: Administrateur
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
         '404':
           description: Utilisateur introuvable
     delete:
@@ -583,6 +631,10 @@ paths:
       responses:
         '204':
           description: Utilisateur supprimé avec succès
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
         '404':
           description: Utilisateur introuvable
 
