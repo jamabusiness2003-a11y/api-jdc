@@ -169,6 +169,7 @@ paths:
         ```http
         GET /cartes/1
         ```
+      security: []
       responses:
         "200":
           description: Carte retourné avec succès
@@ -201,6 +202,9 @@ paths:
         ```http
         PUT /cartes/1
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
       requestBody:
         required: true
         content:
@@ -258,6 +262,9 @@ paths:
         ```http
         PATCH /cartes/1
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
       requestBody:
         required: true
         content:
@@ -307,6 +314,9 @@ paths:
         ```http
         DELETE /cartes/1
         ```
+      security: 
+        - bearerAuth:
+          - administrateur
       responses:
         '204':
           description: Carte supprimée avec succès
