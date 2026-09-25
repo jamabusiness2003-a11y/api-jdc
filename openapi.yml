@@ -549,9 +549,11 @@ paths:
                 utilisateur:
                   summary: Remplacement des information d'un utilisateur par l'utilisateur
                   value:
+                    utilisateur_id: 2
                     nom_utilisateur: Util2323
                     courriel: Util2323@gmail.com
                     mot_de_passe: a1b2c31234!/$%?&*
+                    role: Utilisateur
                 administrateur:
                   summary: Remplacement des information d'un utilisateur par administrateur
                   value:
