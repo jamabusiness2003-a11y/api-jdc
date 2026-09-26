@@ -36,29 +36,29 @@ Pour chaque critère, examinez séparément la **couverture** et la
 
 ### Liste de vérification
 
--   [ ] Le problème auquel répond notre API est clairement présenté.
--   [ ] Une personne qui ne connaît pas le projet peut comprendre son
+-   [x] Le problème auquel répond notre API est clairement présenté.
+-   [x] Une personne qui ne connaît pas le projet peut comprendre son
     objectif.
--   [ ] Nous expliquons à quels besoins le système répond.
--   [ ] La problématique permet de comprendre pourquoi une API est utile
+-   [x] Nous expliquons à quels besoins le système répond.
+-   [x] La problématique permet de comprendre pourquoi une API est utile
     dans cet environnement.
--   [ ] La description est suffisamment précise sans entrer
+-   [x] La description est suffisamment précise sans entrer
     prématurément dans les détails techniques.
--   [ ] La problématique est cohérente avec les acteurs, l'écosystème et
+-   [x] La problématique est cohérente avec les acteurs, l'écosystème et
     les récits présentés ensuite.
 
 ### Notre auto-évaluation
 
-**Couverture :** ☆☆☆☆☆\
-**Qualité :** ☆☆☆☆☆
+**Couverture :** ★★★★★\
+**Qualité :** ★★★★★
 
 **Un élément particulièrement réussi :**
 
-...
+Les parties écrites de la description de la problématique sont écrits clairement.
 
 **Un élément à améliorer :**
 
-...
+La description peut recevoir plus de contexte.
 
 ------------------------------------------------------------------------
 
@@ -66,35 +66,35 @@ Pour chaque critère, examinez séparément la **couverture** et la
 
 ### Liste de vérification
 
--   [ ] Les principales applications ou systèmes qui communiquent avec
+-   [x] Les principales applications ou systèmes qui communiquent avec
     l'API sont identifiés.
--   [ ] Le rôle de chaque application dans l'écosystème est
+-   [x] Le rôle de chaque application dans l'écosystème est
     compréhensible.
--   [ ] Les utilisateurs finaux sont distingués des systèmes qui
+-   [x] Les utilisateurs finaux sont distingués des systèmes qui
     communiquent directement avec l'API.
--   [ ] Les liens entre les utilisateurs, les applications et l'API sont
+-   [x] Les liens entre les utilisateurs, les applications et l'API sont
     compréhensibles.
--   [ ] Notre diagramme de contexte représente fidèlement l'écosystème
+-   [x] Notre diagramme de contexte représente fidèlement l'écosystème
     décrit.
--   [ ] Le diagramme et sa source PlantUML sont versionnés dans le
+-   [x] Le diagramme et sa source PlantUML sont versionnés dans le
     projet.
--   [ ] L'écosystème est cohérent avec les acteurs et les récits
+-   [x] L'écosystème est cohérent avec les acteurs et les récits
     utilisateurs.
--   [ ] Nous sommes capables d'expliquer le diagramme pendant la
+-   [x] Nous sommes capables d'expliquer le diagramme pendant la
     présentation sans simplement le lire.
 
 ### Notre auto-évaluation
 
-**Couverture :** ☆☆☆☆☆\
-**Qualité :** ☆☆☆☆☆
+**Couverture :** ★★★★★\
+**Qualité :** ★★★★★
 
 **Un élément particulièrement réussi :**
 
-...
+Les diagrammes sont bien séparées et lisibles.
 
 **Un élément à améliorer :**
 
-...
+Ajouter plus de fonctionnalités.
 
 ------------------------------------------------------------------------
 
@@ -102,34 +102,34 @@ Pour chaque critère, examinez séparément la **couverture** et la
 
 ### Liste de vérification
 
--   [ ] Les principaux types d'utilisateurs de notre système sont
+-   [x] Les principaux types d'utilisateurs de notre système sont
     identifiés.
--   [ ] Les personas représentent les acteurs importants de nos récits.
--   [ ] Chaque persona possède un contexte et des objectifs utiles à la
+-   [x] Les personas représentent les acteurs importants de nos récits.
+-   [x] Chaque persona possède un contexte et des objectifs utiles à la
     compréhension du projet.
--   [ ] Les personas permettent de comprendre **pourquoi** différents
+-   [x] Les personas permettent de comprendre **pourquoi** différents
     utilisateurs n'ont pas nécessairement les mêmes besoins.
--   [ ] Les applications utilisées par les personas sont cohérentes avec
+-   [x] Les applications utilisées par les personas sont cohérentes avec
     notre écosystème.
--   [ ] Les actions attribuées aux personas correspondent à nos récits
+-   [x] Les actions attribuées aux personas correspondent à nos récits
     utilisateurs.
--   [ ] Les rôles et droits attribués aux personas sont cohérents avec
+-   [x] Les rôles et droits attribués aux personas sont cohérents avec
     notre documentation des accès.
--   [ ] Les personas apportent de l'information utile et ne sont pas
+-   [x] Les personas apportent de l'information utile et ne sont pas
     seulement décoratifs.
 
 ### Notre auto-évaluation
 
-**Couverture :** ☆☆☆☆☆\
-**Qualité :** ☆☆☆☆☆
+**Couverture :** ★★★★★\
+**Qualité :** ★★★★★
 
 **Un élément particulièrement réussi :**
 
-...
+Les rôles sont bien distincts et les personnas sont uniques.
 
 **Un élément à améliorer :**
 
-...
+Rajouter plus de différents scénarios.
 
 ------------------------------------------------------------------------
 
@@ -137,35 +137,35 @@ Pour chaque critère, examinez séparément la **couverture** et la
 
 ### Liste de vérification
 
--   [ ] Nos principales fonctionnalités sont exprimées sous forme de
+-   [x] Nos principales fonctionnalités sont exprimées sous forme de
     récits utilisateurs.
--   [ ] Les récits partent des besoins des acteurs plutôt que des
+-   [x] Les récits partent des besoins des acteurs plutôt que des
     opérations techniques de l'API.
--   [ ] Les différents acteurs concernés par notre API sont suffisamment
+-   [x] Les différents acteurs concernés par notre API sont suffisamment
     représentés.
--   [ ] Les récits permettent de comprendre **ce que l'acteur cherche à
+-   [x] Les récits permettent de comprendre **ce que l'acteur cherche à
     accomplir et pourquoi**.
--   [ ] Les récits couvrent les principales opérations nécessaires sur
+-   [x] Les récits couvrent les principales opérations nécessaires sur
     nos ressources.
--   [ ] Les récits et scénarios sont cohérents avec nos personas.
--   [ ] Les récits permettent de comprendre les différences de besoins
+-   [x] Les récits et scénarios sont cohérents avec nos personas.
+-   [x] Les récits permettent de comprendre les différences de besoins
     ou de droits entre les rôles.
--   [ ] Les récits sont suffisamment précis pour guider la définition du
+-   [x] Les récits sont suffisamment précis pour guider la définition du
     contrat de l'API.
--   [ ] Nos récits ne se contredisent pas entre eux.
+-   [x] Nos récits ne se contredisent pas entre eux.
 
 ### Notre auto-évaluation
 
-**Couverture :** ☆☆☆☆☆\
-**Qualité :** ☆☆☆☆☆
+**Couverture :** ★★★★★\
+**Qualité :** ★★★★★
 
 **Un élément particulièrement réussi :**
 
-...
+Répondre aux nombreuses différents types de scénarios.
 
 **Un élément à améliorer :**
 
-...
+Il faut que les réponses du système soient plus claire.
 
 ------------------------------------------------------------------------
 
@@ -173,35 +173,35 @@ Pour chaque critère, examinez séparément la **couverture** et la
 
 ### Liste de vérification
 
--   [ ] Nous avons identifié ce qui peut être consulté sans
+-   [x] Nous avons identifié ce qui peut être consulté sans
     authentification.
--   [ ] Nous avons identifié les opérations qui nécessitent une
+-   [x] Nous avons identifié les opérations qui nécessitent une
     authentification.
--   [ ] Les différents rôles nécessaires au fonctionnement de notre API
+-   [x] Les différents rôles nécessaires au fonctionnement de notre API
     sont définis.
--   [ ] Pour chaque rôle, nous savons quelles ressources il peut
+-   [x] Pour chaque rôle, nous savons quelles ressources il peut
     consulter.
--   [ ] Pour chaque rôle, nous savons quelles ressources il peut créer,
+-   [x] Pour chaque rôle, nous savons quelles ressources il peut créer,
     modifier ou supprimer.
--   [ ] Les droits découlent des besoins exprimés dans les récits
+-   [x] Les droits découlent des besoins exprimés dans les récits
     utilisateurs.
--   [ ] Notre matrice ou notre documentation des droits permet de voir
+-   [x] Notre matrice ou notre documentation des droits permet de voir
     rapidement **qui peut faire quoi**.
--   [ ] Les récits, la documentation des droits et le contrat OpenAPI
+-   [x] Les récits, la documentation des droits et le contrat OpenAPI
     sont cohérents entre eux.
 
 ### Notre auto-évaluation
 
-**Couverture :** ☆☆☆☆☆\
-**Qualité :** ☆☆☆☆☆
+**Couverture :** ★★★★★\
+**Qualité :** ★★★★★
 
 **Un élément particulièrement réussi :**
 
-...
+Distinguer les différents droit d'accès pour chaque rôle. 
 
 **Un élément à améliorer :**
 
-...
+Ajouter les éléments particulières.
 
 ------------------------------------------------------------------------
 
@@ -213,84 +213,84 @@ ressources.
 
 ### A. Le contrat répond aux récits utilisateurs
 
--   [ ] Pour chaque récit nécessitant un échange avec l'API, un point
+-   [x] Pour chaque récit nécessitant un échange avec l'API, un point
     d'accès approprié est prévu.
--   [ ] Les méthodes HTTP correspondent aux opérations décrites dans les
+-   [x] Les méthodes HTTP correspondent aux opérations décrites dans les
     récits.
--   [ ] Les paramètres nécessaires aux différents scénarios sont
+-   [x] Les paramètres nécessaires aux différents scénarios sont
     définis.
--   [ ] Les corps de requête nécessaires sont définis.
--   [ ] Les réponses permettent de réaliser les scénarios décrits.
--   [ ] Il n'existe pas de point d'accès important dans OpenAPI dont
+-   [x] Les corps de requête nécessaires sont définis.
+-   [x] Les réponses permettent de réaliser les scénarios décrits.
+-   [x] Il n'existe pas de point d'accès important dans OpenAPI dont
     nous sommes incapables d'expliquer le besoin.
 
 ### B. Les points d'accès sont définis
 
--   [ ] Les chemins sont cohérents avec les ressources de l'API.
--   [ ] Les méthodes HTTP appropriées sont utilisées.
--   [ ] Les paramètres de chemin sont définis.
--   [ ] Les paramètres de requête nécessaires sont définis.
--   [ ] Les corps de requête sont documentés lorsqu'ils sont
+-   [x] Les chemins sont cohérents avec les ressources de l'API.
+-   [x] Les méthodes HTTP appropriées sont utilisées.
+-   [x] Les paramètres de chemin sont définis.
+-   [x] Les paramètres de requête nécessaires sont définis.
+-   [x] Les corps de requête sont documentés lorsqu'ils sont
     nécessaires.
--   [ ] Les principaux codes de réponse sont documentés.
--   [ ] Les réponses d'erreur pertinentes sont prévues.
+-   [x] Les principaux codes de réponse sont documentés.
+-   [x] Les réponses d'erreur pertinentes sont prévues.
 
 ### C. Les schémas sont définis
 
--   [ ] Les principales ressources possèdent un schéma.
--   [ ] Les propriétés nécessaires sont définies.
--   [ ] Les types de données sont appropriés.
--   [ ] Les champs obligatoires et facultatifs sont distingués.
--   [ ] Les schémas sont réutilisés lorsque cela est pertinent.
--   [ ] Les schémas correspondent aux informations nécessaires dans les
+-   [x] Les principales ressources possèdent un schéma.
+-   [x] Les propriétés nécessaires sont définies.
+-   [x] Les types de données sont appropriés.
+-   [x] Les champs obligatoires et facultatifs sont distingués.
+-   [x] Les schémas sont réutilisés lorsque cela est pertinent.
+-   [x] Les schémas correspondent aux informations nécessaires dans les
     récits utilisateurs.
 
 ### D. L'authentification et les droits sont reflétés dans le contrat
 
--   [ ] Le mécanisme d'authentification est défini dans OpenAPI.
--   [ ] Les opérations publiques sont identifiables comme telles.
--   [ ] Les opérations protégées indiquent qu'une authentification est
+-   [x] Le mécanisme d'authentification est défini dans OpenAPI.
+-   [x] Les opérations publiques sont identifiables comme telles.
+-   [x] Les opérations protégées indiquent qu'une authentification est
     nécessaire.
--   [ ] Les droits prévus sont cohérents avec les rôles définis dans
+-   [x] Les droits prévus sont cohérents avec les rôles définis dans
     notre documentation.
--   [ ] Le contrat ne permet pas, par erreur, une opération que nos
+-   [x] Le contrat ne permet pas, par erreur, une opération que nos
     règles d'accès interdisent.
 
 ### E. Des exemples permettent de comprendre le contrat
 
--   [ ] Les opérations importantes possèdent des exemples
+-   [x] Les opérations importantes possèdent des exemples
     représentatifs.
--   [ ] Les exemples utilisent des données réalistes et cohérentes entre
+-   [x] Les exemples utilisent des données réalistes et cohérentes entre
     elles.
--   [ ] Nous avons prévu des exemples permettant de comprendre les
+-   [x] Nous avons prévu des exemples permettant de comprendre les
     réponses destinées aux différents rôles lorsqu'elles diffèrent.
--   [ ] Les exemples illustrent les scénarios importants décrits dans
+-   [x] Les exemples illustrent les scénarios importants décrits dans
     nos récits.
--   [ ] Une personne qui découvre notre API peut comprendre son
+-   [x] Une personne qui découvre notre API peut comprendre son
     utilisation à partir du contrat et de ses exemples.
 
 ### F. Cohérence générale
 
--   [ ] Le fichier OpenAPI est valide.
--   [ ] Le contrat est cohérent avec les récits utilisateurs.
--   [ ] Le contrat est cohérent avec les droits d'accès.
--   [ ] Le contrat est cohérent avec les ressources présentées dans le
+-   [x] Le fichier OpenAPI est valide.
+-   [x] Le contrat est cohérent avec les récits utilisateurs.
+-   [x] Le contrat est cohérent avec les droits d'accès.
+-   [x] Le contrat est cohérent avec les ressources présentées dans le
     README et la documentation.
--   [ ] Nous sommes capables d'expliquer les principaux choix du contrat
+-   [x] Nous sommes capables d'expliquer les principaux choix du contrat
     pendant la présentation.
 
 ### Notre auto-évaluation
 
-**Couverture :** ☆☆☆☆☆\
-**Qualité et cohérence :** ☆☆☆☆☆
+**Couverture :** ★★★★★\
+**Qualité et cohérence :** ★★★★★
 
 **Une partie du contrat particulièrement réussie :**
 
-...
+Les réponses des requêtes sont bien complètes.
 
 **Une partie du contrat à améliorer :**
 
-...
+Décrire plus en détails les champs exacts que chaque rôle peut rentrer.
 
 ------------------------------------------------------------------------
 
@@ -302,14 +302,14 @@ supplémentaire dans le dépôt.
 
 ### Avant la présentation
 
--   [ ] Tous les membres de l'équipe sont identifiés.
--   [ ] Chaque membre de l'équipe participe à la présentation.
--   [ ] La présentation permet de comprendre le travail réalisé
+-   [x] Tous les membres de l'équipe sont identifiés.
+-   [x] Chaque membre de l'équipe participe à la présentation.
+-   [x] La présentation permet de comprendre le travail réalisé
     collectivement.
--   [ ] Les membres sont capables d'expliquer les principaux choix faits
+-   [x] Les membres sont capables d'expliquer les principaux choix faits
     par l'équipe.
--   [ ] Le README présente clairement le projet.
--   [ ] Une licence appropriée a été choisie et est indiquée dans le
+-   [x] Le README présente clairement le projet.
+-   [x] Une licence appropriée a été choisie et est indiquée dans le
     README.
 
 **Sommes-nous prêts à présenter notre travail en équipe ?**\
@@ -317,7 +317,7 @@ supplémentaire dans le dépôt.
 
 **Ce qu'il nous reste à préparer :**
 
-...
+Faire le document marp et révisé.
 
 ------------------------------------------------------------------------
 
@@ -330,32 +330,32 @@ l'évaluation.
 
 | Critère | Couverture | Qualité | À revoir |
 |---|:---:|:---:|:---:|
-| 1\. Problématique | ☆☆☆☆☆ | ☆☆☆☆☆ | ☐ |
-| 2\. Écosystème applicatif | ☆☆☆☆☆ | ☆☆☆☆☆ | ☐ |
-| 3\. Acteurs et personas | ☆☆☆☆☆ | ☆☆☆☆☆ | ☐ |
-| 4\. Récits utilisateurs | ☆☆☆☆☆ | ☆☆☆☆☆ | ☐ |
-| 5\. Authentification et droits d'accès | ☆☆☆☆☆ | ☆☆☆☆☆ | ☐ |
-| 6\. Contrat OpenAPI | ☆☆☆☆☆ | ☆☆☆☆☆ | ☐ |
-| 7\. Présentation de l'équipe | ☆☆☆☆☆ | ☆☆☆☆☆ | ☐ |
+| 1\. Problématique | ★★★★☆ | ★★★★☆ | ☐ |
+| 2\. Écosystème applicatif | ★★★★☆ | ★★★★☆ | ☐ |
+| 3\. Acteurs et personas | ★★★★☆ | ★★★★☆ | ☐ |
+| 4\. Récits utilisateurs | ★★★★☆ | ★★★★☆ | ☐ |
+| 5\. Authentification et droits d'accès | ★★★★☆ | ★★★★☆ | ☐ |
+| 6\. Contrat OpenAPI | ★★★★☆ | ★★★★☆ | ☐ |
+| 7\. Présentation de l'équipe | ★★★★☆ | ★★★★☆ | ☐ |
 
 ## Nos priorités avant la présentation
 
 Parmi tout ce que nous venons de vérifier, quelles sont les **trois
 améliorations les plus importantes** à apporter avant la présentation ?
 
-1.  ...
-2.  ...
-3.  ...
+1.  Améliorer les réponses des récits et potentiellement certains scénarios à révisé au long du futur.
+2.  Améliorer la description de la problématique, essentiellement pour mieux donner de contexte.
+3.  La communication pour l'idée commun du sprint 1.
 
 ## Vérification finale
 
--   [ ] Notre dépôt permet de retrouver facilement les éléments
+-   [x] Notre dépôt permet de retrouver facilement les éléments
     présentés.
--   [ ] Notre documentation, nos récits, nos droits et notre contrat
+-   [x] Notre documentation, nos récits, nos droits et notre contrat
     OpenAPI racontent **la même API**.
--   [ ] La présentation du sprint montre nos choix plutôt qu'une simple
+-   [x] La présentation du sprint montre nos choix plutôt qu'une simple
     liste de fichiers produits.
--   [ ] Chaque membre de l'équipe sait expliquer le travail réalisé et
+-   [x] Chaque membre de l'équipe sait expliquer le travail réalisé et
     les décisions prises.
--   [ ] Nous avons corrigé les problèmes importants repérés pendant
+-   [x] Nous avons corrigé les problèmes importants repérés pendant
     cette auto-évaluation.
