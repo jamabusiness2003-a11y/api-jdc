@@ -1,5 +1,7 @@
 # API de jeu de Cartes
 
+# L'équipe: Tristan Lesage, Emmanuel Derby Vilmé, Jamario Merzon, Kenny Hua
+
 ## Présentation du projet
 
 Ce projet consiste à concevoir et à développer une **API REST pour un service de jeu de cartes**.
