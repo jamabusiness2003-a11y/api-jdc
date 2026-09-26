@@ -1,0 +1,41 @@
+marp_pages:
+    image: 
+        name: marpteam/marp-cli
+        entrypoint: [""]
+    needs:
+        - job: diagrammes
+          artifacts: true
+        - job: images
+          artifacts: true
+    stage: deploy
+    script:
+        - npm install -g @marp-team/marp-cli
+        - marp --allow-local-files présentations/sprint-1.md -o sprint-1.html
+        - mkdir -p public
+        - echo "<a href='presentations/sprint-1.html'>Présentation</a>" > public/index.html
+        - mkdir -p public/presentations
+        - cp sprint-1.html public/presentations
+    artifacts:
+        paths:
+            - public
+    pages: true
+
+diagrammes:
+    image: 
+        name: plantuml/plantuml
+        entrypoint: [""]
+    script:
+        - mkdir -p public/diagrammes
+        - java -jar /opt/plantuml.jar -tsvg documentation/diagrammes/contexte-écosystème.puml
+        - cp documentation/diagrammes/*.svg public/diagrammes/
+    artifacts:
+        paths:
+            - public/diagrammes
+
+images:
+    script:
+        -  mkdir -p public/images/personas
+        - cp présentations/images/personas/*.png public/images/personas/
+    artifacts:
+        paths:
+            - public/images/personas
