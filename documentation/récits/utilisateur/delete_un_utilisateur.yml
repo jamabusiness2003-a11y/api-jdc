@@ -36,14 +36,4 @@ récits:
       alors:
         - Le compte n'est pas supprimé.
         - L'action ne peut pas être accompli en raison que le compte n'existe pas ou il est déjà supprimé.
-  #suppression de compte sans jeton valide
-      scénario: Supprimer un compte d'utilisateur existant sans de jeton valide
-      étant_donné: 
-        - Le compte d'utilisateur recherché par l'administrateur existe.
-        - L'application dispose d'un jeton invalide.
-      lorsque:
-        - L'application cherche ce compte dans la base de donnée.
-      alors:
-        - Le compte n'est pas supprimé.
-        - L'action est annulé en raison que le jeton est invalide.
 

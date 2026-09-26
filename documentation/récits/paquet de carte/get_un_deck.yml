@@ -23,8 +23,8 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 200.
-        - La liste de carte du paquet s'affiche à l'écran du visiteur.
+        - L'API affiche le paquet de carte au visiteur.
+        - La liste de chaque individuel carte du paquet s'affiche aussi.
 #non existant
       scenario: Consultation d'un paquet de carte non existant
       etant_donne: 
@@ -33,8 +33,16 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 404
-        - L'application retourne une erreur à l'utilisateur que le paquet de carte n'existe plus.
+        - L'API retourne une erreur à l'utilisateur que le paquet de carte n'existe pas.
+#jeton invalide
+      scenario: Consultation d'un paquet de carte avec un jeton invalide
+      etant_donne: 
+        - Un paquet de carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton invalide 
+      lorsque:
+        - L'application cherche ce paquet de carte dans la base de donnée.
+      alors:
+        - L'API retourne rien en raison que le visiteur à un jeton invalide.
 
 #joueur
   titre: Consulter un paquet de cartes en tant qu'un joueur authentifié
@@ -70,4 +78,57 @@ récits:
       alors:
         - L'API retourne le code 404.
         - L'application retourne une erreur à l'utilisateur que le paquet de carte n'existe plus.
+#jeton invalide
+      scenario: Consultation d'un paquet de carte avec un jeton invalide
+      etant_donne: 
+        - Un paquet de carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton invalide 
+      lorsque:
+        - L'application cherche ce paquet de carte dans la base de donnée.
+      alors:
+        - L'API retourne rien en raison que le visiteur à un jeton invalide.
+
+#Administrateur
+  titre: Consulter un paquet de cartes en tant qu'un joueur authentifié
+  label: [deck, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    recit: >
+      En tant que l'adminstrateur, j'ai besoin de consulter tous les paquets de carte 
+      afin de pouvoir consulter de déterminer s'ils ne sont pas invalides au jeu.
+  utilsateur_systeme: 
+    acteurs: [Système d'administration]
+    recit: >
+      En tant que le système d'administration, j'ai besoin d'obtenir les paquet de carte de la base de donnée
+      afin de la présenter au admin.   
+    critere_acceptation:
+#existant
+      scenario: Consultation d'un paquet de carte existant
+      etant_donne: 
+        - Le paquet de carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne le code 200.
+        - La liste de carte du paquet s'affiche à l'écran du joueur.
+#non existant
+      scenario: Consultation d'un paquet de carte non existant
+      etant_donne: 
+        - Un paquet de carte correspandant à l'identifiant demandé n'existe pas.
+        - L'application dispose d'un jeton valide 
+      lorsque:
+        - l'application cherche ce paquet de carte dans la base de donnée
+      alors:
+        - L'API retourne un message que le paquet de carte n'existe plus 
+          ou il est enlevé de la base de donnée.
+#chercher plusieurs paquets ou une liste de paquets d'un compte utilisateur
+      scenario: Consultation de plusieurs paquets
+      etant_donne: 
+        - La liste de paquet de carte correspandant à l'identifiant demandé existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - L'application cherche ce paquet de carte dans la base de donnée.
+      alors:
+        - L'API retourne la liste paquet de carte d'un compte.
 

@@ -23,19 +23,17 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 200.
-        - La liste de carte dans le paquet de carte sont modifiés avec succès.
+        - L'API retourne le message que le paquet de carte est modifié avec succès.
   #non existant
       scénario: Modifier un paquet de carte non existant
       étant_donné: 
         - Le paquet de carte que l'utilisateur veut modifier n'existe pas.
-        - L'application dispose d'un jeton valide 
+        - L'application dispose d'un jeton valide.
       lorsque:
-        - l'application cherche ce paquet de carte dans la base de donnée
+        - l'application cherche ce paquet de carte dans la base de donnée.
       alors:
-        - L'API retourne le code 404 en raison que le paquet de carte n'est pas trouvé.
-        - La liste de carte dans le paquet de carte ne sont pas modifiés en raison qu'il n'existe pas
-          dans la base de donnée.
+        - L'API ne modifie rien.
+        - La demande n'est pas effectuée.
   #change/ajoute une carte qui est dans la liste de restriction
       scénario: Modifier un paquet de carte avec une carte dans la liste de restriction
       étant_donné: 
@@ -48,6 +46,16 @@ récits:
         - L'API n'ajoute rien ni change rien dans la liste de carte en raison que la demande est une carte dans la
           liste de restriction. Donc, il ne peut pas l'ajouter dans le paquet de carte. Seulement l'administrateur
           a le droit de l'ajouter.
+  #jeton invalide
+      scénario: Modifier un paquet de carte qui n'est pas l'utilisateur avec le bon jeton
+      étant_donné: 
+        - Le paquet de carte que l'utilisateur veut modifier existe.
+        - L'application dispose d'un jeton invalide.
+      lorsque:
+        - L'application cherche ce paquet de carte dans la base de donnée.
+      alors:
+        - L'API ne modifie rien.
+        - La demande n'est pas effectuée en raison que le jeton est invalide.
 
 #administrateur
   titre: Modifier un paquet de cartes
@@ -72,7 +80,6 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 200.
         - La liste de carte dans le paquet de carte sont modifiés avec succès.
   #non existant
       scénario: Modifier un paquet de carte non existant
@@ -82,7 +89,6 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 404 en raison que le paquet de carte n'est pas trouvé.
         - La liste de carte dans le paquet de carte ne sont pas modifiés en raison qu'il n'existe pas
           dans la base de donnée.
   #change/ajoute une/des cartes qui sont dans la liste de restriction
@@ -93,5 +99,4 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code erreur 200.
         - L'API ajoute dans la liste de carte du paquet même s'ils sont dans la liste de restriction.

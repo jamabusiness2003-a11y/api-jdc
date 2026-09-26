@@ -37,3 +37,29 @@ récits:
         - L'application cherche les cartes qui correspondent à ce nom dans la base de donnée.
       alors:
         - L'API ne fait pas l'action en raison que le jeton est invalide.
+
+#administrateur
+  titre: Consulter plusieurs cartes
+  label: [utilisateur, get, recit_utilisateur]
+  utilisateur_final: 
+    acteur: "administrateur"
+    récit: >
+      En tant qu'un administratuer, je veux consulter la liste de carte qui est disponible dans l'application
+      afin de consulter chaque carte individuelle.
+  utilsateur_système: 
+    acteurs: [Système d'administration]
+    récit: >
+      En tant que le système d'administration, j'ai besoin d'obtenir tous les cartes de la base de donnée
+      incluant les cartes limitées afin d'inspecter de les consulter individuellement.   
+    critère_acceptation:
+  #rechercher des cartes avec des noms similaires
+      scénario: Consulter des cartes avec des noms similaires
+      étant_donné: 
+        - Les cartes existent dans la liste de restriction.
+        - L'utilisateur dispose d'un jeton valide.
+        - Recherchez une carte avec un nom dont plusieurs cartes possèdent.
+      lorsque:
+        - L'application cherche les cartes qui correspondent à ce nom dans la base de donnée.
+      alors:
+        - L'API trouve les cartes qui correspondent à ce nom.
+        - Chaque carte est montrée au joueur dans une liste.

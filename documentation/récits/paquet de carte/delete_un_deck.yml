@@ -24,8 +24,8 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 200.
-        - Le paquet de carte et ses contenus sont supprimés avec succès.
+        - L'API retourne avec un message que le paquet de carte est supprimée.
+        - Le paquet de carte n'existe plus dans la liste de paquet de le compte du joueur.
   #non existant
       scenario: Supprimer un paquet de carte non existant
       etant_donne: 
@@ -34,18 +34,16 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 404.
-        - L'application affiche une erreur que le paquet de cartes n'existe pas dans la base donnée.
-  #un paquet de carte avec aucun contenu
-      scenario: Supprimer un paquet de carte avec aucun contenu existant
+        - L'API affiche une erreur que le paquet de cartes n'existe pas dans la base donnée.
+  #jeton invalide
+      scenario: Supprimer un paquet de carte avec un jeton invalide
       etant_donne: 
         - Le paquet de carte que l'utilisateur veut supprimer existe.
-        - L'application dispose d'un jeton valide 
+        - L'application dispose d'un jeton invalide 
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 200.
-        - Le paquet de carte du est supprimé avec succès.
+        - L'API n'effectue pas la demande en raison que le jeton n'est pas valide.
 
 #administrateur
   titre: Supprimer un paquet de cartes
@@ -69,8 +67,8 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 200.
-        - Le paquet de carte et ses contenus sont supprimés avec succès.
+        - L'API retourne un message que le paquet de carte est bien supprimée.
+        - Le paquet de carte n'existe plus dans la base de donnée de l'application.
   #non existant
       scenario: Supprimer un paquet de carte non existant
       etant_donne: 
@@ -79,5 +77,4 @@ récits:
       lorsque:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
-        - L'API retourne le code 404.
-        - L'application donne un code d'erreur que le paquet de cartes n'existe pas.
+        - L'API retourne le message que le paquet de cartes n'existe pas.

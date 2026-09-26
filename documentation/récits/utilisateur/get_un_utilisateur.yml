@@ -35,6 +35,17 @@ récits:
       alors:
         - L'API ne reconnait pas les informations que le joueur a entré. Donc, il ne lui laisse pas entrer dans  
           son compte ou simplement il doit rentrer avec les bonnes informations si le compte existe.
+  #cherchez un compte admin (invalide)
+      scénario: Consulter un compte d'administrateur avec un rôle insuffisant
+      étant_donné: 
+        - Le compte d'administrateur existe.
+        - L'application dispose d'un jeton valide.
+        - Le compte dispose un rôle insuffisant.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - L'API reconnait les informations que le joueur a entré. 
+        - Cependant, il ne fait pas d'actions en raison de son rôle insuffisant.
 
 #administrateur
   titre: Consulter un compte utilisateur
@@ -60,6 +71,16 @@ récits:
       alors:
         - L'API reconnait les informations du compte que l'administrateur recherche. Donc, il affiche
           les détails de ce compte.
+  #compte admin
+      scénario: Consulter un compte d'adminstrateur
+      étant_donné: 
+        - Le compte d'un administrateur existe.
+        - L'application dispose d'un jeton valide.
+      lorsque:
+        - l'application cherche ce compte dans la base de donnée
+      alors:
+        - L'API reconnait les informations du compte que l'administrateur recherche. Donc, il affiche
+          les détails de ce compte adminstrateur.
   #compte non existant
       scénario: Consulter un compte d'utilisateur non existant
       étant_donné: 
