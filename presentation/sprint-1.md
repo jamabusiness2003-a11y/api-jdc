@@ -1,5 +1,6 @@
 ---
 marp: true
+footer: API de Jeu de cartes - Sprint 1
 paginate: true
 ---
 
