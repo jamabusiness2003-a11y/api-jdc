@@ -4,20 +4,20 @@ recits:
   titre: Remplacer un compte utilisateur
   label: [utilisateur, post, recit_utilisateur]
   utilisateur_final: 
-    acteur: Joueur
+    acteur: utilisateur
     recit: >
-      En tant que joueur, je veux remplacer les informations de mon compte 
+      En tant qu'utilisateur, je veux remplacer les informations de mon compte 
       afin de mettre à jour mon compte utilisateur.
   utilsateur_systeme: 
     acteurs: [Site web public]
     recit: >
-      En tant que site web public, je veux transmettre les nouvelles informations du joueur 
+      En tant que site web public, je veux transmettre les nouvelles informations du utilisateur 
       afin de remplacer son compte dans le système.
   critere_acceptation:
     - scenario: Remplacer un compte utilisateur existant 
       etant_donne: 
-        - Le compte du joueur existe. 
-        - Le joueur dispose d'un jeton valide associé à son compte. 
+        - Le compte du utilisateur existe. 
+        - Le utilisateur dispose d'un jeton valide associé à son compte. 
         - Toutes les nouvelles informations requises sont valides. 
       lorsque: 
         - L'application demande le remplacement du compte. 
@@ -28,8 +28,8 @@ recits:
         - L'API retourne le code 200.
     - scenario: Remplacer un compte utilisateur non existant 
       etant_donne: 
-        - Le compte du joueur n'existe pas. 
-        - Le joueur dispose d'un jeton valide. 
+        - Le compte du utilisateur n'existe pas. 
+        - L'utilisateur dispose d'un jeton valide. 
       lorsque: 
         - L'application demande le remplacement du compte. 
       alors: 
@@ -38,8 +38,8 @@ recits:
         - L'API retourne le code 404.
     - scenario: Remplacer un compte avec des informations invalides 
       étant_donné: 
-        - Le compte du joueur existe. 
-        - Le joueur dispose d'un jeton valide. 
+        - Le compte du utilisateur existe. 
+        - L'utilisateur dispose d'un jeton valide. 
         - Une ou plusieurs informations requises sont absentes ou invalides. 
       lorsque: 
         - L'application demande le remplacement du compte. 
@@ -49,8 +49,8 @@ recits:
         - L'API retourne le code 400.
     - scenario: Remplacer un compte sans jeton valide 
       etant_donne: 
-        - Le compte du joueur existe. 
-        - Le joueur ne dispose pas d'un jeton valide. 
+        - Le compte du utilisateur existe. 
+        - L'utilisateur ne dispose pas d'un jeton valide. 
       lorsque: 
         - L'application demande le remplacement du compte. 
       alors: 

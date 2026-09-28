@@ -4,24 +4,24 @@ recits:
   titre: Créer un compte utilisateur
   label: [utilisateur, post, recit_utilisateur]
   utilisateur_final: 
-    acteur: Joueur
+    acteur: utilisateur
     recit: >
-      En tant que joueur, je veux créer un compte d'utilisateur
-      afin de pouvoir accéder aux fonctionnalités réservées aux joueurs.
+      En tant qu'utilisateur, je veux créer un compte d'utilisateur
+      afin de pouvoir accéder aux fonctionnalités réservées aux utilisateurs.
   utilsateur_systeme: 
     acteurs: [Site web public]
     recit: >
-      En tant que le site web public, je veux transmettre les informations du joueur
+      En tant que le site web public, je veux transmettre les informations du utilisateur
       afin de créer son compte utilisateur dans le système.   
   critere_acceptation:
     - scenario: Création d'un compte utilisateur
       etant_donne:
-        - Le joueur ne possède pas déjà un compte
+        - L'utilisateur ne possède pas déjà un compte
         - Toutes les informations requises pour créer le compte sont valides.
       lorsque:
         - L'application demande la création du compte
       alors:
-        - Le compte du joueur est créé. 
+        - Le compte du utilisateur est créé. 
         - Un identifiant unique est attribué au compte. 
         - L'API retourne les informations du compte créé. 
         - L'API retourne le code 201.

@@ -4,9 +4,9 @@ recits:
   titre: Remplacer un paquet de cartes
   labels: [paquets, put, recit_utilisateur]
   utilisateur_final:
-    acteur: Joueur
+    acteur: utilisateur
     recit: >
-      En tant que joueur, je veux remplacer un paquet de carte par une nouvelle 
+      En tant qu'utilisateur, je veux remplacer un paquet de carte par une nouvelle 
       afin que de mettre à jour le paquet existant.
   utilisateur_systeme:
     acteurs: [Système de création de decks]
@@ -16,7 +16,7 @@ recits:
   critères_acceptation:
     - scenario: Remplacement d'un paquet de cartes
       etant_donne:
-        - Le système dispose d'un jeton valide associé au joueur.
+        - Le système dispose d'un jeton valide associé au utilisateur.
         - Le paquet de cartes à remplacer existe
         - Toutes les informations requises pour remplacer le paquet de cartes sont valides.
       lorsque:
@@ -27,7 +27,7 @@ recits:
           la code 200.
     - scenario: Paquet de cartes inexistante
       etant_donne:
-        - Le système dispose d'un jeton valide associé au joueur.
+        - Le système dispose d'un jeton valide associé au utilisateur.
         - Le paquet de cartes à remplacer n'existe pas.
       lorsque:
         - Le système demande le remplacement d'un paquet de cartes.
@@ -37,7 +37,7 @@ recits:
           la code 404.
     - scenario: Données de remplacement invalides
       etant_donne:
-        - Le système dispose d'un jeton valide associé au joueur.
+        - Le système dispose d'un jeton valide associé au utilisateur.
         - Le paquet de cartes à remplacer existe
         - Une ou plusieurs informations requises sont absentes ou invalides.
       lorsque:
@@ -57,7 +57,7 @@ recits:
           la code 401.
     - scenario: Remplacement avec un rôle insuffisant
       etant_donne:
-        - Le système dispose d'un jeton valide qui n'est pas associé au rôle joueur.
+        - Le système dispose d'un jeton valide qui n'est pas associé au rôle utilisateur.
         - Le paquet de cartes à remplacer existe.
       lorsque:
         - Le système demande le remplacement d'un paquet de cartes.

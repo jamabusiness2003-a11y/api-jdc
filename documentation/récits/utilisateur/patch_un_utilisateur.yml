@@ -24,7 +24,7 @@ récits:
         - L'application cherche ce compte dans la base de donnée.
       alors:
         - Le paramètre du compte est modifié.
-        - Le rôle de l'utilisateur est changé de joueur à administrateur.
+        - Le rôle de l'utilisateur est changé de utilisateur à administrateur.
   #modifier le rôle d'un compte inexistant
       scénario: Modifier le rôle d'un compte d'utilisateur inexistant
       étant_donné: 

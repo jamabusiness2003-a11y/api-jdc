@@ -1,13 +1,13 @@
 version : "0.1"
 
 récits:
-#joueur
+#utilisateur
   titre: Consulter un compte utilisateur
   label: [utilisateur, get, recit_utilisateur]
   utilisateur_final: 
-    acteur: "joueur"
+    acteur: "utilisateur"
     récit: >
-      En tant que joueur, j'ai besoin de me connecter dans mon compte
+      En tant qu'utilisateur, j'ai besoin de me connecter dans mon compte
       afin d'entrer dans mon compte.
   utilsateur_système: 
     acteurs: [Site web public]
@@ -18,22 +18,22 @@ récits:
   #compte existant
       scénario: Consulter un compte d'utilisateur existant
       étant_donné: 
-        - Le compte du joueur existe.
+        - Le compte du utilisateur existe.
         - L'application dispose d'un jeton valide.
       lorsque:
         - l'application cherche ce compte dans la base de donnée
       alors:
-        - L'API reconnait les informations que le joueur a entré. Donc, il lui laisse entrer dans  
+        - L'API reconnait les informations que le utilisateur a entré. Donc, il lui laisse entrer dans  
           son compte.
   #compte non existant
       scénario: Consulter un compte d'utilisateur non existant
       étant_donné: 
-        - La compte du joueur n'existe pas.
+        - La compte du utilisateur n'existe pas.
         - L'application dispose d'un jeton valide.
       lorsque:
         - l'application cherche ce compte dans la base de donnée
       alors:
-        - L'API ne reconnait pas les informations que le joueur a entré. Donc, il ne lui laisse pas entrer dans  
+        - L'API ne reconnait pas les informations que le utilisateur a entré. Donc, il ne lui laisse pas entrer dans  
           son compte ou simplement il doit rentrer avec les bonnes informations si le compte existe.
   #cherchez un compte admin (invalide)
       scénario: Consulter un compte d'administrateur avec un rôle insuffisant
@@ -44,8 +44,19 @@ récits:
       lorsque:
         - L'application cherche ce compte dans la base de donnée.
       alors:
-        - L'API reconnait les informations que le joueur a entré. 
+        - L'API reconnait les informations que le utilisateur a entré. 
         - Cependant, il ne fait pas d'actions en raison de son rôle insuffisant.
+  #cherchez un compte spécifique
+      scénario: Consulter un compte utilisateur par son Id
+      étant_donné: 
+        - Le compte d'utilisateur existe.
+        - L'application dispose d'un jeton valide.
+        - La recherche est filtrée par l'Id demandée.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - L'API trouve l'utilsateur par son Id. 
+        - Il est affiché dans une liste avec seulement ce utilisateur.
 
 #administrateur
   titre: Consulter un compte utilisateur
@@ -91,4 +102,15 @@ récits:
       alors:
         - L'API ne trouve pas le compte recherché.
         - L'API affiche un code d'erreur 404.
+  #cherchez un compte spécifique
+      scénario: Consulter un compte utilisateur par son Id
+      étant_donné: 
+        - Le compte d'utilisateur existe.
+        - L'application dispose d'un jeton valide.
+        - La recherche est filtrée par l'Id demandée.
+      lorsque:
+        - L'application cherche ce compte dans la base de donnée.
+      alors:
+        - L'API trouve l'utilsateur par son Id. 
+        - Il est affiché dans une liste avec seulement ce utilisateur.
 

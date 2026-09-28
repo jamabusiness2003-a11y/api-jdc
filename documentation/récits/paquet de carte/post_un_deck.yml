@@ -4,9 +4,9 @@ recits:
   titre: Créer un paquet
   labels: [paquets, post, recit_utilisateur]
   utilisateur_final:
-    acteur: Joueur
+    acteur: utilisateur
     recit: >
-      En tant que joueur, je veux créer un nouveaux paquet 
+      En tant qu'utilisateur, je veux créer un nouveaux paquet 
       afin que je puisse l'intégrer dans mon compte.
   utilisateur_systeme:
     acteurs: [Système de création des decks de cartes]
@@ -16,7 +16,7 @@ recits:
   critères_acceptation:
     - scenario: Création d'un paquet
       etant_donne:
-        - Le sytème dispose d'un jeton valide associé au joueur.
+        - Le sytème dispose d'un jeton valide associé au utilisateur.
         - Toutes les informations requises pour créer le paquet sont valides.
       lorsque:
         - Le système demande la création d'un paquet.
@@ -27,7 +27,7 @@ recits:
           la code 201.
     - scenario: Données de création invalides
       etant_donne:
-        - Le système dispose d'un jeton valide associé au joueur.
+        - Le système dispose d'un jeton valide associé au utilisateur.
         - Une ou plusieurs informations requises sont absentes ou invalides.
       lorsque:
         - Le système demande la création d'un paquet.
@@ -46,7 +46,7 @@ recits:
           la code 401.
     - scenario: Création avec un rôle insuffisant
       etant_donne:
-        - Le système dispose d'un jeton valide qui n'est pas associé au rôle joueur.
+        - Le système dispose d'un jeton valide qui n'est pas associé au rôle utilisateur.
       lorsque:
         - Le système demande la création d'un paquet.
       alors:

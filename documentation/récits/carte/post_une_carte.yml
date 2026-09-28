@@ -7,7 +7,7 @@ recits:
     acteur: Administrateur
     recit: >
       En tant qu'administrateur, je veux créer une nouvelle carte 
-      afin que de permettre aux joueurs de l'utilisées.
+      afin que de permettre aux utilisateurs de l'utilisées.
   utilisateur_systeme:
     acteurs: [Système d'administration]
     recit: >

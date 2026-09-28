@@ -44,13 +44,13 @@ récits:
       alors:
         - L'API retourne rien en raison que le visiteur à un jeton invalide.
 
-#joueur
-  titre: Consulter un paquet de cartes en tant qu'un joueur authentifié
+#utilisateur
+  titre: Consulter un paquet de cartes en tant qu'un utilisateur authentifié
   label: [deck, get, recit_utilisateur]
   utilisateur_final: 
-    acteur: "joueur"
+    acteur: "utilisateur"
     recit: >
-      En tant que joueur authentifié, j'ai besoin de consulter un paquet de cartes 
+      En tant qu'utilisateur authentifié, j'ai besoin de consulter un paquet de cartes 
       afin de pouvoir consulter chaque carte individuel dans le paquet.
   utilsateur_systeme: 
     acteurs: [Site web public]
@@ -67,7 +67,7 @@ récits:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
         - L'API retourne le code 200.
-        - La liste de carte du paquet s'affiche à l'écran du joueur.
+        - La liste de carte du paquet s'affiche à l'écran du utilisateur.
 #non existant
       scenario: Consultation d'un paquet de carte non existant
       etant_donne: 
@@ -89,7 +89,7 @@ récits:
         - L'API retourne rien en raison que le visiteur à un jeton invalide.
 
 #Administrateur
-  titre: Consulter un paquet de cartes en tant qu'un joueur authentifié
+  titre: Consulter un paquet de cartes en tant qu'un utilisateur authentifié
   label: [deck, get, recit_utilisateur]
   utilisateur_final: 
     acteur: "administrateur"
@@ -111,7 +111,7 @@ récits:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
         - L'API retourne le code 200.
-        - La liste de carte du paquet s'affiche à l'écran du joueur.
+        - La liste de carte du paquet s'affiche à l'écran du utilisateur.
 #non existant
       scenario: Consultation d'un paquet de carte non existant
       etant_donne: 

@@ -2,13 +2,13 @@ version : "0.1"
 #deck = paquet de cartes
 
 récits:
-#joueur
+#utilisateur
   titre: Supprimer un paquet de cartes
   label: [deck, delete, recit_utilisateur]
   utilisateur_final: 
-    acteur: "joueur"
+    acteur: "utilisateur"
     recit: >
-      En tant que joueur authentifié, j'ai besoin de supprimer un paquet de cartes 
+      En tant qu'utilisateur authentifié, j'ai besoin de supprimer un paquet de cartes 
       afin de le retirer définitivement de son paquet.
   utilsateur_systeme: 
     acteurs: [Système de création des decks de cartes]
@@ -25,7 +25,7 @@ récits:
         - l'application cherche ce paquet de carte dans la base de donnée
       alors:
         - L'API retourne avec un message que le paquet de carte est supprimée.
-        - Le paquet de carte n'existe plus dans la liste de paquet de le compte du joueur.
+        - Le paquet de carte n'existe plus dans la liste de paquet de le compte du utilisateur.
   #non existant
       scenario: Supprimer un paquet de carte non existant
       etant_donne: 
@@ -51,7 +51,7 @@ récits:
   utilisateur_final: 
     acteur: "administrateur"
     recit: >
-      En tant qu'administrateur, j'ai besoin de supprimer un paquet de cartes dans des comptes de joueur
+      En tant qu'administrateur, j'ai besoin de supprimer un paquet de cartes dans des comptes d'utilisateur
       afin de le retirer définitivement de leur compte et de la base de donnée.
   utilsateur_systeme: 
     acteurs: [Application système admin]

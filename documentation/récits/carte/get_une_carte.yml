@@ -1,13 +1,13 @@
 version : "0.1"
 
 recits:
-#joueur
+#utilisateur
   titre: Consulter les détails d'une carte 
   label: [cartes, get, recit_utilisateur]
   utilisateur_final: 
-    acteur: "Joueur"
+    acteur: "utilisateur"
     recit: >
-      En tant que joueur, j'ai besoin de consulter une carte 
+      En tant qu'utilisateur, j'ai besoin de consulter une carte 
       afin de pouvoir l'ajouter dans le paquets.
   utilsateur_systeme: 
     acteurs: [Site web public ]
@@ -18,7 +18,7 @@ recits:
     #carte existante
       scenario: Consultation d'une carte existante
       etant_donne: 
-        - La carte recherchée par le joueur existe.
+        - La carte recherchée par l'utilisateur existe.
         - L'application dispose d'un jeton valide.
       lorsque:
         - L'application cherche cette carte dans la base de donnée.
@@ -28,7 +28,7 @@ recits:
     #carte inexistante
       scenario: Consultation d'une carte inexistante
       etant_donne: 
-        - La carte recherchée par le joueur n'existe pas.
+        - La carte recherchée par l'utilisateur n'existe pas.
         - L'application dispose d'un jeton valide. 
       lorsque:
         - l'application cherche cette carte dans la base de donnée.
@@ -38,7 +38,7 @@ recits:
     #sans un jeton valide
       scenario: Consultation sans jeton valide
       etant_donne: 
-        - La carte recherchée par le joueur carte exite.
+        - La carte recherchée par l'utilisateur carte exite.
         - L'application ne dispose pas de jeton valide. 
       lorsque:
         - l'application cherche la carte dans la base de donnée

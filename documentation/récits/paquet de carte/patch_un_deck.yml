@@ -1,13 +1,13 @@
 version : "0.1"
 
 récits:
-#joueur
+#utilisateur
   titre: Modifier un paquet de cartes
   label: [deck, patch, recit_utilisateur]
   utilisateur_final: 
-    acteur: "joueur"
+    acteur: "utilisateur"
     récit: >
-      En tant que joueur authentifié, j'ai besoin de modifier un paquet de cartes 
+      En tant qu'utilisateur authentifié, j'ai besoin de modifier un paquet de cartes 
       afin de changer la liste de carte qui reflète ma stratégie et à mon goût.
   utilsateur_système: 
     acteurs: [Système de création des decks de cartes]
@@ -64,7 +64,7 @@ récits:
     acteur: "administrateur"
     récit: >
       En tant qu'administrateur, j'ai besoin de modifier un ou les paquets de cartes 
-      afin d'introduire le jeux au nouveau joueur et de mettre à jour les cartes dans un paquet de carte préfais
+      afin d'introduire le jeux au nouveau utilisateur et de mettre à jour les cartes dans un paquet de carte préfais
       pour les débutants.
   utilsateur_système: 
     acteurs: [Système de création des decks de cartes]

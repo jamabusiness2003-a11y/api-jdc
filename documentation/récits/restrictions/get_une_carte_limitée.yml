@@ -2,13 +2,13 @@ version : "0.1"
 #carte limitée = carte dans la liste de restriction
 
 récit:
-#joueur
+#utilisateur
   titre: Consulter une carte dans la liste de restriction
   label: [utilisateur, get, recit_utilisateur]
   utilisateur_final: 
-    acteur: "joueur"
+    acteur: "utilisateur"
     récit: >
-      En tant que joueur, je veux consulter une carte qui fait partie de la liste de restrictions
+      En tant qu'utilisateur, je veux consulter une carte qui fait partie de la liste de restrictions
       afin de voir combien de copie que je peux ajouter dans mon paquet de carte.
   utilsateur_système: 
     acteurs: [Site web public]
@@ -24,7 +24,7 @@ récit:
       lorsque:
         - L'application cherche la carte dans la base de donnée.
       alors:
-        - L'API trouve la carte recherché et il montre les détails au joueur.
+        - L'API trouve la carte recherché et il montre les détails à l'utilisateur.
         - Les informations permettent d'identifier les différents détails de la carte.
   #rechercher une carte limitée inexistante
       scénario: Consulter une carte limitée inexistante
