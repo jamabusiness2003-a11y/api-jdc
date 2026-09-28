@@ -40,6 +40,12 @@ Pour permettre à des utilisateurs de créer des paquets permis en tournois, le 
 
 ---
 
+# Une journée dans la vie de l'API
+Nous allons suivre plusieurs personas au cours d'une même journée.
+![width:300px](../images/personas/timothé.png)
+
+---
+
 # Faire communiquer tout l'écosystème
 Les personnes utilisent le service **à travers des applications** qui communiquent avec l'API.
 ![width:1050px](../diagrammes/écosystème.svg)
