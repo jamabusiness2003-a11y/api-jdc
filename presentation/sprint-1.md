@@ -60,3 +60,172 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 - les paramètres, vues, droits ou règles révélés par le récit.
 
 **Persona -> action -> point d'accès -> particulatités de conception**
+
+---
+
+# Collections utilisateur
+
+---
+
+# Trouver un utilisateur
+
+**Sam , un joueur**, recherche un autre utilisateur pour voir sa liste de paquets de carte.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> GET /utilisateur </mark>
+
+## Ce que le récit nous apprend:
+- la consultation des utilisateurs doivent être fait avec authentification
+- la recherche est par le nom
+- la résultat est sous forme d'une liste filtrée avec un nom similaire à celui qui est recherché
+
+**Acteurs impliqués :** joueur, administrateur
+
+---
+
+# Consulter un utilisateur spécifique
+
+**Sam, le même joueur**, veut rechercher un autre joueur plus facilement en raison qu'il a trop d'utilisateurs qui possèdent un similaire nom.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> GET /utilisateur/{utilisateur_id} </mark>
+
+## Ce que le récit nous apprend:
+- la consultation des utilisateurs doivent être fait avec authentification
+- la recherche est par seulement l'utilisateur_id
+- il applique un filtre dans la collection utilisateur
+- le résultat est sous forme d'une liste 
+
+**Acteurs impliqués :** joueur, administrateur
+
+---
+
+# Création d'un nouveau compte de joueur
+**Bob, un visiteur**, souhaite de créer un compte de joueur pour pouvoir créer son propre paquet de carte.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> POST /utilisateur </mark>
+
+## Ce que le récit nous apprend:
+- la création d'un compte peut être fait sans d'authentification ou avec authentification
+- les données et les contraintes doivent être définies
+- la création d'un compte retourne la ressource et l'id appropriée à la base de donnée
+
+**Acteurs impliqués :** visiteur, administrateur
+
+---
+
+# Modification d'un compte joueur au complet
+**Sam, un joueur**, a besoin de modifier plusieurs de ces informations dans son compte, mais il a besoin que **Timothé, un administrateur**, lui aide à faire ces modifications en raison de son rôle inférieur.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> PUT /utilisateur/{utilisateur_id} </mark>
+
+## Ce que le récit nous apprend:
+- la modification de tous les champs de l'utilisateur est seulement permis au administrateur.
+- tous les champs de données doivent être définies
+- la modification d'un compte inexistant ou entrée des données invalides doivent être prévus
+
+**Acteur(s) impliqué(s) :** administrateur
+
+---
+
+# Modification d'un compte joueur partiel
+**Sam, un joueur**, veut changer son mot de passe pour mettre à jour son compte.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> PATCH /utilisateur/{utilisateur_id} </mark>
+
+## Ce que le récit nous apprend:
+- la modification d'un des champs peut être fait par un utiilisateur avec le rôle de joueur.
+- le champs de données doit être défini
+- la modification d'un compte inexistant ou entrée des données invalides doivent être prévus
+
+**Acteur(s) impliqué(s) :** joueur, administrateur
+
+---
+
+# Modification du rôle d'un compte joueur 
+**Sam, un joueur**, veut changer son rôle de joueur à administrateur. Cependant, il a un rôle insuffisant pour le changer et il a besoin l'aide de **Timothé, un administrateur**, pour le changer à sa place.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> PATCH /utilisateur/{utilisateur_id} </mark>
+
+## Ce que le récit nous apprend:
+- la modification des champs de rôle, id et date de création est strictement réservé à l'administrateur.
+- le champs de données doit être défini
+- la modification d'un compte inexistant ou entrée des données invalides doivent être prévus
+
+**Acteur(s) impliqué(s) :** administrateur
+
+---
+
+# Suppression d'un compte utilisateur 
+
+**Timothé** veut supprimer des comptes de test qu'il a créé pour s'assurer que les mises à jour soient fonctionnels.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> DELETE /utilisateur/{utilisateur_id} </mark>
+
+## Ce que le récit nous apprend:
+- la suppression est réservée au rôle d'administrateur
+- les comptes inexistants et les comptes qui n'ont pas le rôle administrateur doivent être prévus
+
+**Acteur(s) impliqué(s) :** administrateur
+
+---
+
+# Suppression de son compte utilisateur 
+
+**Sam, un joueur**, veut supprimer son propre compte d'utilisateur afin de se créer un nouveau.
+
+image ici
+
+---
+
+## Point d'accès
+
+<mark> DELETE /utilisateur/{utilisateur_id} </mark>
+
+## Ce que le récit nous apprend:
+- la suppression de compte peut être effectué à l'utilisateur lui même, mais il doit être seulement son propre compte. 
+- la suppression des autres comptes, autre que son propre compte, est réservée au rôle d'administrateur
+- les comptes inexistants et les comptes qui n'ont pas le rôle administrateur doivent être prévus
+
+**Acteur(s) impliqué(s) :** administrateur
+
