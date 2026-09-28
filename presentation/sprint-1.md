@@ -63,6 +63,110 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 
 ---
 
+# Collections paquets
+
+---
+
+# Obtenir les paquets
+
+**Sam, l'utilisateur **, veut obtenir sa liste de paquets de carte.
+
+(image placeholder)
+
+---
+
+## Point d'accès
+
+**```GET /paquets```**
+
+## Ce que le récit nous apprend:
+- l'utilisateur peut avoir accès à son paquets de carte s'il est authentifié ou non.
+- le paquet contient toute les cartes que l'utilisateur a mis dedans.
+- recherche en fonction du nom donné.
+- accès à tous ou accès limité.
+
+**Acteurs impliqués :** utilisateur, visiteur
+---
+
+# Créer un paquet
+
+**Sam, l'utilisateur **, veut créer un paquet de carte.
+
+(image placeholder)
+
+---
+
+## Point d'accès
+
+**```POST /paquets```**
+
+## Ce que le récit nous apprend:
+- un nom et une visibilité peut être attribué au paquet.
+- ajoute un nouveau paquet dans la liste de paquet.
+- nom obligatoire.
+- visibilité automatiquement privée.
+
+**Acteurs impliqués :** utilisateur, visiteur
+---
+
+# Obtenir un paquet spécifique
+
+**Sam, l'utilisateur **, veut obtenir un paquet spécifique de sa liste de paquets.
+
+(image placeholder)
+
+---
+
+## Point d'accès
+
+**```GET /paquets{paquetId}```**
+
+## Ce que le récit nous apprend:
+- mettre un nombre pour recherche le paquet à l'id correspondant.
+- si on recherche l'id du paquet d'un autre utilisateur, mais qu'il est privée. L'utilisateur n'aura pas accès à ce paquet.
+
+**Acteurs impliqués :** utilisateur, visiteur
+---
+
+# Modifier un paquet
+
+**Sam, l'utilisateur **, veut modifier un paquet de carte.
+
+(image placeholder)
+
+---
+
+## Point d'accès
+
+**```PATCH /paquets{paquetId}```**
+
+## Ce que le récit nous apprend:
+- permet de modifier partiellement les informations du paquet.
+- après avoir confirmé, les changements seront appliqué sur le paquet. (dans le cas échéant le paquet ne se modifie pas)
+
+**Acteurs impliqués :** utilisateur, visiteur
+---
+
+# Supprimer un paquet
+
+**Sam, l'utilisateur **, veut supprimer un paquet de carte.
+
+(image placeholder)
+
+---
+
+## Point d'accès
+
+**```DELETE /paquets{paquetId}```**
+
+## Ce que le récit nous apprend:
+- supprime entièrement le paquet.
+- confirmation avant la suppression.
+
+**Acteurs impliqués :** utilisateur, visiteur
+---
+
+
 # Collections utilisateur
 
 ---
