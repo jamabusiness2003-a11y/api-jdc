@@ -38,7 +38,7 @@ images:
         - ls -la
         - ls -la presentation/ || true
         - ls -la presentation/images/ || true
-        - ls -la presentatios/images/personas/ || true
+        - ls -la presentation/images/personas/ || true
         - mkdir -p public/images/personas
         - cp presentation/images/personas/*.png public/images/personas/
     artifacts:
