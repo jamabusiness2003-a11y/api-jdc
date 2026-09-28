@@ -39,7 +39,7 @@ diagrammes:
 images:
     script:
         -  mkdir -p public/images/personas
-        - cp präsentations/images/personas/*.png public/images/personas/
+        - cp présentations/images/personas/*.png public/images/personas/
     artifacts:
         paths:
             - public/images/personas
