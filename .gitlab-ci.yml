@@ -10,11 +10,11 @@ marp_pages:
     stage: deploy
     script:
         - npm install -g @marp-team/marp-cli
-        - marp --allow-local-files présentations/sprint-1.md -o sprint-1.html
+        - marp --allow-local-files presentation/sprint-1.md -o sprint-1.html
         - mkdir -p public
-        - echo "<a href='presentations/sprint-1.html'>Présentation</a>" > public/index.html
-        - mkdir -p public/presentations
-        - cp sprint-1.html public/presentations
+        - echo "<a href='presentation/sprint-1.html'>Présentation</a>" > public/index.html
+        - mkdir -p public/presentation
+        - cp sprint-1.html public/presentation
     artifacts:
         paths:
             - public
@@ -36,11 +36,11 @@ images:
     script:
         - pwd
         - ls -la
-        - ls -la presentations/ || true
-        - ls -la presentations/images/ || true
-        - ls -la presentations/images/personas/ || true
+        - ls -la presentation/ || true
+        - ls -la presentation/images/ || true
+        - ls -la presentatios/images/personas/ || true
         - mkdir -p public/images/personas
-        - cp presentations/images/personas/*.png public/images/personas/
+        - cp presentation/images/personas/*.png public/images/personas/
     artifacts:
         paths:
             - public/images/personas
