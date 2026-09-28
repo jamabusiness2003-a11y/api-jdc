@@ -25,3 +25,19 @@ paginate: true
 4. **Droits d'accès** - qui peut faire quoi ?
 5. **Contrat OpenAPI** - de l'histoire au contrat
 6. **Bilan du sprint** - acquis et questions ouvertes 
+
+---
+
+# Répondre aux besoins d'un service pour jeu de cartes
+Un jeu de cartes contient de nombreuses cartes et restrictions.
+Pour permettre à des utilisateurs de créer des paquets permis en tournois, le système doit :
+- Permettre la recherche de cartes et afficher les informations des cartes
+- Permettre la création de paquets de cartes en suivant les restrictions officielles
+- Permettre de garder un paquet publique ou privé selon ce que l'utilisateur veux
+- Permettre de consulter les restrictions actuelles
+**L'API centralise les données et les restrictions pour toutes les applications reliées.**
+
+---
+
+# Faire communiquer tout l'écosystème
+![width:1050px](../diagrammes/écosystème.svg)
