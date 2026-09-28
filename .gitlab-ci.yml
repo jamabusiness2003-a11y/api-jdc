@@ -26,7 +26,7 @@ diagrammes:
         entrypoint: [""]
     script:
         - mkdir -p public/diagrammes
-        - java -jar /opt/plantuml.jar -tsvg documentation/diagrammes/contexte-écosystème.puml
+        - java -jar /opt/plantuml.jar -tsvg documentation/diagrammes/*.puml
         - cp documentation/diagrammes/*.svg public/diagrammes/
     artifacts:
         paths:
