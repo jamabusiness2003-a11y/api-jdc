@@ -80,7 +80,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 **```GET /paquets```**
 
 ## Ce que le récit nous apprend:
-- l'utilisateur peut avoir accès à son paquets de carte s'il est authentifié ou non.
+- **```l'utilisateur```** peut avoir accès à son paquets de carte s'il est authentifié ou non.
 - le paquet contient toute les cartes que l'utilisateur a mis dedans.
 - recherche en fonction du nom donné.
 - accès à tous ou accès limité.
@@ -125,7 +125,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 
 ## Ce que le récit nous apprend:
 - mettre un nombre pour recherche le paquet à l'id correspondant.
-- si on recherche l'id du paquet d'un autre utilisateur, mais qu'il est privée. L'utilisateur n'aura pas accès à ce paquet.
+- si on recherche l'id du paquet d'un autre **```utilisateur```**, mais qu'il est privée. **```L'utilisateur```** n'aura pas accès à ce paquet.
 
 **Acteurs impliqués :** utilisateur, visiteur
 
@@ -178,7 +178,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 
 # Trouver un utilisateur
 
-**Sam , un joueur**, recherche un autre utilisateur pour voir sa liste de paquets de carte.
+**Sam , un utilisateur**, recherche un autre utilisateur par son nom pour voir sa liste de paquets de carte. Le résultat lui envoye une liste d'utilisateurs avec un nom similaire.
 
 image ici
 
@@ -186,20 +186,20 @@ image ici
 
 ## Point d'accès
 
-<mark> GET /utilisateur </mark>
+**```GET /utilisateur```**
 
 ## Ce que le récit nous apprend:
-- la consultation des utilisateurs doivent être fait avec authentification
+- la consultation des **```utilisateurs```** doivent être fait avec authentification
 - la recherche est par le nom
 - la résultat est sous forme d'une liste filtrée avec un nom similaire à celui qui est recherché
 
-**Acteurs impliqués :** joueur, administrateur
+**Acteurs impliqués :** utilisateur, administrateur
 
 ---
 
 # Consulter un utilisateur spécifique
 
-**Sam, le même joueur**, veut rechercher un autre joueur plus facilement en raison qu'il a trop d'utilisateurs qui possèdent un similaire nom.
+**Sam, le même utilisateur**, veut rechercher un autre utilisateur plus facilement en raison qu'il a trop d'utilisateurs qui possèdent un similaire nom.
 
 image ici
 
@@ -207,20 +207,20 @@ image ici
 
 ## Point d'accès
 
-<mark> GET /utilisateur/{utilisateur_id} </mark>
+**```GET /utilisateur/{utilisateur_id}```**
 
 ## Ce que le récit nous apprend:
 - la consultation des utilisateurs doivent être fait avec authentification
-- la recherche est par seulement l'utilisateur_id
-- il applique un filtre dans la collection utilisateur
+- la recherche est par seulement **```l'utilisateur_id```**
+- il applique un filtre dans la collection **```utilisateur```**
 - le résultat est sous forme d'une liste 
 
-**Acteurs impliqués :** joueur, administrateur
+**Acteurs impliqués :** utilisateur, administrateur
 
 ---
 
-# Création d'un nouveau compte de joueur
-**Bob, un visiteur**, souhaite de créer un compte de joueur pour pouvoir créer son propre paquet de carte.
+# Création d'un nouveau compte de utilisateur
+**Bob, un visiteur**, souhaite de créer un compte de utilisateur pour pouvoir créer son propre paquet de carte.
 
 image ici
 
@@ -228,7 +228,7 @@ image ici
 
 ## Point d'accès
 
-<mark> POST /utilisateur </mark>
+**```POST /utilisateur```** 
 
 ## Ce que le récit nous apprend:
 - la création d'un compte peut être fait sans d'authentification ou avec authentification
@@ -239,8 +239,8 @@ image ici
 
 ---
 
-# Modification d'un compte joueur au complet
-**Sam, un joueur**, a besoin de modifier plusieurs de ces informations dans son compte, mais il a besoin que **Timothé, un administrateur**, lui aide à faire ces modifications en raison de son rôle inférieur.
+# Modification d'un compte utilisateur au complet
+**Sam, un utilisateur**, a besoin de modifier plusieurs de ces informations dans son compte, mais il a besoin que **Timothé, un administrateur**, lui aide à faire ces modifications en raison de son rôle inférieur.
 
 image ici
 
@@ -248,10 +248,10 @@ image ici
 
 ## Point d'accès
 
-<mark> PUT /utilisateur/{utilisateur_id} </mark>
+**```PUT /utilisateur/{utilisateur_id}```** 
 
 ## Ce que le récit nous apprend:
-- la modification de tous les champs de l'utilisateur est seulement permis au administrateur.
+- la modification de tous les champs de l'utilisateur est seulement permis au **```administrateur```** .
 - tous les champs de données doivent être définies
 - la modification d'un compte inexistant ou entrée des données invalides doivent être prévus
 
@@ -259,8 +259,8 @@ image ici
 
 ---
 
-# Modification d'un compte joueur partiel
-**Sam, un joueur**, veut changer son mot de passe pour mettre à jour son compte.
+# Modification d'un compte utilisateur partiellement
+**Sam, un utilisateur**, veut changer son mot de passe pour mettre à jour son compte.
 
 image ici
 
@@ -268,19 +268,19 @@ image ici
 
 ## Point d'accès
 
-<mark> PATCH /utilisateur/{utilisateur_id} </mark>
+**```PATCH /utilisateur/{utilisateur_id}```**
 
 ## Ce que le récit nous apprend:
-- la modification d'un des champs peut être fait par un utiilisateur avec le rôle de joueur.
+- la modification d'un des champs peut être fait par un **```utiilisateur```**.
 - le champs de données doit être défini
 - la modification d'un compte inexistant ou entrée des données invalides doivent être prévus
 
-**Acteur(s) impliqué(s) :** joueur, administrateur
+**Acteur(s) impliqué(s) :** utiilisateur, administrateur
 
 ---
 
-# Modification du rôle d'un compte joueur 
-**Sam, un joueur**, veut changer son rôle de joueur à administrateur. Cependant, il a un rôle insuffisant pour le changer et il a besoin l'aide de **Timothé, un administrateur**, pour le changer à sa place.
+# Modification du rôle d'un compte utilisateur 
+**Sam, un utiilisateur**, veut changer son rôle de **```utilisateur```** à **```administrateur```**. Cependant, il a un rôle insuffisant pour le changer et il a besoin l'aide de **Timothé, un administrateur**, pour le changer à sa place.
 
 image ici
 
@@ -288,10 +288,10 @@ image ici
 
 ## Point d'accès
 
-<mark> PATCH /utilisateur/{utilisateur_id} </mark>
+**```PATCH /utilisateur/{utilisateur_id}```**
 
 ## Ce que le récit nous apprend:
-- la modification des champs de rôle, id et date de création est strictement réservé à l'administrateur.
+- la modification des champs de rôle, id et date de création est strictement réservé à **```l'administrateur```**.
 - le champs de données doit être défini
 - la modification d'un compte inexistant ou entrée des données invalides doivent être prévus
 
@@ -309,10 +309,10 @@ image ici
 
 ## Point d'accès
 
-<mark> DELETE /utilisateur/{utilisateur_id} </mark>
+**```DELETE /utilisateur/{utilisateur_id}```** 
 
 ## Ce que le récit nous apprend:
-- la suppression est réservée au rôle d'administrateur
+- la suppression est réservée au rôle **```d'administrateur```**
 - les comptes inexistants et les comptes qui n'ont pas le rôle administrateur doivent être prévus
 
 **Acteur(s) impliqué(s) :** administrateur
@@ -321,7 +321,7 @@ image ici
 
 # Suppression de son compte utilisateur 
 
-**Sam, un joueur**, veut supprimer son propre compte d'utilisateur afin de se créer un nouveau.
+**Sam, un utilisateur**, veut supprimer son propre compte d'utilisateur afin de se créer un nouveau.
 
 image ici
 
@@ -329,11 +329,11 @@ image ici
 
 ## Point d'accès
 
-<mark> DELETE /utilisateur/{utilisateur_id} </mark>
+**```DELETE /utilisateur/{utilisateur_id}```** 
 
 ## Ce que le récit nous apprend:
-- la suppression de compte peut être effectué à l'utilisateur lui même, mais il doit être seulement son propre compte. 
-- la suppression des autres comptes, autre que son propre compte, est réservée au rôle d'administrateur
+- la suppression de compte peut être effectué à **```l'utilisateur```** lui même, mais il doit être seulement son propre compte. 
+- la suppression des autres comptes, autre que son propre compte, est réservée au rôle **```d'administrateur```**
 - les comptes inexistants et les comptes qui n'ont pas le rôle administrateur doivent être prévus
 
 **Acteur(s) impliqué(s) :** administrateur
