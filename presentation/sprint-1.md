@@ -17,10 +17,10 @@ paginate: true
 1. **Contexte du projet** - problème, écosystème et acteurs
 2. **Une journée dans la vie l'API**
 3. **Collections** - fonctionalités racontées par les personas
-    - ```cartes```
-    - ```utilisateurs```
-    - ```paquets```
-    - ```restrictions```
+    - **```cartes```**
+    - **```utilisateurs```**
+    - **```paquets```**
+    - **```restrictions```**
 4. **Droits d'accès** - qui peut faire quoi ?
 5. **Contrat OpenAPI** - de l'histoire au contrat
 6. **Bilan du sprint** - acquis et questions ouvertes 
