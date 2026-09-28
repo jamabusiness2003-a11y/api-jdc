@@ -34,6 +34,11 @@ diagrammes:
 
 images:
     script:
+        - pwd
+        - ls -la
+        - ls -la presentations/ || true
+        - ls -la presentations/images/ || true
+        - ls -la presentations/images/personas/ || true
         - mkdir -p public/images/personas
         - cp presentations/images/personas/*.png public/images/personas/
     artifacts:
