@@ -42,7 +42,7 @@ Pour permettre à des utilisateurs de créer des paquets permis en tournois, le 
 
 # Une journée dans la vie de l'API
 Nous allons suivre plusieurs personas au cours d'une même journée.
-![width:300px](../images/personas/timothé.png)
+![width:100px](../images/personas/timothé.png)
 
 ---
 
