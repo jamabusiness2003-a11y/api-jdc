@@ -86,6 +86,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 - accès à tous ou accès limité.
 
 **Acteurs impliqués :** utilisateur, visiteur
+
 ---
 
 # Créer un paquet
@@ -107,6 +108,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 - visibilité automatiquement privée.
 
 **Acteurs impliqués :** utilisateur, visiteur
+
 ---
 
 # Obtenir un paquet spécifique
@@ -126,6 +128,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 - si on recherche l'id du paquet d'un autre utilisateur, mais qu'il est privée. L'utilisateur n'aura pas accès à ce paquet.
 
 **Acteurs impliqués :** utilisateur, visiteur
+
 ---
 
 # Modifier un paquet
@@ -145,6 +148,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 - après avoir confirmé, les changements seront appliqué sur le paquet. (dans le cas échéant le paquet ne se modifie pas)
 
 **Acteurs impliqués :** utilisateur, visiteur
+
 ---
 
 # Supprimer un paquet
@@ -164,6 +168,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 - confirmation avant la suppression.
 
 **Acteurs impliqués :** utilisateur, visiteur
+
 ---
 
 
