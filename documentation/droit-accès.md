@@ -17,10 +17,10 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 |---|:---:|:---:|:---:|
 | `GET /utilisateur` | — | ✓ | ✓ | 
 | `GET /utilisateur/{utilisateurId}` | — | ✓ | ✓ | 
-| `POST /utilisateur` | — | ✓ | ✓ | 
+| `POST /utilisateur` | ✓ | ✓ | ✓ | 
 | `PUT /utilisateur` | — | — | ✓ | 
-| `PATCH /utilisateur/{utilisateurId}` | — | — | ✓ | 
-| `DELETE /utilisateur/{utilisateurId}` | — | — | ✓ | 
+| `PATCH /utilisateur/{utilisateurId}` | — | ✓ | ✓ | 
+| `DELETE /utilisateur/{utilisateurId}` | — | ✓ | ✓ | 
 
 ## carte
 
