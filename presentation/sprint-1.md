@@ -161,6 +161,23 @@ PATCH /cartes/{carte_id}
 
 ---
 
+# Supprimer une carte (Administrateur)
+**Timothé, l'administrateur**, veut supprimer une carte.
+![bg left:30% contain](../images/personas/timothé.png)
+
+---
+
+## Point d'accès
+```
+DELETE /cartes/{carte_id}
+```
+## Ce que le récit nous apprend
+- Accès **privé**, une authentification et le rôle ```administrateur``` est requis.
+
+**Acteur impliqués :** administrateur - Site web privé
+
+---
+
 # Qui peut faire quoi
 | Opération                       | Visiteur  | Utilisateur | Administrateur |
 |---------------------------------|-----------|-------------|----------------|
