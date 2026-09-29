@@ -13,7 +13,7 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 
 ## utilisateur
 
-| Opération | Visiteur | Joueur | Administrateur |
+| Opération | Visiteur | Utilisateur | Administrateur |
 |---|:---:|:---:|:---:|
 | `GET /utilisateur` | — | ✓ | ✓ | 
 | `GET /utilisateur/{utilisateurId}` | — | ✓ | ✓ | 
@@ -24,7 +24,7 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 
 ## carte
 
-| Opération | Visiteur | Joueur | Administrateur |
+| Opération | Visiteur | Utilisateur | Administrateur |
 |---|:---:|:---:|:---:|
 | `GET /carte` | ✓ | ✓ | ✓ |
 | `GET /carte/{carteId}` | ✓ | ✓ | ✓ |
@@ -35,7 +35,7 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 
 ## paquet de carte
 
-| Opération | Visiteur | Joueur | Administrateur |
+| Opération | Visiteur | Utilisateur | Administrateur |
 |---|:---:|:---:|:---:|
 | `GET /paquet_carte` | ✓ | ✓ | ✓ | 
 | `GET /paquet_carte/{paquet_carteId}` | — | ✓ | ✓ | 
@@ -46,7 +46,7 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 
 ## restriction
 
-| Opération | Visiteur | Joueur | Administrateur |
+| Opération | Visiteur | Utilisateur | Administrateur |
 |---|:---:|:---:|:---:|
 | `GET /restrict` | ✓ | ✓ | ✓ | 
 | `GET /restrict/{restrictId}` | — | ✓ | ✓ |
