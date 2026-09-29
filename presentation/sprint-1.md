@@ -103,7 +103,6 @@ GET /cartes/{carte_id}
 - Résultat clair, donnant toute l'information requise sur les cartes recherchées.
 
 **Acteur impliqués :** utilisateur - Site Web public
-**Autre collections :** ```paquet```
 
 ---
 
@@ -364,7 +363,7 @@ La présentation et la documentation expliquent pourquoi elle a cette forme.
 **```GET /restrictions```**
 
 ## Ce que le récit nous apprend:
-- **```l'utilisateur```** peut voir les restrinctions de ses cartes uniquement s'il est authentifié.
+- **```l'utilisateur```** peut voir les restrictions de ses cartes uniquement s'il est authentifié.
 - la carte contient un ou plusieurs restrictions mit par le système.
 - recherche toutes les restrictions par carte.
 - accès uniquement aux utilisateurs et administrateurs.
@@ -421,7 +420,7 @@ La présentation et la documentation expliquent pourquoi elle a cette forme.
 
 ## Point d'accès
 
-**```PUT /restrictions{restrinction_id}```**
+**```PUT /restrictions{restriction_id}```**
 
 ## Ce que le récit nous apprend:
 - permet de remplacer l'ancienne restriction par une nouvelle restriction.
@@ -441,7 +440,7 @@ La présentation et la documentation expliquent pourquoi elle a cette forme.
 
 ## Point d'accès
 
-**```PATCH /restrictions{restrinction_id}```**
+**```PATCH /restrictions{restriction_id}```**
 
 ## Ce que le récit nous apprend:
 - permet de modifier partiellement les informations du paquet.
@@ -461,10 +460,10 @@ La présentation et la documentation expliquent pourquoi elle a cette forme.
 
 ## Point d'accès
 
-**```DELETE /restrictions{restrinction_id}```**
+**```DELETE /restrictions{restriction_id}```**
 
 ## Ce que le récit nous apprend:
-- supprime entièrement la restrinction.
+- supprime entièrement la restriction.
 - confirmation avant la suppression.
 
 ---
@@ -504,7 +503,7 @@ La présentation et la documentation expliquent pourquoi elle a cette forme.
 ---
 
 
-# Collections utilisateur
+# Collection utilisateur
 
 ---
 
@@ -603,7 +602,7 @@ La présentation et la documentation expliquent pourquoi elle a cette forme.
 - le champs de données doit être défini
 - la modification d'un compte inexistant ou entrée des données invalides doivent être prévus
 
-**Acteur(s) impliqué(s) :** utiilisateur, administrateur
+**Acteur(s) impliqué(s) :** utilisateur, administrateur
 
 ---
 
