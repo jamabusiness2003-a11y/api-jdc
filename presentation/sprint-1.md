@@ -505,7 +505,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 - les données et les contraintes doivent être définies
 - la création d'un compte retourne la ressource et l'id appropriée à la base de donnée
 
-**Acteurs impliqués :** visiteur, administrateur
+**Acteurs impliqués :** visiteur, utilisateur, administrateur
 
 ---
 
