@@ -199,8 +199,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 # Obtenir les paquets
 
 **Sam, l'utilisateur**, veut obtenir sa liste de paquets de carte.
-
-(image placeholder)
+![bg right:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -221,8 +220,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 # Créer un paquet
 
 **Sam, l'utilisateur**, veut créer un paquet de carte.
-
-(image placeholder)
+![bg left:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -242,9 +240,8 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 # Obtenir un paquet spécifique
 
-**Sam, l'utilisateur **, veut obtenir un paquet spécifique de sa liste de paquets.
-
-(image placeholder)
+**Sam, l'utilisateur**, veut obtenir un paquet spécifique de sa liste de paquets.
+![bg right:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -262,9 +259,8 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 # Modifier un paquet
 
-**Sam, l'utilisateur **, veut modifier un paquet de carte.
-
-(image placeholder)
+**Sam, l'utilisateur**, veut modifier un paquet de carte.
+![bg left:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -282,9 +278,8 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 # Supprimer un paquet
 
-**Sam, l'utilisateur **, veut supprimer un paquet de carte.
-
-(image placeholder)
+**Sam, l'utilisateur**, veut supprimer un paquet de carte.
+![bg right:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -300,6 +295,19 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 ---
 
+# Qui peut faire quoi
+| Opération                       | Visiteur  | Utilisateur | Administrateur |
+|---------------------------------|-----------|-------------|----------------|
+| ```GET /paquets```               |    ✓      |     ✓       |      ✓         |
+| ```GET /paquets/{paquetId}```    |    —      |     ✓       |      ✓         |
+| ```POST /paquets```              |    —      |     ✓       |      ✓         |
+| ```PATCH /paquets/{paquetId}```  |    —      |     ✓       |      ✓         |
+| ```DELETE /paquets/{paquetId}``` |    —      |     ✓       |      ✓         |
+
+La matrice complète est conservée dans ```documentation/droits-acces.md```.
+
+---
+
 # Collection restrictions
 
 ---
@@ -307,6 +315,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 # Voir les restrictions
 
 **Sam, un utilisateur**, veut rechercher la liste de restrictions pour mettre sa carte dans un paquet appropriée qu'il aime.
+![bg right:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -318,15 +327,16 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 - **```l'utilisateur```** peut voir les restrinctions de ses cartes uniquement s'il est authentifié.
 - la carte contient un ou plusieurs restrictions mit par le système.
 - recherche toutes les restrictions par carte.
-- accès uniquement aux joueurs et administrateurs.
+- accès uniquement aux utilisateurs et administrateurs.
 
-**Acteur impliqué :** joueur, administrateur
+**Acteur impliqué :** utilisateur, administrateur
 
 ---
 
 # Voir une restriction spécifique d'une carte
 
 **Sam, un utilisateur**, veut rechercher la restriction d'une carte spécifique pour la mettre dans un paquet de cartes appropriée qu'il aime.
+![bg left:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -338,13 +348,14 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 - mettre un chiffre (id) pour rechercher la restriction spécifique.
 - si on recherche l'id de la restriction d'un autre **```utilisateur```**, mais qu'il est privée. **```L'utilisateur```** n'aura pas accès à cette restrinction.
 
-**Acteur impliqué :** joueur, administrateur
+**Acteur impliqué :** utilisateur, administrateur
 
 ---
 
 # Créer une restriction
 
 **Timothé, un administrateur**, veut créer une restriction à l'intérieur d'une carte pour pouvoir la mettre à jour.
+![bg right:30% contain](../images/personas/timothé.png)
 
 ---
 
@@ -364,6 +375,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 # Remplacer une restriction
 
 **Timothé, un administrateur**, veut remplacer complètement l'ancienne restriction par une nouvelle dans une carte pour pouvoir la mettre à jour.
+![bg left:30% contain](../images/personas/timothé.png)
 
 ---
 
@@ -383,6 +395,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 # Modifier une restriction
 
 **Timothé, un administrateur**, veut modifier partiellement une restriction dans une carte pour pouvoir la mettre à jour.
+![bg right:30% contain](../images/personas/timothé.png)
 
 ---
 
@@ -402,6 +415,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 # Supprimer une restriction
 
 **Timothé, un administrateur**, veut supprimer  une restriction dans une carte pour pouvoir la mettre à jour.
+![bg left:30% contain](../images/personas/timothé.png)
 
 ---
 
@@ -415,6 +429,21 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 ---
 
+# Qui peut faire quoi
+| Opération                       | Visiteur  | Utilisateur | Administrateur |
+|---------------------------------|-----------|-------------|----------------|
+| ```GET /restrictions```               |    —      |     ✓       |      ✓         |
+| ```GET /restrictions/{restrictionsId}```    |    —      |     ✓       |      ✓         |
+| ```POST /restrictions```              |    —      |     —       |      ✓         |
+| ```PUT /restrictions{restrictionsId}```              |    —      |     —       |      ✓         |
+| ```PATCH /restrictions/{restrictionsId}```  |    —      |     —       |      ✓         |
+| ```DELETE /restrictions/{restrictionsId}``` |    —      |     —       |      ✓         |
+
+La matrice complète est conservée dans ```documentation/droits-acces.md```.
+
+---
+
+
 # Collections utilisateur
 
 ---
@@ -423,7 +452,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 **Sam , un utilisateur**, recherche un autre utilisateur par son nom pour voir sa liste de paquets de carte. Le résultat lui envoye une liste d'utilisateurs avec un nom similaire.
 
-image ici
+![bg right:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -443,8 +472,7 @@ image ici
 # Consulter un utilisateur spécifique
 
 **Sam, le même utilisateur**, veut rechercher un autre utilisateur plus facilement en raison qu'il a trop d'utilisateurs qui possèdent un similaire nom.
-
-image ici
+![bg left:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -464,8 +492,7 @@ image ici
 
 # Création d'un nouveau compte de utilisateur
 **Bob, un visiteur**, souhaite de créer un compte de utilisateur pour pouvoir créer son propre paquet de carte.
-
-image ici
+![bg left:30% contain](../images/personas/bob.png)
 
 ---
 
@@ -484,8 +511,7 @@ image ici
 
 # Modification d'un compte utilisateur au complet
 **Sam, un utilisateur**, a besoin de modifier plusieurs de ces informations dans son compte, mais il a besoin que **Timothé, un administrateur**, lui aide à faire ces modifications en raison de son rôle inférieur.
-
-image ici
+![bg right:30% contain](../images/personas/timothé.png)
 
 ---
 
@@ -504,8 +530,7 @@ image ici
 
 # Modification d'un compte utilisateur partiellement
 **Sam, un utilisateur**, veut changer son mot de passe pour mettre à jour son compte.
-
-image ici
+![bg left:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -524,8 +549,7 @@ image ici
 
 # Modification du rôle d'un compte utilisateur 
 **Sam, un utiilisateur**, veut changer son rôle de **```utilisateur```** à **```administrateur```**. Cependant, il a un rôle insuffisant pour le changer et il a besoin l'aide de **Timothé, un administrateur**, pour le changer à sa place.
-
-image ici
+![bg right:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -545,8 +569,7 @@ image ici
 # Suppression d'un compte utilisateur 
 
 **Timothé** veut supprimer des comptes de test qu'il a créé pour s'assurer que les mises à jour soient fonctionnels.
-
-image ici
+![bg left:30% contain](../images/personas/timothé.png)
 
 ---
 
@@ -565,8 +588,7 @@ image ici
 # Suppression de son compte utilisateur 
 
 **Sam, un utilisateur**, veut supprimer son propre compte d'utilisateur afin de se créer un nouveau.
-
-image ici
+![bg right:30% contain](../images/personas/sam.png)
 
 ---
 
@@ -580,4 +602,21 @@ image ici
 - les comptes inexistants et les comptes qui n'ont pas le rôle administrateur doivent être prévus
 
 **Acteur(s) impliqué(s) :** administrateur
+
+---
+
+# Qui peut faire quoi
+| Opération                       | Visiteur  | Utilisateur | Administrateur |
+|---------------------------------|-----------|-------------|----------------|
+| ```GET /utilisateur```               |    —      |     ✓       |      ✓         |
+| ```GET /utilisateur/{utilisateurId}```    |    —      |     ✓       |      ✓         |
+| ```POST /utilisateur```              |    ✓      |     ✓       |      ✓         |
+| ```PUT /utilisateur{utilisateurId}```              |    —      |     —       |      ✓         |
+| ```PATCH /utilisateur/{utilisateurId}```  |    —      |     ✓       |      ✓         |
+| ```DELETE /utilisateur/{utilisateurId}``` |    —      |     ✓       |      ✓         |
+
+La matrice complète est conservée dans ```documentation/droits-acces.md```.
+
+---
+
 
