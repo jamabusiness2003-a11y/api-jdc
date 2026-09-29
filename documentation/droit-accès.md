@@ -37,12 +37,11 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 
 | Opération | Visiteur | Utilisateur | Administrateur |
 |---|:---:|:---:|:---:|
-| `GET /paquet_carte` | ✓ | ✓ | ✓ | 
-| `GET /paquet_carte/{paquet_carteId}` | — | ✓ | ✓ | 
-| `POST /paquet_carte` | — | ✓ | ✓ | 
-| `PUT /paquet_carte` | — | ✓ | ✓ |
-| `PATCH /paquet_carte/{paquet_carteId}` | — | ✓ | ✓ |
-| `DELETE /paquet_carte/{paquet_carteId}` | — | ✓ | ✓ |
+| `GET /paquets` | ✓ | ✓ | ✓ | 
+| `GET /paquets/{paquetId}` | — | ✓ | ✓ | 
+| `PUT /paquets` | — | ✓ | ✓ |
+| `PATCH /paquets/{paquetId}` | — | ✓ | ✓ |
+| `DELETE /paquets/{paquetId}` | — | ✓ | ✓ |
 
 ## restriction
 
