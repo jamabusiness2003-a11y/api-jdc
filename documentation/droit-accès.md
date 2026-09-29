@@ -28,7 +28,7 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 |---|:---:|:---:|:---:|
 | `GET /carte` | ✓ | ✓ | ✓ |
 | `GET /carte/{carteId}` | ✓ | ✓ | ✓ |
-| `POST /carte` | — | ✓ | ✓ |
+| `POST /carte` | — | — | ✓ |
 | `PUT /carte` | — | — | ✓ | 
 | `PATCH /carte/{carteId}` | — | — | ✓ | 
 | `DELETE /carte/{carteId}` | — | — | ✓ |
