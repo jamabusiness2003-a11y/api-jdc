@@ -63,13 +63,125 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 
 ---
 
+# Collections ```cartes```
+
+---
+
+# Trouver une carte (Visiteur)
+**Bob, le visiteur**, veut chercher les informations d'une carte spécifique. Il utilise l'outil de recherche de carte.
+![bg right:30% contain](../images/personas/bob.png)
+
+---
+
+## Point d'accès
+```
+GET /cartes?nom=Gobelin
+```
+## Ce que le récit nous apprend
+- Consultation **publique**, aucune authentification requise;
+- Recherche possible par attributs;
+- Filtre selon les paramètres;
+- Résultat clair, donnant toute l'information requise sur les cartes recherchées.
+
+**Acteur impliqués :** visiteur - Site Web public
+
+---
+
+# Trouver une carte (Utilisateur)
+**Sam, l'utilisateur**, clique sur l'image d'une carte de son paquet, il veut voir les informations de la carte de manière plus lisible.
+![bg left:30% contain](../images/personas/sam.png)
+
+---
+
+## Point d'accès
+```
+GET /cartes/{carte_id}
+```
+## Ce que le récit nous apprend
+- Consultation **publique**, aucune authentification requise;
+- Point d'accès utilisé par défaut lors de l'observation d'une carte dans un paquet;
+- Résultat clair, donnant toute l'information requise sur les cartes recherchées.
+
+**Acteur impliqués :** utilisateur - Site Web public
+**Autre collections :** ```paquet```
+
+---
+
+# Ajouter une carte (Administrateur)
+**Timothé, l'administrateur**, veut rajouter dans l'API une carte nouvellement sortie.
+![bg right:30% contain](../images/personas/timothé.png)
+
+---
+
+## Point d'accès
+```
+POST /cartes
+```
+## Ce que le récit nous apprend
+- Accès **privé**, une authentification et le rôle ```administrateur``` est requis;
+- Doit contenir en corps les attributs de la carte.
+
+**Acteur impliqués :** administrateur - Site web privé
+
+---
+
+# Remplacer une carte (Administrateur)
+**Timothé, l'administrateur**, veut remplacer toute les information d'une carte érronée.
+![bg left:30% contain](../images/personas/timothé.png)
+
+---
+
+## Point d'accès
+```
+PUT /cartes/{carte_id}
+```
+## Ce que le récit nous apprend
+- Accès **privé**, une authentification et le rôle ```administrateur``` est requis;
+- Doit contenir en corps tout les attributs de la carte.
+
+**Acteur impliqués :** administrateur - Site web privé
+
+---
+
+# Modifier une carte (Administrateur)
+**Timothé, l'administrateur**, veut modifier une information d'une carte érronée.
+![bg right:30% contain](../images/personas/timothé.png)
+
+---
+
+## Point d'accès
+```
+PATCH /cartes/{carte_id}
+```
+## Ce que le récit nous apprend
+- Accès **privé**, une authentification et le rôle ```administrateur``` est requis;
+- Doit contenir en corps un a plusieurs attributs de la carte.
+
+**Acteur impliqués :** administrateur - Site web privé
+
+---
+
+# Qui peut faire quoi
+| Opération                       | Visiteur  | Utilisateur | Administrateur |
+|---------------------------------|-----------|-------------|----------------|
+| ```GET /cartes```               |    ✓      |     ✓       |      ✓         |
+| ```GET /cartes/{carte_id}```    |    ✓      |     ✓       |      ✓         |
+| ```POST /cartes```              |    —      |     —       |      ✓         |
+| ```PUT /cartes/{carte_id}```    |    —      |     —       |      ✓         |
+| ```PATCH /cartes/{carte_id}```  |    —      |     —       |      ✓         |
+| ```DELETE /cartes/{carte_id}``` |    —      |     —       |      ✓         |
+
+La matrice complète est conservée dans ```documentation/droits-acces.md```.
+
+---
+
 # Collections paquets
 
 ---
 
 # Obtenir les paquets
 
-**Sam, l'utilisateur **, veut obtenir sa liste de paquets de carte.
+**Sam, l'utilisateur**, veut obtenir sa liste de paquets de carte.
 
 (image placeholder)
 
@@ -91,7 +203,7 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 
 # Créer un paquet
 
-**Sam, l'utilisateur **, veut créer un paquet de carte.
+**Sam, l'utilisateur**, veut créer un paquet de carte.
 
 (image placeholder)
 
