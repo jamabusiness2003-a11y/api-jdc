@@ -711,7 +711,7 @@ La présentation et la documentation expliquent pourquoi elle a cette forme.
 ---
 
 # Bilan du sprint 1
-
+## Ce qui reste à définir ou à valider
 - les règles métier révélées par les prochains scénarios.
 
 ---
