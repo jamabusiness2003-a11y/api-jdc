@@ -171,6 +171,120 @@ Chacun veut **acomplir une action concrète**. Son besoin permet de découvrir :
 
 ---
 
+# Collection restrictions
+
+---
+
+# Voir les restrictions
+
+**Sam, un utilisateur**, veut rechercher la liste de restrictions pour mettre sa carte dans un paquet appropriée qu'il aime.
+
+---
+
+## Point d'accès
+
+**```GET /restrictions```**
+
+## Ce que le récit nous apprend:
+- **```l'utilisateur```** peut voir les restrinctions de ses cartes uniquement s'il est authentifié.
+- la carte contient un ou plusieurs restrictions mit par le système.
+- recherche toutes les restrictions par carte.
+- accès uniquement aux joueurs et administrateurs.
+
+**Acteur impliqué :** joueur, administrateur
+
+---
+
+# Voir une restriction spécifique d'une carte
+
+**Sam, un utilisateur**, veut rechercher la restriction d'une carte spécifique pour la mettre dans un paquet de cartes appropriée qu'il aime.
+
+---
+
+## Point d'accès
+
+**```GET /restrictions{restriction_id}```**
+
+## Ce que le récit nous apprend:
+- mettre un chiffre (id) pour rechercher la restriction spécifique.
+- si on recherche l'id de la restriction d'un autre **```utilisateur```**, mais qu'il est privée. **```L'utilisateur```** n'aura pas accès à cette restrinction.
+
+**Acteur impliqué :** joueur, administrateur
+
+---
+
+# Créer une restriction
+
+**Timothé, un administrateur**, veut créer une restriction à l'intérieur d'une carte pour pouvoir la mettre à jour.
+
+---
+
+## Point d'accès
+
+**```POST /restrictions```**
+
+## Ce que le récit nous apprend:
+- ajoute une nouvelle restriction dans la liste.
+- visibilité automatiquement privé.
+- un nom, une description et une carte est attribué au restriction.
+
+**Acteur impliqué :** administrateur
+
+---
+
+# Remplacer une restriction
+
+**Timothé, un administrateur**, veut remplacer complètement l'ancienne restriction par une nouvelle dans une carte pour pouvoir la mettre à jour.
+
+---
+
+## Point d'accès
+
+**```PUT /restrictions{restrinction_id}```**
+
+## Ce que le récit nous apprend:
+- permet de remplacer l'ancienne restriction par une nouvelle restriction.
+- doit avoir une restrinction existante pour pouvoir la remplacer complètement.
+- après avoir confirmé, les changements seront appliqué sur la restrinction.
+
+**Acteur impliqué :** administrateur
+
+---
+
+# Modifier une restriction
+
+**Timothé, un administrateur**, veut modifier partiellement une restriction dans une carte pour pouvoir la mettre à jour.
+
+---
+
+## Point d'accès
+
+**```PATCH /restrictions{restrinction_id}```**
+
+## Ce que le récit nous apprend:
+- permet de modifier partiellement les informations du paquet.
+- après avoir confirmé, les changements seront appliqué sur la restrinction. 
+-  doit avoir une restrinction existante pour pouvoir la modifier partiellement.
+
+**Acteur impliqué :** administrateur
+
+---
+
+# Supprimer une restriction
+
+**Timothé, un administrateur**, veut supprimer  une restriction dans une carte pour pouvoir la mettre à jour.
+
+---
+
+## Point d'accès
+
+**```DELETE /restrictions{restrinction_id}```**
+
+## Ce que le récit nous apprend:
+- supprime entièrement la restrinction.
+- confirmation avant la suppression.
+
+---
 
 # Collections utilisateur
 
