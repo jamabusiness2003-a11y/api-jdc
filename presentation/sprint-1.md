@@ -192,6 +192,26 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 ---
 
+# Passer de l'histoire au contrat
+Les décisions découvertes dans les récits se retrouvent dans ```openapi.yml.```
+```
+Persona
+   ↓
+Action et scénario
+   ↓
+Récit utilisateur
+   ↓
+Point d'accès et données
+   ↓
+Droits et règles
+   ↓
+Contrat OpenAPI
+```
+Le contrat décrit formellement l'API.
+La présentation et la documentation expliquent pourquoi elle a cette forme.
+
+---
+
 # Collections paquets
 
 ---
@@ -305,6 +325,26 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 | ```DELETE /paquets/{paquetId}``` |    —      |     ✓       |      ✓         |
 
 La matrice complète est conservée dans ```documentation/droits-acces.md```.
+
+---
+
+# Passer de l'histoire au contrat
+Les décisions découvertes dans les récits se retrouvent dans ```openapi.yml.```
+```
+Persona
+   ↓
+Action et scénario
+   ↓
+Récit utilisateur
+   ↓
+Point d'accès et données
+   ↓
+Droits et règles
+   ↓
+Contrat OpenAPI
+```
+Le contrat décrit formellement l'API.
+La présentation et la documentation expliquent pourquoi elle a cette forme.
 
 ---
 
@@ -440,6 +480,26 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 | ```DELETE /restrictions/{restrictionsId}``` |    —      |     —       |      ✓         |
 
 La matrice complète est conservée dans ```documentation/droits-acces.md```.
+
+---
+
+# Passer de l'histoire au contrat
+Les décisions découvertes dans les récits se retrouvent dans ```openapi.yml.```
+```
+Persona
+   ↓
+Action et scénario
+   ↓
+Récit utilisateur
+   ↓
+Point d'accès et données
+   ↓
+Droits et règles
+   ↓
+Contrat OpenAPI
+```
+Le contrat décrit formellement l'API.
+La présentation et la documentation expliquent pourquoi elle a cette forme.
 
 ---
 
@@ -618,5 +678,51 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 ---
+
+# Passer de l'histoire au contrat
+Les décisions découvertes dans les récits se retrouvent dans ```openapi.yml.```
+```
+Persona
+   ↓
+Action et scénario
+   ↓
+Récit utilisateur
+   ↓
+Point d'accès et données
+   ↓
+Droits et règles
+   ↓
+Contrat OpenAPI
+```
+Le contrat décrit formellement l'API.
+La présentation et la documentation expliquent pourquoi elle a cette forme.
+
+---
+
+# Bilan du sprint 1
+**Ce que le sprint nous a permis de définir**
+- le problème et l'écosystème applicatif;
+- les acteurs et personas;
+- les principales fonctionnalités des collections;
+- les points d'accès, vues et premiers droits;
+- les scénarios d'erreur à prévoir;
+- une première version du contrat OpenAPI.
+
+---
+
+# Bilan du sprint 1
+
+- les règles métier révélées par les prochains scénarios.
+
+---
+
+# Merci
+
+--- 
+
+# Questions ?
+**API de jeu de cartes**
+
+```README.md``` · ```documentation/``` · ```openapi.yml```
 
 
