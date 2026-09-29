@@ -208,7 +208,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 **```GET /paquets```**
 
 ## Ce que le récit nous apprend:
-- **```l'utilisateur```** peut avoir accès à son paquets de carte s'il est authentifié ou non.
+- **```l'utilisateur```** peut avoir accès à son paquets de carte.
 - le paquet contient toute les cartes que l'utilisateur a mis dedans.
 - recherche en fonction du nom donné.
 - accès à tous ou accès limité.
@@ -234,7 +234,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 - nom obligatoire.
 - visibilité automatiquement privée.
 
-**Acteurs impliqués :** utilisateur, visiteur
+**Acteurs impliqués :** utilisateur
 
 ---
 
@@ -253,7 +253,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 - mettre un nombre pour recherche le paquet à l'id correspondant.
 - si on recherche l'id du paquet d'un autre **```utilisateur```**, mais qu'il est privée. **```L'utilisateur```** n'aura pas accès à ce paquet.
 
-**Acteurs impliqués :** utilisateur, visiteur
+**Acteurs impliqués :** utilisateur
 
 ---
 
@@ -272,7 +272,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 - permet de modifier partiellement les informations du paquet.
 - après avoir confirmé, les changements seront appliqué sur le paquet. (dans le cas échéant le paquet ne se modifie pas)
 
-**Acteurs impliqués :** utilisateur, visiteur
+**Acteurs impliqués :** utilisateur
 
 ---
 
@@ -291,7 +291,7 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 - supprime entièrement le paquet.
 - confirmation avant la suppression.
 
-**Acteurs impliqués :** utilisateur, visiteur
+**Acteurs impliqués :** utilisateur
 
 ---
 
