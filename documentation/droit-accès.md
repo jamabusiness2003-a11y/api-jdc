@@ -47,12 +47,12 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 
 | Opération | Visiteur | Utilisateur | Administrateur |
 |---|:---:|:---:|:---:|
-| `GET /restrict` | ✓ | ✓ | ✓ | 
-| `GET /restrict/{restrictId}` | — | ✓ | ✓ |
-| `POST /restrict` | — | — | ✓ | 
-| `PUT /restrict` | — | — | ✓ | 
-| `PATCH /restrict/{restrictId}` | — | — | ✓ | 
-| `DELETE /restrict/{restrictId}` | — | — | ✓ |
+| `GET /restriction` | ✓ | ✓ | ✓ | 
+| `GET /restriction/{restrictionId}` | — | ✓ | ✓ |
+| `POST /restriction` | — | — | ✓ | 
+| `PUT /restriction` | — | — | ✓ | 
+| `PATCH /restriction/{restrictionId}` | — | — | ✓ | 
+| `DELETE /restriction/{restrictionId}` | — | — | ✓ |
 
 ### Particularités
 
