@@ -39,7 +39,7 @@ Cette matrice donne une vue synthétique des autorisations de l'API. Elle compl�
 |---|:---:|:---:|:---:|
 | `GET /paquets` | ✓ | ✓ | ✓ | 
 | `GET /paquets/{paquetId}` | — | ✓ | ✓ | 
-| `PUT /paquets` | — | ✓ | ✓ |
+| `POST /paquets` | — | ✓ | ✓ |
 | `PATCH /paquets/{paquetId}` | — | ✓ | ✓ |
 | `DELETE /paquets/{paquetId}` | — | ✓ | ✓ |
 
