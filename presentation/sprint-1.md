@@ -48,7 +48,7 @@ Les personnes utilisent le service **à travers des applications** qui communiqu
 
 # Une journée dans la vie de l'API
 Nous allons suivre plusieurs personas au cours d'une même journée.
-![width:1050px](../images/personas/timothé.png)
+![width:1050px](../images/personas/complet.png)
 
 ---
 
