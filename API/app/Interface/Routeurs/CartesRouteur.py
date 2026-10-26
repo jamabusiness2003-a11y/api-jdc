@@ -191,12 +191,20 @@ cartes = [
         puissance="250",
         mots_clefs=[Mot_Clef.L_CAMOUFLÉE, Mot_Clef.L_RÉSISTANTE],
         texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +300 de puissance. Lorsque cette carte est en jeu, le coût de vos Invocations dont le nom contient <Royaume> est réduit de 1."
-    ),
+    )
 ]
 
 @routeur.get("/", response_model=list[CartesRéponse])
 def obtenirCartes():
     return cartes
+
+@routeur.post("/", response_model=CartesRéponse, status_code=status.HTTP_201_CREATED)
+def créerCarte(nouvelle_carte: CartesRéponse):
+    if any(c.id == nouvelle_carte.id for c in cartes):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Une carte avec cet identifiant existe déjà.")
+    cartes.append(nouvelle_carte)
+    return nouvelle_carte
+
 
 @routeur.get("/{carte_id}", response_model=CartesRéponse)
 def obtenirCarteParID(carte_id: int):
@@ -205,9 +213,14 @@ def obtenirCarteParID(carte_id: int):
             return carte
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")
 
-@routeur.post("/", response_model=CartesRéponse, status_code=status.HTTP_201_CREATED)
-def créerCarte(carte: CartesRéponse):
-    if any(c.id == carte.id for c in cartes):
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Une carte avec cet identifiant existe déjà.")
-    cartes.append(carte)
-    return carte
+@routeur.put("/{carte_id}", response_model=CartesRéponse)
+def remplacerCarte(carte_id: int, nouvelle_carte: CartesRéponse):
+    nouvelle_carte.id = carte_id
+
+    for index, carte in enumerate(cartes):
+        if carte.id == carte_id:
+            cartes[index] = nouvelle_carte
+            return JSONResponse(content=nouvelle_carte.model_dump(), status_code=status.HTTP_200_OK)
+    
+    cartes.append(nouvelle_carte) 
+    return JSONResponse(content=nouvelle_carte.model_dump(), status_code=status.HTTP_201_CREATED)

@@ -36,6 +36,6 @@ class CartesRéponse(BaseModel):
     coût: int
     puissance: str = "" # Peut être vide
     mots_clefs: List[Mot_Clef] = []
-    texte_effet: str # Peut être vide
+    texte_effet: str = "" # Peut être vide
 
 
