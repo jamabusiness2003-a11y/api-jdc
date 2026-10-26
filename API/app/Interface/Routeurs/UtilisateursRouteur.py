@@ -1,42 +1,44 @@
 from fastapi import FastAPI, APIRouter, HTTPException
-from app.Interface.ModèlesRéponses.CartesRéponses import UtilisateurBase
+from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase, Role
 
-app = FastAPI()
-router = APIRouter()
+#app = FastAPI()
+routeur = APIRouter(prefix="/utilisateurs", tags=["utilisateurs"])
 
-Utilisateurs = [
+utilisateurs = [
     UtilisateurBase(
-        id=1001,
-        nom="Vilmé",
-        prenom="Emmnanuel Derby",
-        email="emmanuel@email.com",
-        password="g00F7",
-        type="Utilisateur"
+        id=1,
+        nom="Alice Tremblay",
+        courriel="alice@example.com",
+        mot_de_passe="motdepasse123",
+        date_de_creation="2026-10-01",
+        role=Role.UTILISATEUR
     ),
     UtilisateurBase(
-        id=1002,
-        nom="Merzon",
-        prenom="Jamario",
-        email="jamario@email.com",
-        password="1234",
-        type="Utilisateur"
-    ),
-    UtilisateurBase(
-        id=1003,
-        nom="Hua",
-        prenom="Kenny",
-        email="kenny@email.com",
-        password="s0m3th1ng",
-        type="Utilisateur"
-    ),
-    UtilisateurBase(
-        id=1004,
-        nom="Lesage",
-        prenom="Tristan",
-        email="tristan@email.com",
-        password="gnihtem0s",
-        type="Utilisateur"
-    ),
+        id=2,
+        nom="Admin du système",
+        courriel="admin@example.com",
+        mot_de_passe="admin123",
+        date_de_creation="2026-10-02",
+        role=Role.ADMINISTRATEUR
+    )
     
 ]
+
+@routeur.get("/", response_model=list[UtilisateurBase])
+def obtenir_utilisateurs():
+    return utilisateurs
+
+
+@routeur.get("/{utilisateur_id}", response_model=UtilisateurBase)
+def obtenir_utilisateur(utilisateur_id: int):
+    for utilisateur in utilisateurs:
+        if utilisateur.id == utilisateur_id:
+            return utilisateur
+
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Utilisateur inexistant"
+    )
+
+
 
