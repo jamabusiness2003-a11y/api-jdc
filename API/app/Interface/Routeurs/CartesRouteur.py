@@ -193,3 +193,21 @@ cartes = [
         texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +300 de puissance. Lorsque cette carte est en jeu, le coût de vos Invocations dont le nom contient <Royaume> est réduit de 1."
     ),
 ]
+
+@routeur.get("/", response_model=list[CartesRéponse])
+def obtenirCartes():
+    return cartes
+
+@routeur.get("/{carte_id}", response_model=CartesRéponse)
+def obtenirCarteParID(carte_id: int):
+    for carte in cartes:
+        if carte.id == carte_id:
+            return carte
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")
+
+@routeur.post("/", response_model=CartesRéponse, status_code=status.HTTP_201_CREATED)
+def créerCarte(carte: CartesRéponse):
+    if any(c.id == carte.id for c in cartes):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Une carte avec cet identifiant existe déjà.")
+    cartes.append(carte)
+    return carte
