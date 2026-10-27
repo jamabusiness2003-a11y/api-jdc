@@ -14,3 +14,9 @@ class UtilisateurBase(BaseModel):
     date_de_creation: str
     role: Role
 
+
+class UtilisateurModification(BaseModel):
+    nom: str | None = None
+    courriel: str | None = None
+    mot_de_passe: str | None = None
+    role: Role | None = None

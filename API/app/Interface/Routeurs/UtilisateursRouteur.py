@@ -1,5 +1,5 @@
 from fastapi import FastAPI, APIRouter, HTTPException, status
-from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase, Role
+from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase, Role, UtilisateurModification
 
 #app = FastAPI()
 routeur = APIRouter(prefix="/utilisateurs", tags=["utilisateurs"])
@@ -48,7 +48,7 @@ def creer_utilisateur(utilisateur: UtilisateurBase):
     return utilisateur
 
 
-#put, modifier partiellement
+#put, modifier un utilisateur au complet
 """
 @routeur.put("/{utilisateur_id}", response_model=UtilisateurBase)
 def modifier_utilisateur(utilisateur_id: int, nouveau_utilisateur: UtilisateurBase):
@@ -57,4 +57,56 @@ def modifier_utilisateur(utilisateur_id: int, nouveau_utilisateur: UtilisateurBa
 
     nouveau_utilisateur.id = utilisateur_id
 """
+
+# put, remplacer un utilisateur
+@routeur.put("/{utilisateur_id}", response_model=UtilisateurBase)
+def modifier_utilisateur(utilisateur_id: int, nouveau_utilisateur: UtilisateurBase):
+    for index, utilisateur in enumerate(utilisateurs):
+        if utilisateur.id == utilisateur_id:
+
+            # Vérifier si le nom est déjà utilisé
+            if any(
+                u.nom.lower() == nouveau_utilisateur.nom.lower()
+                and u.id != utilisateur_id
+                for u in utilisateurs
+            ):
+                raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Un utilisateur avec ce nom existe déjà.")
+
+            # Conserver l'identifiant de l'URL
+            nouveau_utilisateur.id = utilisateur_id
+
+            # Remplacer l'ancien utilisateur
+            utilisateurs[index] = nouveau_utilisateur
+
+            return nouveau_utilisateur
+
+    raise HTTPException( status_code=status.HTTP_404_NOT_FOUND, detail="Cet utilisateur n'existe pas.")
+
+
+#patch, modifier partiellement un compte utilisateur/ un champ de l'utilisateur
+@routeur.patch("/{utilisateur_id}", response_model=UtilisateurBase)
+def modifier_partiellement_utilisateur(utilisateur_id: int, modifications: UtilisateurModification):
+    for index, utilisateur in enumerate(utilisateurs):
+        if utilisateur.id == utilisateur_id:
+            champs_modifies = modifications.model_dump(exclude_unset=True)
+
+            utilisateur_modifie = utilisateur.model_copy(
+                update=champs_modifies
+            )
+
+            utilisateurs[index] = utilisateur_modifie
+            return utilisateur_modifie
+
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Cet utilisateur n'existe pas.")
+
+
+#delete, supprimer un utilisateur
+@routeur.delete("/{utilisateur_id}", status_code=status.HTTP_204_NO_CONTENT)
+def supprimer_utilisateur_id(utilisateur_id: int):
+    for index, utilisateur in enumerate(utilisateurs):
+        if utilisateur.id == utilisateur_id:
+            utilisateurs.pop(index)
+            return
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Cet utilisateur n'existe pas")
+
 
