@@ -10,6 +10,6 @@ def lire_racine():
 
 
 app.include_router(CartesRouteur.routeur)
-#app.include_router(PaquetsRouteur.routeur)
-#app.include_router(RestrictionsRouteur.routeur)
-#app.include_router(UtilisateursRouteur.routeur)
+app.include_router(PaquetsRouteur.routeur)
+app.include_router(RestrictionsRouteur.routeur)
+app.include_router(UtilisateursRouteur.routeur)
