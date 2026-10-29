@@ -2,7 +2,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from copy import deepcopy
 from pytest_bdd import scenarios, given, when
-from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Rareté, Type, Mot_Clef
+from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Rareté, Type
 from tests.Étapes.ÉtapesCommunesCartes import *
 from tests.Étapes.ÉtapesCommunesCollections import *
 from app.main import app
