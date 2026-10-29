@@ -3,6 +3,7 @@ from typing import Optional, List
 from fastapi.responses import JSONResponse
 from app.Interface.ModèlesRéponses.PaquetsRéponse import PaquetsRéponse, Visibilité, PaquetMiseAJour 
 from app.Interface.Routeurs.CartesRouteur import cartes
+from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Type, Rareté, Mot_Clef, CarteMiseAJour
 
 routeur = APIRouter(prefix="/paquets", tags=["paquets"])
 
@@ -11,13 +12,37 @@ paquets = [
         id=1,
         nom="Armée de gobelin",
         visibilité=Visibilité.priv,
-        cartes=List[cartes]
+        cartes=[
+            CartesRéponse(
+                id=1,
+                nom="Gobelin Fantassin",
+                type=Type.INVOCATION,
+                code_identifiant="PP01-001",
+                rareté=Rareté.COMMUNE,
+                coût=2,
+                puissance="200",
+                mots_clefs=[Mot_Clef.L_CAMOUFLÉE],
+                texte_effet=""
+            )
+        ]
     ),
     PaquetsRéponse(
         id=2,
         nom="patrimoine de gobelin",
         visibilité=Visibilité.pub,
-        cartes=List[cartes]
+        cartes=[
+            CartesRéponse(
+                id=1,
+                nom="Gobelin Fantassin",
+                type=Type.INVOCATION,
+                code_identifiant="PP01-001",
+                rareté=Rareté.COMMUNE,
+                coût=2,
+                puissance="200",
+                mots_clefs=[Mot_Clef.L_CAMOUFLÉE],
+                texte_effet=""
+            )
+        ]
     )
 ]
 

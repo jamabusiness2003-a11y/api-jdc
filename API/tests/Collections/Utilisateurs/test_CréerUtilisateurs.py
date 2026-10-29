@@ -1,42 +1,38 @@
-from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase, Role
-from app.main import app
-from fastapi.testclient import TestClient
-from pytest_bdd import scenarios, given, when
 from pathlib import Path
+from fastapi.testclient import TestClient
 from copy import deepcopy
-from tests.Étapes.ÉtapesCommunesStations import *
+from pytest_bdd import scenarios, given, when
+from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase, Role, UtilisateurModification
+from tests.Étapes.ÉtapesCommunesUtilisateurs import *
 from tests.Étapes.ÉtapesCommunesCollections import *
+from app.main import app
 
+from tests.Collections.Utilisateurs.DonnéesTest.donnéesUtilisateurs import utilisateurs
 
 
 client = TestClient(app)
-cheminScenarios = Path(__file__).parent/ "Fonctionnalités" / "CréerUtilisateurs.feature"
+cheminScenarios = Path(__file__).parent / "Fonctionnalités" / "CréerUtilisateurs.feature"
 scenarios(str(cheminScenarios))
 
 @given("un nouveau utilisateur valide à créer", target_fixture="utilisateurAttendue")
 def définirNouveauUtilisateur():
     return UtilisateurBase(
-        id=1,
-        nom="Léo",
-        courriel="leo@example.com",
-        mot_de_passe="leo",
-        date_de_creation="2026-10-01",
+        id=5,
+        nom="nouveau",
+        courriel="nouveau@example.com",
+        mot_de_passe="nouveau",
+        date_de_creation="2026-10-05",
         role=Role.UTILISATEUR
     )
 
 @when("je crée l'utilisateur", target_fixture="réponse")
-def créerUtilisateur(UtilisateurAttendue):
-    return client.post("/utilisateurs", json=UtilisateurAttendue.model_dump())
-
-@given("un utilisateur avec un nom déjà existant", target_fixture="utilisateurAttendue")
-def définirUtilisateurExistant():
-    UtilisateurBase = deepcopy(UtilisateurBase[0])
-    UtilisateurBase.id = 1
-    return UtilisateurBase
+def créerUtilisateur(utilisateurAttendue):
+    return client.post("/utilisateurs", json=utilisateurAttendue.model_dump())
 
 @given("un utilisateur avec un identifiant déjà existant", target_fixture="utilisateurAttendue")
-def définirStationExistante():
-    UtilisateurBase = deepcopy(UtilisateurBase[0])
-    UtilisateurBase.nom = "Léo"
-    return UtilisateurBase
+def définirUtilisateurExistant():
+    utilisateur = deepcopy(utilisateurs[0])
+    return utilisateur
+
+
 

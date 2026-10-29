@@ -13,10 +13,10 @@ def documenterUtilisateur():
 def documenterUtilisateurInexistante():
     pass
 
-def validerInformationUtilisateur(UtilisateurAttendue, UtilisateurReçue):
-    champs = ["id", "nom", "longitude", "latitude", "nb_ancrages", "nb_velos_disponibles"]
+def validerInformationUtilisateur(utilisateurAttendue, UtilisateurReçue):
+    champs = ["id", "nom", "courriel", "mot_de_passe", "date_de_creation", "role"]
     for champ in champs:
-        attendu = getattr(UtilisateurAttendue, champ)
+        attendu = getattr(utilisateurAttendue, champ)
         reçu = UtilisateurReçue[champ]
         if isinstance(attendu, float):
             assert reçu == pytest.approx(attendu)
@@ -24,7 +24,7 @@ def validerInformationUtilisateur(UtilisateurAttendue, UtilisateurReçue):
             assert reçu == attendu
 
 @then("la réponse contient les informations de l'utilisateur")
-def vérifierInformationUtilisateur(UtilisateurAttendue, réponse):
+def vérifierInformationUtilisateur(utilisateurAttendue, réponse):
     UtilisateurReçue = réponse.json()
-    validerInformationUtilisateur(UtilisateurAttendue, UtilisateurReçue) #reçue?
+    validerInformationUtilisateur(utilisateurAttendue, UtilisateurReçue) #reçue?
     

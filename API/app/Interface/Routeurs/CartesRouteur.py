@@ -201,7 +201,7 @@ def obtenirCartes():
 @routeur.post("/", response_model=CartesRéponse, status_code=status.HTTP_201_CREATED)
 def créerCarte(nouvelle_carte: CartesRéponse):
     if any(c.id == nouvelle_carte.id for c in cartes):
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Une carte avec cet identifiant existe déjà.")
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="une carte avec cet identifiant existe déjà.")
     cartes.append(nouvelle_carte)
     return nouvelle_carte
 
@@ -211,7 +211,7 @@ def obtenirCarteParID(carte_id: int):
     for carte in cartes:
         if carte.id == carte_id:
             return carte
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="carte inexistante")
 
 @routeur.put("/{carte_id}", response_model=CartesRéponse)
 def remplacerCarte(carte_id: int, nouvelle_carte: CartesRéponse, response: Response):
@@ -237,7 +237,7 @@ def modifierCarte(carte_id: int, nouvelle_carte: CarteMiseAJour):
             carte_mise_a_jour = CartesRéponse(**carte_actuelle)
             cartes[index]=carte_mise_a_jour
             return carte_mise_a_jour
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="carte inexistante")
 
 @routeur.delete("/{carte_id}", status_code=status.HTTP_204_NO_CONTENT)
 def supprimerCarte(carte_id: int):
@@ -245,4 +245,4 @@ def supprimerCarte(carte_id: int):
         if carte.id == carte_id:
             cartes.pop(index)
             return Response(status_code=status.HTTP_204_NO_CONTENT)
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="carte inexistante")

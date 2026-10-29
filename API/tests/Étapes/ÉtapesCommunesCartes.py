@@ -6,8 +6,8 @@ from tests.Collections.Cartes.DonnéesTest.donnéesCartes import cartes
 def documenterCarte():
     return cartes[0]
 
-@given("aucune carte existante avec l'identifiant 9999")
-def documenterCarteInexistante():
+@given(parsers.parse("aucune carte existante avec l'identifiant {id:d}"))
+def documenterCarteInexistante(id):
     pass
 
 def validerInformationCarte(carteAttendue, carteReçue):
