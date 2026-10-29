@@ -1,6 +1,6 @@
 import pytest
 from pytest_bdd import given, then, parsers
-from tests.Collections.Cartes.DonnéesTest import cartes
+from tests.Collections.Cartes.DonnéesTest.donnéesCartes import cartes
 
 @given(parsers.parse("une carte existante avec l'identifiant 1"), target_fixture="carteAttendue")
 def documenterCarte():
@@ -20,7 +20,7 @@ def validerInformationCarte(carteAttendue, carteReçue):
         else:
             assert reçu == attendu
 
-@then("la réponse contient les informations de la station")
-def vérifierInformationStation(carteAttendue, réponse):
+@then("la réponse contient les informations de la carte")
+def vérifierInformationCarte(carteAttendue, réponse):
     carteReçue = réponse.json()
     validerInformationCarte(carteAttendue, carteReçue)

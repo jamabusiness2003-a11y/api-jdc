@@ -1,4 +1,4 @@
 fastapi[standard]
 uvicorn[standard]
-pytest
+pytest<9.0.0
 pytest-bdd
