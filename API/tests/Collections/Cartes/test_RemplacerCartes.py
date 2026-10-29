@@ -29,7 +29,7 @@ def remplacerCarte(carteAttendue, id):
     return client.put(f"/cartes/{id}", json=carteAttendue.model_dump())
 
 
-@given("aucune carte existante avec l'identifiant 6013")
+@given("aucune carte existante avec l'identifiant 9999")
 def documenterCarteInexistante():
     pass
 
