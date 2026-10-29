@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status, Response
 from fastapi.responses import JSONResponse
-from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Type, Rareté, Mot_Clef
+from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Type, Rareté, Mot_Clef, CarteMiseAJour
 
 routeur = APIRouter(prefix="/cartes", tags=["cartes"])
 
@@ -214,13 +214,35 @@ def obtenirCarteParID(carte_id: int):
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")
 
 @routeur.put("/{carte_id}", response_model=CartesRéponse)
-def remplacerCarte(carte_id: int, nouvelle_carte: CartesRéponse):
+def remplacerCarte(carte_id: int, nouvelle_carte: CartesRéponse, response: Response):
     nouvelle_carte.id = carte_id
 
     for index, carte in enumerate(cartes):
         if carte.id == carte_id:
             cartes[index] = nouvelle_carte
-            return JSONResponse(content=nouvelle_carte.model_dump(), status_code=status.HTTP_200_OK)
+            response.status_code = status.HTTP_200_OK
+            return nouvelle_carte
     
-    cartes.append(nouvelle_carte) 
-    return JSONResponse(content=nouvelle_carte.model_dump(), status_code=status.HTTP_201_CREATED)
+    cartes.append(nouvelle_carte)
+    response.status_code = status.HTTP_201_CREATED 
+    return nouvelle_carte
+
+@routeur.patch("/{carte_id}", response_model=CartesRéponse)
+def modifierCarte(carte_id: int, nouvelle_carte: CarteMiseAJour):
+    for index, carte in enumerate(cartes):
+        if carte.id == carte_id:
+            mise_a_jour = nouvelle_carte.model_dump(exclude_unset=True)
+            carte_actuelle =  carte.model_dump()
+            carte_actuelle.update(mise_a_jour)
+            carte_mise_a_jour = CartesRéponse(**carte_actuelle)
+            cartes[index]=carte_mise_a_jour
+            return carte_mise_a_jour
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")
+
+@routeur.delete("/{carte_id}", status_code=status.HTTP_204_NO_CONTENT)
+def supprimerCarte(carte_id: int):
+    for index, carte in enumerate(cartes):
+        if carte.id == carte_id:
+            cartes.pop(index)
+            return Response(status_code=status.HTTP_204_NO_CONTENT)
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Carte inexistante")

@@ -1,0 +1,633 @@
+openapi: 3.2.0
+
+info:
+  title: API Jeu de cartes
+  version: 0.0.1
+  description: >
+    API REST permettant de chercher les 
+    cartes d'un jeu et aux utilisateurs de 
+    gérer, produire et suprimmer leurs paquets
+    de cartes. Ces paquets sont ensuite 
+    validé selon une collection de 
+    restrictions.
+  servers: 
+    - url: http://localhost:3000
+      description: Environnement de développement
+tags:
+  - name: Cartes
+    description: Collection des cartes du jeu
+
+  - name: Utilisateurs
+    description: Collection des utilisateurs
+
+  - name: Paquets
+    description: Collection des paquets de cartes des utilisateurs
+
+  - name: Restrictions
+    description: Collection des restrictions sur les cartes en tournoi
+
+paths:
+  /cartes:
+    parameters:
+      - $ref: "#/components/parameters/IdCarte"
+      - $ref: "#/components/parameters/Nom"
+      - $ref: "#/components/parameters/Type"
+      - $ref: "#/components/parameters/CodeIdentifiant"
+      - $ref: "#/components/parameters/Rarete"
+      - $ref: "#/components/parameters/Cout"
+      - $ref: "#/components/parameters/Puissance"
+      - $ref: "#/components/parameters/MotsClefs"
+      - $ref: "#/components/parameters/TexteEffet"
+    get:
+      tags: 
+        - Cartes
+      summary: Obtenir la liste des cartes
+      operationId: obtenirCartes
+      description: |
+        Retourne la liste des cartes. Ne nescéssite pas de jetons ou d'authentification.
+        
+        L'utilisation de filtres est possible.
+
+        Exemples de requêtes :
+
+        ```http
+
+        GET /cartes
+
+        GET /cartes?nom=Gobelin%20Fantassin
+
+        GET /cartes?cout=3&rarete=C
+
+        GET /cartes?cout=3&rarete=C&nom=Gobelin%20Fantassin&puissance=9000
+
+        ```
+      responses:
+        "200":
+          description: Liste des cartes retournée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
+              examples:
+                visiteur:
+                  value:
+                    - carte_id: 1
+                      nom: Gobelin Fantassin
+                      type: Invoquation
+                      code_identifiant: EXT01-001
+                      rarete: C
+                      cout: 3
+                      puissance: 3000
+                      mots_clefs: Camouflée
+                      texte_effet: Lorsque jouée, pige 1 carte.
+                    - carte_id: 2
+                      nom: Gobelin Barde
+                      type: Invoquation
+                      code_identifiant: EXT01-002
+                      rarete: U
+                      cout: 3
+                      puissance: 3000
+                      mots_clefs: null
+                      texte_effet: En jeu, les [Gobelin] ont +1000 puissance.
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+
+    post:
+      tags:
+        - Cartes
+      summary: Ajouter une carte
+      operationId: ajouterCarte
+      description: |
+        Crée une nouvelle carte. Seul les administrateurs peuvent utiliser cette opération.
+
+        Exemples de requêtes :
+
+        ```http
+
+        POST /cartes
+
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Carte'
+            examples:
+              administrateur:
+                summary: Ajout de la carte; Petit Gobelin
+                value:
+                  carte_id: 3
+                  nom: Petit Gobelin
+                  type: Invoquation
+                  code_identifiant: EXT01-003
+                  rarete: U
+                  cout: 1
+                  puissance: 1000
+                  mots_clefs: null
+                  texte_effet: Lorsque jouée, pige 2 carte.
+      responses:
+        "201":
+          description: Carte créée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
+              examples:
+                administrateur:
+                  value:
+                    carte_id: 3
+                    nom: Petit Gobelin
+                    type: Invoquation
+                    code_identifiant: EXT01-003
+                    rarete: U
+                    cout: 1
+                    puissance: 1000
+                    mots_clefs: null
+                    texte_effet: Lorsque jouée, pige 2 carte.
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+  /cartes/{carte_id}:
+    parameters:
+      - $ref: "#/components/parameters/CarteId"
+    get:
+      tags:
+        - Cartes
+      summary: Obtenir une carte
+      operationId: obtenirCarte
+      description: |
+        Retourne la carte reliée à l'id donnée en paramètre. Ne nescéssite pas de jetons ou d'authentification.
+
+        ```http
+        GET /cartes/1
+        ```
+      responses:
+        "200":
+          description: Carte retourné avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
+              examples:
+                visiteur:
+                  value:
+                    carte_id: 1
+                    nom: Gobelin Fantassin
+                    type: Invoquation
+                    code_identifiant: EXT01-001
+                    rarete: C
+                    cout: 3
+                    puissance: 3000
+                    mots_clefs: Camouflée
+                    texte_effet: Lorsque jouée, pige 1 carte.
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    put:
+      tags:
+        - Cartes
+      summary: Remplacer une carte
+      operationId: remplacerCarte
+      description: |
+        Remplace la carte reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        PUT /cartes/1
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Carte'
+            examples:
+              administrateur:
+                summary: Remplacement de la carte; Petit Gobelin
+                value:
+                  carte_id: 3
+                  nom: Petit Gobelin
+                  type: Invoquation
+                  code_identifiant: EXT01-003
+                  rarete: U
+                  cout: 2
+                  puissance: 2000
+                  mots_clefs: null
+                  texte_effet: Lorsque jouée, pige 2 carte.
+      responses:
+        "200":
+          description: Carte remplacée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
+              examples:
+                administrateur:
+                  value:
+                    carte_id: 3
+                    nom: Petit Gobelin
+                    type: Invoquation
+                    code_identifiant: EXT01-003
+                    rarete: U
+                    cout: 2
+                    puissance: 2000
+                    mots_clefs: null
+                    texte_effet: Lorsque jouée, pige 2 carte.
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    patch:
+      tags:
+        - Cartes
+      summary: Modifier une carte
+      operationId: modifierCarte
+      description: |
+        Modifie la carte reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        PATCH /cartes/1
+        ```
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                  $ref: '#/components/schemas/Carte'
+            examples:
+              administrateur:
+                summary: Modification de la carte; Petit Gobelin
+                value:
+                  puissance: 1500
+      responses:
+        "200":
+          description: Carte modifiée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carte'
+              examples:
+                administrateur:
+                  value:
+                    carte_id: 3
+                    nom: Petit Gobelin
+                    type: Invoquation
+                    code_identifiant: EXT01-003
+                    rarete: U
+                    cout: 2
+                    puissance: 1500
+                    mots_clefs: null
+                    texte_effet: Lorsque jouée, pige 2 carte.
+        "400":
+          $ref: '#components/responses/RequeteInvalide'
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+    delete:
+      tags:
+        - Cartes
+      summary: Supprimer une carte
+      operationId: supprimerCarte
+      description: |
+        Supprime la carte reliée à l'id donnée en paramètre. Seul les administrateurs peuvent utiliser cette opération.
+
+        ```http
+        DELETE /cartes/1
+        ```
+      responses:
+        '204':
+          description: Carte supprimée avec succès
+        "401":
+          $ref: '#components/responses/NonAuthentifie'
+        "403":
+          $ref: '#components/responses/NonAutorise'
+        "404":
+          $ref: '#components/responses/ElementIntrouvable'
+  /utilisateurs:
+    parameters:
+      - $ref: "#/components/parameters/IdUtilisateur"
+      - $ref: "#/components/parameters/NomUtilisateur"
+      - $ref: "#/components/parameters/Courriel"
+      - $ref: "#/components/parameters/MotDePasse"
+      - $ref: "#/components/parameters/DateCreation"
+      - $ref: "#/components/parameters/Role"
+    get:
+      tags: 
+        - Utilisateurs
+      summary: Obtenir la liste des utilisateurs
+      operationId: obtenirUtilisateurs
+      responses:
+        "200":
+          description: Liste des utilisateurs retournée avec succès
+    post:
+      tags:
+        - Utilisateurs
+      summary: Ajouter un utilisateur
+      operationId: ajouterUtilisateur
+      responses:
+        "201":
+          description: Utilisateur créé avec succès
+  /utilisateurs/{utilisateur_id}:
+    parameters:
+      - $ref: "#/components/parameters/UtilisateurId"
+    get:
+      tags: 
+        - Utilisateurs
+      summary: Obtenir un utilisateur
+      operationId: obtenirUtilisateur
+      responses:
+        "200":
+          description: Utilisateur retourné avec succès
+        "404":
+          description: Utilisateur introuvable
+    put:
+      tags:
+        - Utilisateurs
+      summary: Remplacer un utilisateur
+      operationId: remplacerUtilisateur
+      responses:
+        '200':
+          description: Utilisateur remplacé avec succès
+        '404':
+          description: Utilisateur introuvable
+    patch:
+      tags:
+        - Utilisateurs
+      summary: Modifier un utilisateur
+      operationId: modifierUtilisateur
+      responses:
+        '200':
+          description: Utilisateur modifié avec succès
+        '404':
+          description: Utilisateur introuvable
+    delete:
+      tags:
+        - Utilisateurs
+      summary: Supprimer un utilisateur
+      operationId: supprimerUtilisateur
+      responses:
+        '204':
+          description: Utilisateur supprimé avec succès
+        '404':
+          description: Utilisateur introuvable
+
+components:
+  schemas:
+    Probleme:
+      type: object
+      required:
+      - type
+      - title
+      - status
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+    Carte:
+      type: object
+      required:
+        - carte_id
+        - nom
+        - type
+        - code_identifiant
+        - rarete
+        - cout
+        - puissance
+        - mots_clefs
+        - texte_effet
+      properties:
+        carte_id:
+          type: integer
+          format: int64
+          example: 1
+        nom:
+          type: string
+          example: Gobelin Fantassin
+        type:
+          type: string
+          enum:
+            - Invoquation
+            - Sort
+            - Relique
+          example: Invoquation
+        code_identifiant:
+          type: string
+          example: EXT01-001
+        rarete:
+          type: string
+          enum:
+            - C
+            - U
+            - R
+            - SR
+            - EX
+          example: C
+        cout:
+          type: integer
+          format: int8
+          example: 3
+        puissance:
+          type: string
+          example: 9000
+        mots_clefs:
+          type: string
+          example: Camouflée
+        texte_effet:
+          type: string
+          example: Lorsque jouée, pige 2 carte.
+  responses:
+    RequeteInvalide:
+      description: Un ou plusieurs paramètres ou champs sont invalides.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
+    NonAuthentifie:
+      description: Le jeton d'authentification est absent, expiré ou invalide.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
+    NonAutorise:
+      description: Le jeton est valide, mais le rôle ne permet pas d'effectuer l'opération.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
+    ElementIntrouvable:
+      description: Aucun élement ne correspond à l'identifiant demandé.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleme'
+  parameters:
+    IdCarte:
+      name: carte_id
+      in: query
+      required: false
+      description: Identifiant unique d'une carte
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    Nom:
+      name: nom
+      in: query
+      required: false
+      description: Nom de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Gobelin Fantassin
+    Type:
+      name: type
+      in: query
+      required: false
+      description: Type de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Invoquation / Sort / Relique
+    CodeIdentifiant:
+      name: code_identifiant
+      in: query
+      required: false
+      description: Code identifiant de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: EXT01-098
+    Rarete:
+      name: rarete
+      in: query
+      required: false
+      description: Rareté de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: C / U / R / SR / EX
+    Cout:
+      name: cout
+      in: query
+      required: false
+      description: Coût pour jouer l'item de la collection
+      schema:
+        type: integer
+        format: uint8
+      example: 3
+    Puissance:
+      name: puissance
+      in: query
+      required: false
+      description: Puissance de l'item de la collection
+      schema:
+        type: string
+        minLength: 0
+      example: 9000
+    MotsClefs:
+      name: mots_clefs
+      in: query
+      required: false
+      description: Mot(s) clef(s) de l'item de la collection
+      schema:
+        type: string
+        minLength: 1
+      example: Camouflée
+    TexteEffet:
+      name: texte_effet
+      in: query
+      required: false
+      description: Texte à effet de l'item de la collection
+      schema:
+        type: string
+        minLength: 0
+      example: Lorsque jouée, pige 2 carte.
+    CarteId:
+      name: carte_id
+      in: path
+      required: true
+      description: Identifiant unique d'une carte
+      schema:
+        type: integer
+        format: int64
+        example: 1
+    NomUtilisateur:
+      name: nom_utilisateur
+      in: query
+      required: false
+      description: Nom de l'utilisateur
+      schema:
+        type: string
+        minLength: 1
+      example: Utilisateur1234
+    IdUtilisateur:
+      name: utilisateur_id
+      in: querry
+      required: false
+      description: Identifiant unique d'un utilisateur
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    Courriel:
+      name: courriel
+      in: query
+      required: false
+      description: Courriel de l'utilisateur
+      schema:
+        type: string
+        minLength: 1
+      example: utilisateur1234@gmail.com
+    MotDePasse:
+      name: mot_de_passe
+      in: query
+      required: false
+      description: Mot de passe de l'utilisateur
+      schema:
+        type: string
+        minLength: 12
+      example: root1234!/$%?&*
+    DateCreation:
+      name: date_de_creation
+      in: query
+      required: false
+      description: Date de création de l'utilisateur
+      schema:
+        type: string
+        format: date-time
+      example: "2017-10-18T10:30:00Z"
+    Role:
+      name: role
+      in: query
+      required: false
+      description: Rôle de l'utilisateur
+      schema:
+        type: string
+      example: "Utilisateur"
+    UtilisateurId:
+      name: utilisateur_id
+      in: path
+      required: true
+      description: Identifiant unique d'un utilisateur
+      schema:
+        type: integer
+        format: int64
+        example: 123

@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import List
+from typing import Optional, List
 from pydantic import BaseModel
 
 class Type(str, Enum):
@@ -39,3 +39,12 @@ class CartesRéponse(BaseModel):
     texte_effet: str = "" # Peut être vide
 
 
+class CarteMiseAJour(BaseModel):
+    nom: Optional[str] = None
+    type:  Optional[Type] = None
+    code_identifiant:  Optional[str] = None
+    rareté: Optional[Rareté] = None
+    coût: Optional[int] = None
+    puissance: Optional[str] = None
+    mots_clefs: Optional[List[Mot_Clef]] = None
+    texte_effet: Optional[str] = None
