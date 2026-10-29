@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException, status, Response
+from typing import Optional, List
 from fastapi.responses import JSONResponse
 from app.Interface.ModèlesRéponses.PaquetsRéponse import PaquetsRéponse, Visibilité, PaquetMiseAJour 
 from app.Interface.Routeurs.CartesRouteur import cartes
@@ -10,26 +11,26 @@ paquets = [
         id=1,
         nom="Armée de gobelin",
         visibilité=Visibilité.priv,
-        cartes=[cartes]
+        cartes=List[cartes]
     ),
     PaquetsRéponse(
         id=2,
         nom="patrimoine de gobelin",
         visibilité=Visibilité.pub,
-        cartes=[cartes]
+        cartes=List[cartes]
     )
 ]
 
 @routeur.get("/", response_model=list[PaquetsRéponse])
 def obtenirPaquets():
-    return cartes
+    return paquets
 
 
 @routeur.post("/", response_model=PaquetsRéponse, status_code=status.HTTP_201_CREATED)
 def créerPaquet(nouveau_paquet: PaquetsRéponse):
     if any(p.id == nouveau_paquet.id for p in paquets):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Un paquet avec cet identifiant existe déjà.")
-    cartes.append(nouveau_paquet)
+    paquets.append(nouveau_paquet)
     return nouveau_paquet
 
 @routeur.get("/{paquet_id}", response_model=PaquetsRéponse)
