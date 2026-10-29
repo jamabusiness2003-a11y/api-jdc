@@ -2,13 +2,13 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from copy import deepcopy
 from pytest_bdd import scenarios, given, when
-from API.app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Rareté, Type, Mot_Clef
+from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Rareté, Type, Mot_Clef
 from tests.Étapes.ÉtapesCommunesCartes import *
 from tests.Étapes.ÉtapesCommunesCollections import *
 from app.main import app
 
 
-from tests.Collections.Cartes.DonnéesTest import cartes
+from tests.Collections.Cartes.DonnéesTest.donnéesCartes import cartes
 
 client = TestClient(app)
 cheminScenarios = Path(__file__).parent / "Fonctionnalités" / "CréerCartes.feature"
