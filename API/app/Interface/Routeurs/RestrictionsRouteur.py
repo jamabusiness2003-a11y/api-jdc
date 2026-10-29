@@ -1,6 +1,5 @@
-from fastapi import APIRouter, HTTPException, status, Response
+from fastapi import APIRouter, HTTPException, status
 from typing import List
-from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Type, Rareté
 from app.Interface.ModèlesRéponses.RestrictionsRéponse import RestrictionRéponse, RestrictionMiseÀJour
 
 routeur = APIRouter(prefix="/restrictions", tags=["restrictions"])
