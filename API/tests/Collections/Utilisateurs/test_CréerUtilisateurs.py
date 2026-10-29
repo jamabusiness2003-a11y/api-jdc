@@ -4,8 +4,7 @@ from fastapi.testclient import TestClient
 from pytest_bdd import scenarios, given, when
 from pathlib import Path
 from copy import deepcopy
-from tests.Étapes.ÉtapesCommunesStations import *
-from tests.Étapes.ÉtapesCommunesCollections import *
+from tests.Étapes.ÉtapesCommunesUtilisateurs import *
 
 
 
