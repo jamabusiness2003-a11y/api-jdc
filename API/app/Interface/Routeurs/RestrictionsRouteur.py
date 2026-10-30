@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Response
 from typing import List
 from app.Interface.ModèlesRéponses.RestrictionsRéponse import RestrictionRéponse, RestrictionMiseÀJour
 
@@ -50,7 +50,7 @@ def créerRestriction(restriction: RestrictionRéponse):
     if any(r.id == restriction.id for r in RESTRICTIONS):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Une restriction avec cette identifiant existe déjà."
+            detail="Une restriction avec cet identifiant existe déjà."
         )
 
     if any(r.nom.lower() == restriction.nom.lower() for r in RESTRICTIONS):
@@ -67,10 +67,11 @@ def créerRestriction(restriction: RestrictionRéponse):
 
     RESTRICTIONS.append(nouvelle_restriction)
 
-    return RESTRICTIONS
+    return nouvelle_restriction
 
-@routeur.put("/{restriction_id}", response_model=RestrictionRéponse, status_code=status.HTTP_200_OK)
+@routeur.put("/{restriction_id}", response_model=RestrictionRéponse)
 def remplacerRestriction(restriction_id: int, restriction: RestrictionRéponse):
+
     if restriction.id != restriction_id:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -78,7 +79,7 @@ def remplacerRestriction(restriction_id: int, restriction: RestrictionRéponse):
         )
 
     for restrictionExistante in RESTRICTIONS:
-        if (restrictionExistante.nom.lower() == restriction.nom.lower()
+        if (restrictionExistante.nom == restriction.nom
             and restrictionExistante.id != restriction_id):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
@@ -88,12 +89,19 @@ def remplacerRestriction(restriction_id: int, restriction: RestrictionRéponse):
     for index, restrictionExistante in enumerate(RESTRICTIONS):
         if restrictionExistante.id == restriction_id:
             RESTRICTIONS[index] = restriction
-
-            return restriction
+            return Response(
+                content=restriction.model_dump_json(),
+                status_code=status.HTTP_200_OK,
+                media_type="application/json"
+            )
 
     RESTRICTIONS.append(restriction)
 
-    return restriction
+    return Response(
+        content=restriction.model_dump_json(),
+        status_code=status.HTTP_201_CREATED,
+        media_type="application/json"
+    )
 
 @routeur.patch("/{restriction_id}", response_model=RestrictionRéponse)
 def modifierRestriction(restriction_id: int, nouvelle_restriction: RestrictionMiseÀJour):

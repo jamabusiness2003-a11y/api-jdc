@@ -1,7 +1,6 @@
 import pytest
 from pytest_bdd import given, then
 
-
 def validerInformationRestriction(restrictionAttendue, restrictionReçue):
     champs = ["id", "nom", "description", "cartes_restriction_disponibles"]
     for champ in champs:

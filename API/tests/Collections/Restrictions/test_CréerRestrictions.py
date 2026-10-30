@@ -19,7 +19,7 @@ def définirNouvelleRestriction():
         id=5,
         nom="UNIQUE",
         description="Un seul exemplaire de cette carte peut être présent " \
-        "sur le terrain à la fois."
+        "sur le terrain à la fois.",
     )
 
 @when("je crée la restriction", target_fixture="réponse")
@@ -32,7 +32,7 @@ def définirNouvelleRestrictionNomExistant():
         id=6,
         nom="RESTRICTION_DE_TYPE",
         description="La carte ne peut être utilisée qu'avec certains " \
-        "types de créatures ou de cartes"
+        "types de créatures ou de cartes",
     )
 
 @given("une restriction avec un identifiant déjà existant", target_fixture="restrictionAttendue")
@@ -41,5 +41,5 @@ def définirNouvelleRestrictionIdExistant():
         id=2,
         nom="LIMITE_PAR_COMBAT",
         description="La carte ne peut être jouée qu'un nombre " \
-        "déterminé de fois pendant un combat."
+        "déterminé de fois pendant un combat.",
     )

@@ -22,17 +22,18 @@ def définirRestrictionExistante():
         "défini par une règle spécifique au deck."
     )
 
-@when("je remplace la restriction", target_fixture="réponse")
-def remplacerRestriction(restrictionAttendue):
-    return client.put(f"/restrictions/{restrictionAttendue.id}", json=restrictionAttendue.model_dump())
+@when(parsers.parse("je remplace la restriction {id:d}"), target_fixture="réponse")
+def remplacerRestriction(restrictionAttendue, id):
+    return client.put(f"/restrictions/{id}", json=restrictionAttendue.model_dump())
 
 @given("une restriction à remplacer avec un nom déjà existant", target_fixture="restrictionAttendue")
 def définirRestrictionNomExistant():
     return RestrictionRéponse(
         id=1,
-        nom="ILLIMITEE",
-        description="La carte peut être utilisée à trois " \
-        "exemplaires maximum dans le deck."
+        nom="LIMITE",
+        description="La carte peut être utilisée à " \
+        "trois exemplaires maximum dans le deck.",
+        cartes_restriction_disponibles=3
     )
 
 @given("une nouvelle restriction avec un identifiant inexistant", target_fixture="restrictionAttendue")
@@ -43,3 +44,8 @@ def définirNouvelleRestriction():
         description="La carte ne peut être jouée que " \
         "si une condition précise est remplie."
     )
+
+@then("la réponse contient les nouvelles informations de la restriction")
+def vérifierNouvelleInformationRestriction(restrictionAttendue, réponse):
+    restrictionReçue = réponse.json()
+    validerInformationRestriction(restrictionAttendue, restrictionReçue)

@@ -16,23 +16,26 @@ scenarios(str(cheminScenarios))
 
 @given("une restriction existante avec l'identifiant 2", target_fixture="restrictionAttendue")
 def documenterRestrictionExistante():
-    return RESTRICTIONS[1]
-
-@given("les informations d'une nouvelle restriction valide", target_fixture="restrictionAttendue")
-def définirNouvelleRestriction():
     return RestrictionRéponse(
         id=2,
-        nom="SEMI_LIMITEE",
-        description=""
+        nom="LIMITE",
+        description="Le joueur ne peut utiliser qu'un seul " \
+        "exemplaire de cette carte dans son deck.",
     )
+    
 
-@when(parsers.parse("je consulte la restriction {id:d}"), target_fixture="réponse")
-def modifierRestriction(restrictionAttendue, id):
-    nouvelle_restriction = RestrictionMiseÀJour(
-        nom=restrictionAttendue.nom,
-        description=restrictionAttendue.description
+@given("les informations d'une nouvelle restriction valide", target_fixture="nouvelleRestriction")
+def définirNouvelleRestriction():
+    return RestrictionMiseÀJour(
+        nom="LIMITE",
+        description="Le joueur ne peut utiliser qu'un seul " \
+        "exemplaire de cette carte dans son deck.",
+        cartes_restriction_disponibles=0
     )
-    return client.patch(f"/restrictions/{id}", json=nouvelle_restriction.model_dump(mode="json"))
+    
+@when(parsers.parse("je modifie la restriction {id:d}"), target_fixture="réponse")
+def modifierRestriction(nouvelleRestriction, id):
+    return client.patch(f"/restrictions/{id}", json=nouvelleRestriction.model_dump(mode="json"))
 
 @given("aucune restriction existante avec l'identifiant 3333")
 def documenterRestrictionInexistante():
