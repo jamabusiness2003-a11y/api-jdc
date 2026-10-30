@@ -11,14 +11,9 @@ def documenterPaquetInexistante():
     pass
 
 def validerInformationPaquet(paquetAttendue, paquetReçue):
-    champs = ["id", "nom", "visibilité", "cartes"]
-    for champ in champs:
-        attendu = getattr(paquetAttendue, champ)
-        reçu = paquetReçue[champ]
-        if isinstance(attendu, float):
-            assert reçu == pytest.approx(attendu)
-        else:
-            assert reçu == attendu
+    attendu = paquetAttendue.model_dump(mode="json")
+    for champ in ["id", "nom", "visibilité", "cartes"]:
+        assert paquetReçue[champ] == attendu[champ]
 
 @then("la réponse contient les informations du paquet")
 def vérifierInformationPaquet(paquetAttendue, réponse):
