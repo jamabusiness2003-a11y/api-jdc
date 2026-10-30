@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import Optional
 from enum import Enum
 #from datetime import date
 
@@ -20,3 +21,9 @@ class UtilisateurModification(BaseModel):
     courriel: str | None = None
     mot_de_passe: str | None = None
     role: Role | None = None
+
+class UtilisateurMiseAJour(BaseModel):
+    nom: Optional[str] = None
+    courriel: Optional[str] = None
+    mot_de_passe: Optional[str] = None
+    role : Optional[Role] = None

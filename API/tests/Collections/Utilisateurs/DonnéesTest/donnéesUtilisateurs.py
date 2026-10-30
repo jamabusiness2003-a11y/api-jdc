@@ -22,7 +22,7 @@ utilisateurs = [
         nom="Bob",
         courriel="bob@example.com",
         mot_de_passe="bob",
-        date_de_creation="2026-10-01",
+        date_de_creation="2026-10-03",
         role=Role.UTILISATEUR
     ),
     UtilisateurBase(
@@ -30,7 +30,7 @@ utilisateurs = [
         nom="Terry",
         courriel="terry@example.com",
         mot_de_passe="terry",
-        date_de_creation="2026-10-01",
+        date_de_creation="2026-10-04",
         role=Role.UTILISATEUR
     ),
 ]
