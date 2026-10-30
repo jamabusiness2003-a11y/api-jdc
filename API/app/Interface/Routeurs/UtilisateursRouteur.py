@@ -51,7 +51,7 @@ def obtenir_utilisateurId(utilisateur_id: int):
     for utilisateur in utilisateurs:
         if utilisateur.id == utilisateur_id:
             return utilisateur
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Utilisateur inexistant")
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="utilisateur inexistant")
 
 #post, créer un utilisateur
 @routeur.post("", response_model=UtilisateurBase, status_code=status.HTTP_201_CREATED)
@@ -85,7 +85,7 @@ def modifier_utilisateur(utilisateur_id: int, nouveau_utilisateur: UtilisateurBa
 
             return nouveau_utilisateur
 
-    raise HTTPException( status_code=status.HTTP_404_NOT_FOUND, detail="Cet utilisateur n'existe pas.")
+    raise HTTPException( status_code=status.HTTP_404_NOT_FOUND, detail="utilisateur inexistant")
 
 
 #patch, modifier partiellement un compte utilisateur/ un champ de l'utilisateur
@@ -102,7 +102,7 @@ def modifier_partiellement_utilisateur(utilisateur_id: int, modifications: Utili
             utilisateurs[index] = utilisateur_modifie
             return utilisateur_modifie
 
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Cet utilisateur n'existe pas.")
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="utilisateur inexistant")
 
 
 #delete, supprimer un utilisateur
@@ -112,6 +112,6 @@ def supprimer_utilisateur_id(utilisateur_id: int):
         if utilisateur.id == utilisateur_id:
             utilisateurs.pop(index)
             return
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Cet utilisateur n'existe pas")
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="utilisateur inexistant")
 
 
