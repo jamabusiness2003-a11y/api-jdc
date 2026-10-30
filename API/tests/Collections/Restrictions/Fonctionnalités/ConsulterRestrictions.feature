@@ -18,7 +18,7 @@ Fonctionnalité: Consultation d'une restriction
         Et le message d'erreur indique "restriction inexistante"
 
     Scénario: Obtenir la liste de toutes les restrictions
-        Étant donné que des restrictions existent dans le système
+        Étant donné des restrictions existent dans le système
         Lorsque je consulte la liste des restrictions
         Alors le code de retour est 200
         Et la réponse contient la liste de toutes les restrictions
