@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./app:/code/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+  tests:
+    build: .
+    working_dir: /code
+    environment:
+      - PYTHONPATH=/code
+    command: python -m pytest -v
+    volumes:
+      - .:/code

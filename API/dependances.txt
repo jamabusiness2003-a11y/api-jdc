@@ -1,0 +1,4 @@
+fastapi[standard]
+uvicorn[standard]
+pytest<9.0.0
+pytest-bdd
