@@ -30,8 +30,6 @@ entity "Cartes" as Cartes {
     puissance : VARCHAR(255) NULL
     mots_clefs : JSON NULL
     texte_effet : VARCHAR(255) NULL
-    joueur_id : INT NOT NULL <<FK>>
-    paquet_id : INT NULL <<FK>>
 }
 
 entity "Paquets" as Paquets {
@@ -39,7 +37,7 @@ entity "Paquets" as Paquets {
     --
     nom : VARCHAR(100) NOT NULL
     visibilité : ENUM('Privée', 'Publique')
-    joueur_id : INT NOT NULL <<FK>>
+    utilisateur_id : INT NOT NULL <<FK>>
 }
 
 entity "Restrictions" as Restrictions {
@@ -50,9 +48,17 @@ entity "Restrictions" as Restrictions {
     carte_id : INT NOT NULL <<FK>>
 }
 
-Utilisateurs ||--o{ Cartes
+entity "Paquets_Cartes" as Paquets_Cartes {
+    * id : INT <<PK>>
+    --
+    paquet_id : INT NOT NULL <<FK>>
+    carte_id : INT NOT NULL <<FK>>
+}
+
+
 Utilisateurs ||--o{ Paquets
-Paquets |o--o{ Cartes
+Paquets |o--o{ Paquets_Cartes
+Cartes |o--o{ Paquets_Cartes
 Cartes ||--o{ Restrictions
 
 @enduml
