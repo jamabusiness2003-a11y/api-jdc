@@ -32,11 +32,11 @@ CREATE TABLE IF NOT EXISTS Paquets (
     id INT AUTO_INCREMENT,
     nom VARCHAR(100) NOT NULL,
     visibilite ENUM('Privée', 'Publique'),
-    joueur_id INT NOT NULL,
+    utilisateur_id INT NOT NULL,
 
     CONSTRAINT pk_paquets PRIMARY KEY (id),
     CONSTRAINT fk_paquets_utilisateurs
-        FOREIGN KEY (joueur_id)
+        FOREIGN KEY (utilisateur_id)
         REFERENCES Utilisateurs(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
@@ -58,19 +58,30 @@ CREATE TABLE IF NOT EXISTS Cartes (
     texte_effet VARCHAR(255) NULL,
     joueur_id INT NOT NULL,
     paquet_id INT NOT NULL,
-
     CONSTRAINT pk_cartes PRIMARY KEY (id),
-    CONSTRAINT fk_cartes_utilisateurs
-        FOREIGN KEY (joueur_id)
-        REFERENCES Utilisateurs(id)
+) ENGINE = InnoDB;
+
+-- -----------------------------------------------------
+-- Table : PaquetsCartes
+-- -----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS PaquetsCartes (
+    id INT AUTO_INCREMENT,
+    carte_id INT NOT NULL,
+    paquet_id INT NOT NULL,
+    
+    CONSTRAINT fk_paquets_cartes_cartes
+        FOREIGN KEY (carte_id)
+        REFERENCES Cartes(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    CONSTRAINT fk_cartes_paquets
+    CONSTRAINT fk_paquets_cartes_paquets
         FOREIGN KEY (paquet_id)
         REFERENCES Paquets(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
 ) ENGINE = InnoDB;
+
 
 -- -----------------------------------------------------
 -- Table : Restrictions
