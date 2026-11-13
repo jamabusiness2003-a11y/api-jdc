@@ -1,0 +1,64 @@
+@startuml
+
+title API JDC - Modèle Relationnel Des Données
+
+hide circle
+skinparam linetype ortho
+skinparam entity {
+    BackgroundColor #EAF2F8
+    BorderColor #2874A6
+}
+
+entity "Utilisateurs" as Utilisateurs {
+    * id : INT <<PK>>
+    --
+    nom : VARCHAR(50)
+    courriel : VARCHAR(100)
+    mot_de_passe : VARCHAR(255)
+    date_de_creation: DATETIME
+    role : ENUM('Utilisateur', 'Administrateur')
+}
+
+entity "Cartes" as Cartes {
+    * id : INT <<PK>>
+    --
+    nom : VARCHAR(100) NOT NULL
+    type : ENUM('Invocation', 'Sort', 'Relique')
+    code_identifiant : VARCHAR(200) NOT NULL
+    rareté : ENUM('C', 'R', 'É', 'L', 'M')
+    coût: INT NOT NULL
+    puissance : VARCHAR(255) NULL
+    mots_clefs : JSON NULL
+    texte_effet : VARCHAR(255) NULL
+}
+
+entity "Paquets" as Paquets {
+    * id : INT <<PK>>
+    --
+    nom : VARCHAR(100) NOT NULL
+    visibilité : ENUM('Privée', 'Publique')
+    utilisateur_id : INT NOT NULL <<FK>>
+}
+
+entity "Restrictions" as Restrictions {
+    * id : INT <<PK>>
+    --
+    nom : VARCHAR(100) NOT NULL
+    description : VARCHAR(255) NOT NULL
+    carte_id : INT NOT NULL <<FK>>
+}
+
+entity "Paquets_Cartes" as Paquets_Cartes {
+    * id : INT <<PK>>
+    --
+    paquet_id : INT NOT NULL <<FK>>
+    carte_id : INT NOT NULL <<FK>>
+}
+
+
+Utilisateurs ||--o{ Paquets
+Paquets |o--o{ Paquets_Cartes
+Cartes |o--o{ Paquets_Cartes
+Cartes ||--o{ Restrictions
+
+@enduml
