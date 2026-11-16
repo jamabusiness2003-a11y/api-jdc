@@ -2,11 +2,11 @@ from dataclasses import dataclass, field
 from math import isfinite
 from app.Métier.Modèle.Carte import Carte
 
-@dataclass
 class Visibilité(str, Enum):
     priv = "Privée"
     pub = "Publique"
 
+@dataclass
 class Paquet:
     id: int
     nom: str
