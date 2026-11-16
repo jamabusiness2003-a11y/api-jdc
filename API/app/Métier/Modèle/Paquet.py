@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from math import isfinite
+from enum import Enum
 from app.Métier.Modèle.Carte import Carte
 
 class Visibilité(str, Enum):
@@ -16,9 +17,9 @@ class Paquet:
     def __post_init__(self) -> None:
         if not isinstance(self.nom, str) or not self.nom.strip():
             raise ValueError("Le nom du paquet ne peut pas être vide.")
-        if not isinstance(self.visibilité, Visibilité) or not self.visibilité.strip():
+        if not isinstance(self.visibilité, Visibilité):
             raise ValueError("La visibilité du paquet ne peut pas être vide.")
-        # faut-il isinstance de carte?
+        # faut-il isinstance de carte? 
 
     """
     à voir plus tard

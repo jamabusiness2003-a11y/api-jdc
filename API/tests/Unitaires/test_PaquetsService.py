@@ -47,7 +47,7 @@ def test_instances_dao_indépendantes():
     assert second.obtenir_toutes_les_paquets() == []
 
 def test_creation_conserve_identifiant_fourni(service: PaquetsService):
-    créée = service.créer_paquet(paquet(1, "paquet choisi"))
+    créée = service.créer_paquet(paquet(2, "paquet choisi"))
     assert créée.id == 7107
     assert service.obtenir_paquet(7107) is créée
 
