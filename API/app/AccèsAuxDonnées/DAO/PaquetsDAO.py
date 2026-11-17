@@ -11,7 +11,7 @@ class PaquetsDAO:
     def obtenir_paquet_par_id(self, paquet_id: int) -> Paquet | None:
         return next((p for p in self.paquets if p.id == paquet_id), None)
 
-    def obtenir_station_par_nom(self, nom: str) -> Paquet | None:
+    def obtenir_paquet_par_nom(self, nom: str) -> Paquet | None:
         return next((p for p in self.paquets if p.nom.casefold() == nom.casefold()), None)
 
     def ajouter_paquet(self, paquet: Paquet) -> Paquet:
