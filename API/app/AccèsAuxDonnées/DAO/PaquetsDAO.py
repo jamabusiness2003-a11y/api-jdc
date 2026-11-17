@@ -18,6 +18,8 @@ class PaquetsDAO:
         self.paquets.append(paquet)
         return paquet
 
+    # ajouter patch(modifier carte(jtai eu je sais que c'est paquet))
+
     def supprimer_paquet(self, paquet_id: int) -> None:
         for index, paquet in enumerate(self.paquets):
             if paquet.id == paquet_id:
