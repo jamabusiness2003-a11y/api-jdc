@@ -1,4 +1,4 @@
-class PaquetInexistanteException(Exception):
+class PaquetInexistantException(Exception):
     pass
 
 class IdentifiantPaquetExistantException(Exception):
