@@ -4,8 +4,8 @@ from pydantic import BaseModel
 from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, CarteMiseAJour,  Type, Rareté, Mot_Clef
 
 class Visibilité(str, Enum):
-    priv = "Privée"
-    pub = "Publique"
+    PRIV = "Privée"
+    PUB = "Publique"
     
 
 class PaquetsRéponse(BaseModel):

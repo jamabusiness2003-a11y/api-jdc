@@ -5,12 +5,12 @@ from app.Métier.Modèle.Carte import Carte
 paquets = [
     Paquet(
         id=1, nom="village de gobelin",
-        visibilité=Visibilité.pub,
+        visibilité=Visibilité.PUB,
         cartes=[Carte(id=1)]
     ),
     Paquet(
         id=2, nom="armée de gobelin",
-        visibilité=Visibilité.pub,
+        visibilité=Visibilité.PUB,
         cartes=[Carte(id=1)]
     )
 ]

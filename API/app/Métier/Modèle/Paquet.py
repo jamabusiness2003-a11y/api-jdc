@@ -4,8 +4,8 @@ from enum import Enum
 from app.Métier.Modèle.Carte import Carte
 
 class Visibilité(str, Enum):
-    priv = "Privée"
-    pub = "Publique"
+    PRIV = "Privée"
+    PUB = "Publique"
 
 @dataclass
 class Paquet:
