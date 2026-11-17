@@ -29,4 +29,4 @@ class CartesDAO:
                 if carte.id == carte_id:
                     self.cartes.pop(index)
                     return
-                return ValueError("Cadte absente du stockage lors de la suppression")
+                return ValueError("Carte absente du stockage lors de la suppression")
