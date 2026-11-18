@@ -21,7 +21,13 @@ class CartesService:
                 raise CarteInexistanteException("Carte inexistante")
             return carte
 
-    # PUT
+    def remplacer_carte(self, carte_id: int, carte: Carte) -> tuple[Carte, bool]:
+            carte = replace(carte, id=carte_id)
+            existante = self.cartes_dao.obtenir_carte(carte_id)
+            if existante is None:
+                return self.cartes_dao.créer_carte(carte), True
+            return self.cartes_dao.remplacer_carte(carte), False
+        
 
     # PATCH
 
