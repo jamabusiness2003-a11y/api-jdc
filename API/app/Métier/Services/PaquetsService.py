@@ -1,7 +1,7 @@
 from dataclasses import replace
 from app.AccèsAuxDonnées.DAO.PaquetsDAO import PaquetsDAO
 from app.Métier.Modèle.Paquet import Paquet
-from app.Métier.Exceptions.PaquetsExceptions import PaquetInexistanteException, IdentifiantPaquetExistantException, NomPaquetExistantException
+from app.Métier.Exceptions.PaquetsExceptions import PaquetInexistantException, IdentifiantPaquetExistantException, NomPaquetExistantException
 
 class PaquetsService:
     def __init__(self, paquets_dao: PaquetsDAO | None = None):
@@ -13,13 +13,13 @@ class PaquetsService:
     def obtenir_paquet(self, paquet_id: int) -> Paquet:
         paquet = self.paquets_dao.obtenir_paquet_par_id(paquet_id)
         if paquet is None:
-            raise PaquetInexistanteException("Paquet inexistant")
+            raise PaquetInexistantException("Paquet inexistant")
         return paquet
 
     def créer_paquet(self, paquet: Paquet) -> Paquet:
         if self.paquets_dao.obtenir_paquet_par_id(paquet.id) is not None:
             raise IdentifiantPaquetExistantException("Un paquet avec cet identifiant existe déja.")
-        if self.paquets_dao.obtenir_station_par_nom(paquet.nom) is not None:
+        if self.paquets_dao.obtenir_paquet_par_nom(paquet.nom) is not None:
             raise NomPaquetExistantException("Un paquet avec ce nom existe déja.")    
         return self.paquets_dao.ajouter_paquet(paquet)
 

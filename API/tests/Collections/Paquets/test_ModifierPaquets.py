@@ -18,7 +18,7 @@ def définirNouvelleCarte():
     return PaquetsRéponse(
         id=1,
         nom="Armée de test de gobelin",
-        visibilité=Visibilité.priv,
+        visibilité=Visibilité.PRIV,
         cartes=[]
     )
 
@@ -40,6 +40,6 @@ def documenterPaquetInexistante():
 def définirNouveauPaquetÀCréer():
     return PaquetMiseAJour(
         nom="Armée de test de gobelin",
-        visibilité=Visibilité.priv,
+        visibilité=Visibilité.PRIV,
         cartes=[]
     )
