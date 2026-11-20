@@ -41,6 +41,10 @@ def test_créer_nom_existant_insensible_casse(service: PaquetsService):
     with pytest.raises(NomPaquetExistantException):
         service.créer_paquet(paquet(2, "ARMÉE DE GOBELIN", Visibilité.PUB))
 
+def test_créer_paquet_valide(service: PaquetsService):
+    service.créer_paquet(paquet(2,"poubelle"))
+    assert service.obtenir_paquet(2).nom == "poubelle"
+
 def test_supprimer_paquet_présent(service: PaquetsService):
     service.retirer_paquet(1)
     with pytest.raises(PaquetInexistantException):
