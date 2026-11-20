@@ -67,7 +67,7 @@ def test_instances_dao_indépendantes():
     premier = CartesDAO()
     second = CartesDAO()
     premier.créer_carte(carte())
-    assert second.obtenir_toutes_les_paquets() == []
+    assert second.obtenir_cartes() == []
 
 def test_creation_conserve_identifiant_fourni(service: CartesService):
     créée = service.créer_carte(Carte(
