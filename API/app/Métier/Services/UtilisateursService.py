@@ -1,36 +1,42 @@
 from dataclasses import replace
-from app.AccèsAuxDonnées.DAO import UtilisateursDAO
+from app.AccèsAuxDonnées.DAO.UtilisateursDAO import UtilisateursDAO
 from app.Métier.Modèle.Utilisateur import Utilisateur
 from app.Métier.Exceptions.UtilisateursExceptions import UtilisateurInexistantException, IdentifiantUtilisateurExistantException, NomUtilisateurExistantException
 
-#get tous les utilisateurs 
-def lister_utilisateurs() -> list[Utilisateur]:
-    return UtilisateursDAO.obtenir_tous_utilisateurs()
+class PaquetsService:
+    def __init__(self, utilisateurs_dao: UtilisateursDAO | None = None):
+        self.utilisateurs_dao = utilisateurs_dao if utilisateurs_dao is not None else UtilisateursDAO()
 
-#get un utilisateur par id
-def obtenir_utilisateur(utilisateur_id: int) -> Utilisateur:
-    utilisateur = UtilisateursDAO.obtenir_utilisateur_par_id(utilisateur_id)
-    if utilisateur is None:
-        raise UtilisateurInexistantException("Utilisateur inexistante")
-    return utilisateur
+    #get tous les utilisateurs
+    def lister_utilisateurs(self) -> list[Utilisateur]:
+        return self.utilisateurs_dao.obtenir_tous_utilisateurs()
 
-#post un utilisateur
-def créer_utilisateur(utilisateur: Utilisateur) -> Utilisateur:
-    if UtilisateursDAO.obtenir_utilisateur_par_id(utilisateur.id) is not None:
-        raise IdentifiantUtilisateurExistantException("Un utilisateur avec cet identifiant existe déjà.")
-    return UtilisateursDAO.créer_utilisateur(utilisateur)
+    #get un utilisateur par id
+    def obtenir_utilisateur(self, utilisateur_id: int) -> Utilisateur:
+        utilisateur = self.utilisateurs_dao.obtenir_utilisateur_par_id(utilisateur_id)
+        if utilisateur is None:
+            raise UtilisateurInexistantException("Utilisateur inexistante")
+        return utilisateur
 
-#put remplacer un utilisateur
-def remplacer_utilisateur(utilisateur_id: int, utilisateur: Utilisateur) -> tuple[Utilisateur, bool]:
-    utilisateur = replace(utilisateur, id=utilisateur_id)
-    existante = UtilisateursDAO.obtenir_utilisateur_par_id(utilisateur_id)
-    if existante is None:
-        return UtilisateursDAO.créer_utilisateur(utilisateur), True
-    return UtilisateursDAO.remplacer_utilisateur(utilisateur), False
+    #post un utilisateur
+    def créer_utilisateur(self, utilisateur: Utilisateur) -> Utilisateur:
+        if self.utilisateurs_dao.obtenir_utilisateur_par_id(utilisateur.id) is not None:
+            raise IdentifiantUtilisateurExistantException("Un utilisateur avec cet identifiant existe déjà.")
+        return self.utilisateurs_dao.créer_utilisateur(utilisateur)
 
-#supprimer un utilisateur
-def retirer_utilisateur(utilisateur_id: int) -> None:
-    obtenir_utilisateur(utilisateur_id)
-    UtilisateursDAO.supprimer_utilisateur(utilisateur_id)
+    #put remplacer un utilisateur
+    def remplacer_utilisateur(self, utilisateur_id: int, utilisateur: Utilisateur) -> tuple[Utilisateur, bool]:
+        utilisateur = replace(utilisateur, id=utilisateur_id)
+        existante = self.utilisateurs_dao.obtenir_utilisateur_par_id(utilisateur_id)
+        if existante is None:
+            return self.utilisateurs_dao.créer_utilisateur(utilisateur), True
+        return self.utilisateurs_dao.remplacer_utilisateur(utilisateur), False
+
+    #patch modifier un utilisateur
+
+    #supprimer un utilisateur
+    def retirer_utilisateur(self, utilisateur_id: int) -> None:
+        self.obtenir_utilisateur(utilisateur_id)
+        self.utilisateurs_dao.supprimer_utilisateur(utilisateur_id)
 
 
