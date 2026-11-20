@@ -7,15 +7,14 @@ class UtilisateurDTO(BaseModel):
     courriel: str = Field(min_length=1)
     mot_de_passe: str = Field(min_length=1)
     date_de_creation: str = Field(min_length=1) #à vérifier
-    role: Role = Field(ge=[]) #à vérifier
+    role: Role #à vérifier
 
     @field_validator("nom")
     @classmethod
     def valider_nom(cls, valeur: str) -> str:
         if not valeur.strip():
-            raise ValueError("Le nom ne peut pas être vide ou composé uniquemenet d'escape.")
+            raise ValueError("Le nom ne peut pas être vide ou composé uniquement d'espaces.")
         return valeur
 
-    #faire pour aussi id,, courriel, mot de passe, date de création, role aussi?
     
 
