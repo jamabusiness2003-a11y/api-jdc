@@ -18,7 +18,7 @@ def définirNouveauPaquet():
     return PaquetsRéponse(
         id=9001,
         nom="Armée de test de gobelin",
-        visibilité=Visibilité.priv,
+        visibilité=Visibilité.PRIV,
         cartes=[]
     )
 

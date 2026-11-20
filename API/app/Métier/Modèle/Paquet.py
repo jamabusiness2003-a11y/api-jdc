@@ -19,7 +19,8 @@ class Paquet:
             raise ValueError("Le nom du paquet ne peut pas être vide.")
         if not isinstance(self.visibilité, Visibilité):
             raise ValueError("La visibilité du paquet ne peut pas être vide.")
-        # faut-il isinstance de carte? 
+        if len(self.cartes) == 0:
+            raise ValueError("Le nombre de carte ne peut pas être égal à zéro.")
 
     """
     à voir plus tard

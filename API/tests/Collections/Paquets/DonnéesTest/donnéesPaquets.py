@@ -5,7 +5,7 @@ paquets = [
     PaquetsRéponse(
         id=1,
         nom="Armée de gobelin",
-        visibilité=Visibilité.priv,
+        visibilité=Visibilité.PRIV,
         cartes=[
             CartesRéponse(
                 id=1,
@@ -23,7 +23,7 @@ paquets = [
     PaquetsRéponse(
         id=2,
         nom="patrimoine de gobelin",
-        visibilité=Visibilité.pub,
+        visibilité=Visibilité.PUB,
         cartes=[
             CartesRéponse(
                 id=1,
