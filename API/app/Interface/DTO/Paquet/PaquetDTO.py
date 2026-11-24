@@ -3,10 +3,11 @@ from app.Métier.Modèle.Paquet import Paquet, Visibilité
 from app.Métier.Modèle.Carte import Carte
 
 class PaquetDTO(BaseModel):
+    #ge signifie “greater than or equal to”
     id: int = Field(ge=0)
     nom: str = Field(min_length=1)
-    visibilité: Visibilité = Field(ge=Visibilité)
-    carte: Carte = Field(ge=[])
+    visibilité: Visibilité 
+    cartes: list[Carte] = Field(min_length=1)
 
     @field_validator("nom")
     @classmethod
@@ -14,3 +15,6 @@ class PaquetDTO(BaseModel):
         if not valeur.strip():
             raise ValueError("Le nom ne peut pas être vide ou composé uniquement d'escape.")
         return valeur
+    def valider_carte(self):
+        if not self.cartes:
+            raise ValueError("Un paquet doit contenir au moins une carte.")

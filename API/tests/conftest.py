@@ -25,4 +25,5 @@ def réinitialiser_cartes():
 def réinitialiser_utilisateurs():
     UtilisateursDonnées.Utilisateur[:] = deepcopy(_UTILISATEUR_INITIALES)
 
-
+# entre en conflit avec les tests donc peut être mis entièrement en commentaire
+# s'il faut tester le docker

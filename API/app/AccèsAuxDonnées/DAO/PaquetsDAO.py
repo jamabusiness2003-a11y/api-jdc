@@ -4,7 +4,7 @@ from app.Métier.Modèle.Paquet import Paquet
 class PaquetsDAO:
     def __init__(self, paquets: list[Paquet] | None = None):
         self.paquets = paquets if paquets is not None else []
-
+    # erreur grammaire avec toutes sauf qu'il faut changer les reste donc remis à plus tard
     def obtenir_toutes_les_paquets(self) -> list[Paquet]:
         return self.paquets
 
@@ -25,7 +25,7 @@ class PaquetsDAO:
             if paquet.id == paquet_id:
                 self.paquets.pop(index)
                 return
-            return ValueError("Paquet absent du stockage lors de la suppression")
+        raise ValueError("Paquet absent du stockage lors de la suppression")
 
 
 
