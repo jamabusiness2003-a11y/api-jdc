@@ -14,7 +14,6 @@ class Restriction:
         if not isinstance(self.description, str) or not self.description.strip():
             raise ValueError("La description de la restriction ne peut pas être vide.")
 
-
     @property
     def nb_cartes_disponible(self) -> int:
         return len(self.cartes)
