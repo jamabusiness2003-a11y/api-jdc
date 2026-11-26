@@ -1,5 +1,11 @@
 class RestrictionInexistantException(Exception):
     pass
 
-class IdentifiantRestrictionInvalideException(Exception):
+class NomRestrictionExistantException(Exception):
+    pass
+
+class IdentifiantRestrictionExistantException(Exception):
+    pass
+
+class RestrictionContenantDesCartesException(Exception):
     pass
