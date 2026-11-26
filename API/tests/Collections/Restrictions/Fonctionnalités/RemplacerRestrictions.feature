@@ -22,3 +22,10 @@ Fonctionnalité: Remplacement d'une restriction
         Lorsque je remplace la restriction 999
         Alors le code de retour est 201
         Et la réponse contient les nouvelles informations de la restriction
+
+    Scénario: Refuser le remplacement lorsque l'identifiant ne correspand pas à celui du chemin
+        Étant donné une restriction avec l'identifiant 1 existe
+        Lorsque je remplace la restriction 2
+        Et j'utilise l'identifiant 1 dans le chemin de la requête
+        Alors le code de retour est 400
+        Et le message d'erreur indique "L'identifiant de la restriction ne correspond pas à celui du chemin."

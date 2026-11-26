@@ -5,9 +5,9 @@ class RestrictionRéponse(BaseModel):
     id: int
     nom: str
     description: str
-    cartes_restriction_disponibles: int = 0
+    nb_cartes_disponible: int = 0
 
 class RestrictionMiseÀJour(BaseModel):
     nom: Optional[str] = None
     description: Optional[str] = None
-    cartes_restriction_disponibles: Optional[int] = None
+    nb_cartes_disponible: Optional[int] = None
