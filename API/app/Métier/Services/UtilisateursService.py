@@ -3,7 +3,7 @@ from app.AccèsAuxDonnées.DAO.UtilisateursDAO import UtilisateursDAO
 from app.Métier.Modèle.Utilisateur import Utilisateur
 from app.Métier.Exceptions.UtilisateursExceptions import UtilisateurInexistantException, IdentifiantUtilisateurExistantException, NomUtilisateurExistantException
 
-class PaquetsService:
+class UtilisateursService:
     def __init__(self, utilisateurs_dao: UtilisateursDAO | None = None):
         self.utilisateurs_dao = utilisateurs_dao if utilisateurs_dao is not None else UtilisateursDAO()
 
