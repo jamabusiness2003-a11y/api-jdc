@@ -3,7 +3,7 @@ from typing import Optional
 from dataclasses import replace, fields
 
 class RestrictionsDAO:
-    def __init__(self, restrictions: list[Restriction] | None = None):
+    def __init__(self, restrictions: Optional[list[Restriction]] = None):
         self.restrictions = restrictions if restrictions is not None else []
 
     def obtenir_restrictions(self) -> list[Restriction]:
@@ -35,18 +35,8 @@ class RestrictionsDAO:
     def modifier_restriction(self, restriction: Restriction) -> Restriction: 
         for index, existante in enumerate(self.restrictions):
             if existante.id == restriction.id:
-                modifications = {
-                    attribut.name: getattr(restriction, attribut.name)
-                    for attribut in fields(Restriction)
-                    if getattr(restriction, attribut.name) is not None
-                    and attribut.name != "id"
-                }
-                restriction_modifiée =  replace(
-                    existante,
-                    **modifications
-                )
-                self.restrictions[index] = restriction_modifiée
-                return restriction_modifiée
+                self.restrictions[index] = restriction
+                return restriction
         raise ValueError("Restriction absente du stockage lors de la modification")
 
     def supprimer_restriction(self, restriction_id: int) -> None:
