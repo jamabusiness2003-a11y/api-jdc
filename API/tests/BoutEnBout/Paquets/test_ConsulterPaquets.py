@@ -4,7 +4,7 @@ from pytest_bdd import scenarios, given, when
 from tests.Étapes.ÉtapesCommunesPaquets import *
 from tests.Étapes.ÉtapesCommunesCollections import *
 from app.main import app
-from tests.Collections.Paquets.DonnéesTest.donnéesPaquets import paquets
+from tests.BoutEnBout.Paquets.DonnéesTest.donnéesPaquets import paquets
 
 
 client = TestClient(app)

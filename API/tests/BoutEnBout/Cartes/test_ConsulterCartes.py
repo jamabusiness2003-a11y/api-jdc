@@ -6,7 +6,7 @@ from tests.Étapes.ÉtapesCommunesCollections import *
 from app.main import app
 
 
-from tests.Collections.Cartes.DonnéesTest.donnéesCartes import cartes
+from tests.BoutEnBout.Cartes.DonnéesTest.donnéesCartes import cartes
 
 
 client = TestClient(app)

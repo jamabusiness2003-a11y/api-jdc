@@ -6,7 +6,7 @@ from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Raret
 from tests.Étapes.ÉtapesCommunesCollections import *
 from app.main import app
 from app.Interface.ModèlesRéponses.PaquetsRéponse import PaquetsRéponse, Visibilité, PaquetMiseAJour
-from tests.Collections.Paquets.DonnéesTest.donnéesPaquets import paquets
+from tests.BoutEnBout.Paquets.DonnéesTest.donnéesPaquets import paquets
 from tests.Étapes.ÉtapesCommunesPaquets import *  
 
 client = TestClient(app)

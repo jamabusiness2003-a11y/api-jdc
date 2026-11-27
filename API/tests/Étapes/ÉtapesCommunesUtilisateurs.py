@@ -2,7 +2,7 @@ from datetime import datetime
 from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase
 import pytest
 from pytest_bdd import given, then, parsers
-from tests.Collections.Utilisateurs.DonnéesTest.donnéesUtilisateurs import utilisateurs
+from tests.BoutEnBout.Utilisateurs.DonnéesTest.donnéesUtilisateurs import utilisateurs
 
 
 @given(parsers.parse("un utilisateur existant avec l'identifiant 1"), target_fixture="utilisateurAttendue")

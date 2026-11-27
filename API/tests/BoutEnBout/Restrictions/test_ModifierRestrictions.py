@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 from pathlib import Path
 from pytest_bdd import scenarios, given, when
 from app.Interface.ModèlesRéponses.RestrictionsRéponse import RestrictionRéponse, RestrictionMiseÀJour
-from tests.Collections.Restrictions.DonnéesTest.donnéesRestrictions import RESTRICTIONS
+from tests.BoutEnBout.Restrictions.DonnéesTest.donnéesRestrictions import RESTRICTIONS
 
 from app.main import app
 
