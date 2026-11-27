@@ -39,6 +39,10 @@ class RestrictionsService:
                 "Une restriction avec ce nom existe déjà."
             )
         existante = self.restrictions_dao.obtenir_restriction_par_id(restriction_id)
+        if existante is not None and existante.nb_cartes_disponible > 0:
+            raise RestrictionContenantDesCartesException(
+                "Impossible de remplacer une restriction contenant des cartes"
+            )
         if existante is None:
             return self.restrictions_dao.ajouter_restriction(restriction), True
         return self.restrictions_dao.remplacer_restriction(restriction), False
