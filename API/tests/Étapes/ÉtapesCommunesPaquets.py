@@ -1,6 +1,6 @@
 import pytest
 from pytest_bdd import given, then, parsers
-from tests.Collections.Paquets.DonnéesTest.donnéesPaquets import paquets
+from tests.BoutEnBout.Paquets.DonnéesTest.donnéesPaquets import paquets
 
 @given(parsers.parse("un paquet existant avec l'identifiant {id:d}"), target_fixture="paquetAttendue")
 def documenterPaquet():
