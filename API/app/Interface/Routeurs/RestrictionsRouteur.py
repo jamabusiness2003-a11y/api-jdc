@@ -73,11 +73,17 @@ def remplacerRestriction(
             restriction_id, 
             convertir_en_modèle(nouvelle_restriction)
         )
-    except (NomRestrictionExistantException, RestrictionContenantDesCartesException) as erreur:
+    except NomRestrictionExistantException as erreur:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=str(erreur)
-        )
+        ) from erreur
+    except RestrictionContenantDesCartesException as erreur:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(erreur)
+        ) from erreur
+    
     réponse = convertir_en_réponse(restriction)
     return JSONResponse(
         content=réponse.model_dump(),

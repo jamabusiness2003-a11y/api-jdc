@@ -1,51 +1,68 @@
-from fastapi.testclient import TestClient
 from pathlib import Path
-from pytest_bdd import scenarios, given, when
-from app.Interface.ModèlesRéponses.RestrictionsRéponse import RestrictionRéponse
-
-from app.main import app
+from tests.BoutEnBout.Restrictions.DonnéesTest.donnéesRestrictions import construire_restriction
+from pytest_bdd import scenarios, given, when, then, parsers
+from copy import deepcopy
 
 from tests.Étapes.ÉtapesCommunesCollections import *
 from tests.Étapes.ÉtapesCommunesRestrictions import *
 
-client = TestClient(app)
 cheminScenarios = Path(__file__).parent / "Fonctionnalités" / "RemplacerRestrictions.feature"
 
 scenarios(str(cheminScenarios))
 
-@given("une restriction existante à remplacer", target_fixture="restrictionAttendue")
-def définirRestrictionExistante():
-    return RestrictionRéponse(
-        id=4,
-        nom="LIMITE_PAR_DECK",
-        description="Le nombre d'exemplaires autorisés est " \
-        "défini par une règle spécifique au deck."
-    )
+@given(
+        parsers.parse(
+            "de nouvelles informations valides pour remplacer la restriction {id:d}"
+        ), 
+        target_fixture="données_restriction"
+)
+@given(
+    parsers.parse(
+        "de nouvelles informations valides pour créer la restriction {id:d}"
+    ),
+    target_fixture="données_restriction"
+)
+def préparer_nouvelles_informations(id):
+    return {
+        "id": id,
+        "nom": "TEST_DRAGON_ONLY",
+        "description": "Nouvelle description de la restriction."
+    }
+
+@given(parsers.parse('une autre restriction existante avec le nom "{nom}"'))
+def préparer_restriction_avec_nom_existant(dao_test, nom):
+    restriction_existante = construire_restriction(2)
+    restriction_existante.nom = nom
+
+    dao_test.ajouter_restriction(restriction_existante)
+
+@given(parsers.parse('le nouveau nom est "{nom}"'), target_fixture="restriction_avant_put")
+def préparer_nouveau_nom(dao_test, restriction_initiale, données_restriction, nom):
+    restriction_existante = dao_test.obtenir_restriction_par_id(restriction_initiale.id)
+
+    assert restriction_existante is not None
+
+    restriction_avant_put = deepcopy(restriction_existante)
+
+    données_restriction["nom"] = nom
+
+    return restriction_avant_put
 
 @when(parsers.parse("je remplace la restriction {id:d}"), target_fixture="réponse")
-def remplacerRestriction(restrictionAttendue, id):
-    return client.put(f"/restrictions/{id}", json=restrictionAttendue.model_dump())
+def remplacer_restriction(client, données_restriction, id):
+    return client.put(f"/restrictions/{id}", json=données_restriction)
 
-@given("une restriction à remplacer avec un nom déjà existant", target_fixture="restrictionAttendue")
-def définirRestrictionNomExistant():
-    return RestrictionRéponse(
-        id=1,
-        nom="LIMITE",
-        description="La carte peut être utilisée à " \
-        "trois exemplaires maximum dans le deck.",
-        cartes_restriction_disponibles=3
-    )
+@then(parsers.parse("la restriction {id:d} est remplacée dans le DAO"))
+def vérifier_restriction_remplacée(dao_test, id, données_restriction):
+    restriction_stockée = dao_test.obtenir_restriction_par_id(id)
 
-@given("une nouvelle restriction avec un identifiant inexistant", target_fixture="restrictionAttendue")
-def définirNouvelleRestriction():
-    return RestrictionRéponse(
-        id=999,
-        nom="RESTRICTION_DE_CONDITION",
-        description="La carte ne peut être jouée que " \
-        "si une condition précise est remplie."
-    )
+    assert restriction_stockée is not None
+    assert restriction_stockée.id == données_restriction["id"]
+    assert restriction_stockée.nom == données_restriction["nom"]
+    assert restriction_stockée.description == données_restriction["description"]
+    assert restriction_stockée.nb_cartes_disponible == 0
 
 @then("la réponse contient les nouvelles informations de la restriction")
-def vérifierNouvelleInformationRestriction(restrictionAttendue, réponse):
-    restrictionReçue = réponse.json()
-    validerInformationRestriction(restrictionAttendue, restrictionReçue)
+def vérifier_nouvelle_information_restriction(données_restriction, réponse):
+    restriction_reçue = réponse.json()
+    valider_information_restriction(données_restriction, restriction_reçue)

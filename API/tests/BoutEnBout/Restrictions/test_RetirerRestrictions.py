@@ -1,26 +1,22 @@
-from fastapi.testclient import TestClient
 from pathlib import Path
 from pytest_bdd import scenarios, given, when
-from app.Interface.ModèlesRéponses.RestrictionsRéponse import RestrictionRéponse
-
-from app.main import app
 
 from tests.Étapes.ÉtapesCommunesCollections import *
 from tests.Étapes.ÉtapesCommunesRestrictions import *
 
-client = TestClient(app)
 cheminScenarios = Path(__file__).parent / "Fonctionnalités" / "RetirerRestrictions.feature"
-
 scenarios(str(cheminScenarios))
 
-@given("une restriction existante", target_fixture="restrictionId")
-def définirRestrictionExistante():
-    return 4
+@when(parsers.parse("je retire la restriction {id:d}"), target_fixture="réponse")
+def retirer_restriction(client, id):
+    return client.delete(f"/restrictions/{id}")
 
-@when("je retire la restriction", target_fixture="réponse")
-def retirerRestriction(restrictionId):
-    return client.delete(f"/restrictions/{restrictionId}")
+@then(parsers.parse("la restriction {id:d} est supprimée du DAO"))
+def vérifier_restriction_supprimée(dao_test, id):
+    restriction_stockée = dao_test.obtenir_restriction_par_id(id)
 
-@given("une restriction inexistante", target_fixture="restrictionId")
-def définirRestrictionInexistante():
-    return 9999
+    assert restriction_stockée is None
+
+@then("aucune restriction n'est supprimée du DAO")
+def vérifier_aucune_restriction_supprimée(dao_test, restrictions_avant_retrait):
+    assert dao_test.obtenir_restrictions() == restrictions_avant_retrait

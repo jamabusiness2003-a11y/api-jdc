@@ -1,42 +1,34 @@
-from fastapi.testclient import TestClient
 from pathlib import Path
 from pytest_bdd import scenarios, given, when
-from app.Interface.ModèlesRéponses.RestrictionsRéponse import RestrictionRéponse, RestrictionMiseÀJour
-from tests.BoutEnBout.Restrictions.DonnéesTest.donnéesRestrictions import RESTRICTIONS
-
-from app.main import app
+from dataclasses import replace
 
 from tests.Étapes.ÉtapesCommunesCollections import *
 from tests.Étapes.ÉtapesCommunesRestrictions import *
 
-client = TestClient(app)
 cheminScenarios = Path(__file__).parent / "Fonctionnalités" / "ModifierRestrictions.feature"
 
 scenarios(str(cheminScenarios))
 
-@given("une restriction existante avec l'identifiant 2", target_fixture="restrictionAttendue")
-def documenterRestrictionExistante():
-    return RestrictionRéponse(
-        id=2,
-        nom="LIMITE",
-        description="Le joueur ne peut utiliser qu'un seul " \
-        "exemplaire de cette carte dans son deck.",
-    )
-    
+@when(parsers.parse("je modifie partiellement la restriction {id:d}"), target_fixture="réponse")
+def modifier_restriction(client, modifications_restriction, id):
+    return client.patch(f"/restrictions/{id}", json=modifications_restriction)
 
-@given("les informations d'une nouvelle restriction valide", target_fixture="nouvelleRestriction")
-def définirNouvelleRestriction():
-    return RestrictionMiseÀJour(
-        nom="LIMITE",
-        description="Le joueur ne peut utiliser qu'un seul " \
-        "exemplaire de cette carte dans son deck.",
-        cartes_restriction_disponibles=0
+@then("la réponse contient les informations mises à jour de la restriction")
+def vérifier_restriction_modifiée(réponse, restriction_initiale, modifications_restriction):
+    restriction_attendue = replace(
+        restriction_initiale,
+        **modifications_restriction
     )
-    
-@when(parsers.parse("je modifie la restriction {id:d}"), target_fixture="réponse")
-def modifierRestriction(nouvelleRestriction, id):
-    return client.patch(f"/restrictions/{id}", json=nouvelleRestriction.model_dump(mode="json"))
 
-@given("aucune restriction existante avec l'identifiant 3333")
-def documenterRestrictionInexistante():
-    pass
+    restriction_reçue = réponse.json()
+
+    valider_information_restriction(restriction_attendue, restriction_reçue)
+
+@then(parsers.parse("la restriction {id:d} est mise à jour dans le DAO"))
+def vérifier_restriction_mise_a_jour(dao_test, id, modifications_restriction):
+    restriction_stockée = dao_test.obtenir_restriction_par_id(id)
+
+    assert restriction_stockée is not None
+
+    for champ, valeur in modifications_restriction.items():
+        assert getattr(restriction_stockée, champ) == valeur

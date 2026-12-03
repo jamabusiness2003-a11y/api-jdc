@@ -2,23 +2,26 @@
 
 Fonctionnalité: Création d'une restriction
     En tant que gestionnaire du système
-    J'ai besoin de créer une nouvelle restriction
-    Afin de l'ajouter dans une carte
+    Je veux créer une nouvelle restriction
+    Afin de la rendre disponible dans le système
 
-    Scénario: Ajouter une nouvelle restriction valide
-        Étant donné une nouvelle restriction valide à créer
+    Scénario: Créer une restriction avec des informations valides
+        Étant donné une nouvelle restriction avec l'identifiant 1
         Lorsque je crée la restriction
         Alors le code de retour est 201
-        Et la réponse contient les informations de la restriction
+        Et la réponse contient les nouvelles informations de la restriction
+        Et la restriction 1 est ajoutée au DAO
 
-    Scénario: Tenter d'ajouter une restriction avec un nom déjà existant
-        Étant donné une restriction avec un nom déjà existant
+    Scénario: Refuser la création d'une restriction avec un nom déjà utilisé
+        Étant donné une nouvelle restriction avec l'identifiant 1
+        Et que le nom est déjà utilisé
         Lorsque je crée la restriction
         Alors le code de retour est 409
         Et le message d'erreur indique "une restriction avec ce nom existe déjà"
 
-    Scénario: Tenter d'ajouter une restriction avec un identifiant déjà existant
-        Étant donné une restriction avec un identifiant déjà existant
+    Scénario: Refuser la création d'une restriction avec un identifiant déjà utilisé
+        Étant donné une nouvelle restriction avec l'identifiant 1
+        Et que l'identifiant est déjà utilisé
         Lorsque je crée la restriction
         Alors le code de retour est 409
         Et le message d'erreur indique "une restriction avec cet identifiant existe déjà"

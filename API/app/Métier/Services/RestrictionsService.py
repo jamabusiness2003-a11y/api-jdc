@@ -25,7 +25,7 @@ class RestrictionsService:
     def créer_restriction(self, restriction: Restriction) -> Restriction:
         if self.restrictions_dao.obtenir_restriction_par_id(restriction.id) is not None:
             raise IdentifiantRestrictionExistantException(
-                "Une restriction avec cet identifiant existe déjà."
+                "Une restriction avec cet identifiant existe déjà"
             ) 
         if self.restrictions_dao.obtenir_restriction_par_nom(restriction.nom) is not None:
             raise NomRestrictionExistantException("Une restriction avec ce nom existe déjà")
@@ -36,7 +36,7 @@ class RestrictionsService:
         homonyme = self.restrictions_dao.obtenir_restriction_par_nom(restriction.nom)
         if homonyme is not None and homonyme.id != restriction_id:
             raise NomRestrictionExistantException(
-                "Une restriction avec ce nom existe déjà."
+                "Une restriction avec ce nom existe déjà"
             )
         existante = self.restrictions_dao.obtenir_restriction_par_id(restriction_id)
         if existante is not None and existante.nb_cartes_disponible > 0:
@@ -61,7 +61,7 @@ class RestrictionsService:
 
     def retirer_restriction(self, restriction_id: int) -> None:
         restriction = self.obtenir_restriction(restriction_id)
-        if restriction.nb_cartes_disponible > 0:
+        if restriction is not None and restriction.nb_cartes_disponible > 0:
             raise RestrictionContenantDesCartesException(
                 "Impossible de supprimer une restriction contenant des cartes"
             )
