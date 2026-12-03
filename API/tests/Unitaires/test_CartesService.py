@@ -49,7 +49,18 @@ def test_créer_carte_valide(service: CartesService):
     ))
     assert service.obtenir_carte(2).nom == "Loup Gris"
 
-# PUT
+def test_remplacer_carte_existante(service: CartesService):
+    service.remplacer_carte(1, Carte(
+        1,
+        nom="Gobelin Remplacé",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-001",
+        rareté=Rareté.COMMUNE,
+        coût=2,
+        puissance="250",
+        mots_clefs=[],
+        texte_effet=""))
+    assert service.obtenir_carte(1).nom == "Gobelin Remplacé"
 
 # PATCH
 
