@@ -44,6 +44,20 @@ def test_remplacer_restriction_absente():
         dao.remplacer_restriction(restriction(999))
     assert dao.obtenir_restrictions() == [existante]
 
+def test_modifier_restriction_présente():
+    autre = restriction(2, "UNIQUE")
+    dao = RestrictionsDAO([restriction(), autre])
+    modifier = restriction(1, "LIMITE")
+    assert dao.modifier_restriction(modifier) is modifier
+    assert dao.obtenir_restrictions() == [modifier, autre]
+
+def test_modifier_restriction_absente():
+    existante = restriction()
+    dao = RestrictionsDAO([existante])
+    with pytest.raises(ValueError):
+        dao.modifier_restriction(restriction(999))
+    assert dao.obtenir_restrictions() == [existante]
+
 def test_supprimer_présente():
     autre = restriction(2, "TEST_2")
     dao = RestrictionsDAO([restriction(), autre])
