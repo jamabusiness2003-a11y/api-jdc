@@ -17,7 +17,7 @@ class RestrictionsDAO:
 
     def obtenir_restriction_par_nom(self, nom: str) -> Optional[Restriction]:
         return next(
-            (r for r in self.restrictions if r.nom == nom),
+            (r for r in self.restrictions if r.nom.casefold() == nom.casefold()),
             None
         )
 
