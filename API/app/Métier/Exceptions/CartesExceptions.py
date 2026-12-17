@@ -3,3 +3,6 @@ class CarteInexistanteException(Exception):
 
 class IdentifiantCarteExistantException(Exception):
     pass
+
+class DroitsInsuffisantsException(Exception):
+    pass
