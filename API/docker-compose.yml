@@ -27,8 +27,8 @@ services:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-}
     volumes:
       - donnees_bd:/var/lib/mysql
-      - ./app/BaseDeDonnées/Scripts/generation_jdc.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
-      - ./app/BaseDeDonnées/Scripts/population_jdc.lmd.sql:/docker-entrypoint-initdb.d/02-données.sql:ro
+      - ./BaseDeDonnées/Scripts/generation_jdc.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
+      - ./BaseDeDonnées/Scripts/population_jdc.lmd.sql:/docker-entrypoint-initdb.d/02-données.sql:ro
     healthcheck:
       test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
       interval: 5s
@@ -62,7 +62,7 @@ services:
     tmpfs:
       - /var/lib/mysql
     volumes:
-      - ./app/BaseDeDonnées/Scripts/generation_jdc.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
+      - ./BaseDeDonnées/Scripts/generation_jdc.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
     healthcheck:
       test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
       interval: 5s
