@@ -62,7 +62,7 @@ services:
     tmpfs:
       - /var/lib/mysql
     volumes:
-      - ./BD/vélopartage.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
+      - ./app/BaseDeDonnées/Scripts/generation_jdc.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
     healthcheck:
       test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
       interval: 5s
