@@ -1,16 +1,73 @@
 services:
   api:
-    build: .
-    ports:
-      - "8080:8080"
-    volumes:
-      - ./app:/code/app
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
-  tests:
-    build: .
-    working_dir: /code
+    build:
+      context: .
+      target: api
+    image: apijdc:latest
+    ports: ["8080:8080"]
     environment:
-      - PYTHONPATH=/code
-    command: python -m pytest -v
+      JWT_ISSUER: ${JWT_ISSUER:-http://localhost:8081/auth/}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-velos_api}
+      JWT_JWKS_URL: ${JWT_JWKS_URL:-http://auth-api:8080/auth/.well-known/jwks.json}
+      JWT_ROLES_CLAIM: ${JWT_ROLES_CLAIM:-velos_api/roles}
+      DB_HOST: ${DB_HOST:-bd}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-apijdc}
+      DB_USER: ${DB_USER:-api}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+    depends_on:
+      bd:
+        condition: service_healthy
+  bd:
+    image: mariadb:11.4.14
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-apijdc}
+      MARIADB_USER: ${DB_USER:-api}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-}
     volumes:
-      - .:/code
+      - donnees_bd:/var/lib/mysql
+      - ./BD/vélopartage.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
+      - ./BD/vélopartage.lmd.sql:/docker-entrypoint-initdb.d/02-données.sql:ro
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  tests:
+    profiles: [tests]
+    build:
+      context: .
+      target: tests
+    image: apijdc-tests:latest
+    volumes:
+      - cache_pytest:/code/.pytest_cache
+    environment:
+      DB_HOST: bd-tests
+      DB_PORT: "3306"
+      DB_NAME: apijdc_tests
+      DB_USER: api_tests
+      DB_PASSWORD: local-tests
+    depends_on:
+      bd-tests:
+        condition: service_healthy
+  bd-tests:
+    profiles: [tests]
+    image: mariadb:11.4.14
+    environment:
+      MARIADB_DATABASE: apijdc_tests
+      MARIADB_USER: api_tests
+      MARIADB_PASSWORD: local-tests
+      MARIADB_ROOT_PASSWORD: local-root-tests
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      - ./BD/vélopartage.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  donnees_bd:
+  cache_pytest:
