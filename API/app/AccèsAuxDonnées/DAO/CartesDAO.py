@@ -1,29 +1,37 @@
 import mariadb
 from contextlib import closing
-from app.AccèsAuxDonnées.DonnéesMémoire import CartesDonnées
 from app.Métier.Modèle.Carte import Carte
 from app.Métier.Exceptions.CartesExceptions import CarteInexistanteException, IdentifiantCarteExistantException
 
 class CartesDAO:
-    def __init__(self, cartes: list[Carte] | None = None):
-            self.cartes = cartes if cartes is not None else []
+    def _lire(self, filtre='', paramètres=()):
+        with self.connexion() as connexion, closing(connexion.cursor()) as curseur:
+            curseur.execute('SELECT c.id,c.nom,c.code_identifiant,c.rareté,c.coût,c.puissance,c.mots_clefs,c.texte_effet '
+                      'FROM Cartes c '
+                      + filtre + ' ORDER BY c.id', paramètres)
+            cartes = {}
+            for id, nom, code_identifiant, rareté, coût, puissance, mots_clefs, texte_effet in curseur.fetchall():
+                if id not in cartes:
+                    cartes[id] = Carte(id, nom, code_identifiant, rareté, coût, puissance, mots_clefs, texte_effet)
+            return list(cartes.values())
 
-    def obtenir_cartes(self) -> list[Carte]:
-            return self.cartes
 
-    def créer_carte(self, carte: Carte) -> Carte:
-            self.cartes.append(carte)
-            return carte
+    def obtenir_cartes(self):
+        return self._lire()
 
-    def obtenir_carte_par_id(self, carte_id: int) -> Carte | None:
-            return next((c for c in self.cartes if c.id == carte_id), None)
+    def créer_carte(self, carte):
+        with self.transaction() as connexion, closing(connexion.cursor()) as curseur:
+            self._écrire_carte(curseur, 'INSERT INTO Cartes (id,nom,code_identifiant,rareté,coût,puissance,mots_clefs,texte_effet) VALUES (?,?,?,?,?,?,?,?)',
+                                 (carte.id,carte.nom,carte.code_identifiant,carte.rareté,carte.coût,carte.puissance,carte.mots_clefs,carte.texte_effet))
+        return carte
 
-    def remplacer_carte(self, carte: Carte) -> Carte:
-        for index, courante in enumerate(self.cartes):
-            if courante.id == carte.id:
-                self.cartes[index] = carte
-                return carte
-        raise ValueError("Carte absente du stockage lors du remplacement")
+
+    def obtenir_carte_par_id(self, carte_id: int):
+            return next(iter(self._lire('WHERE c.id=?', (carte_id,))), None)
+
+    def remplacer_carte(self, carte):
+        return self._mettre_à_jour_carte(carte)
+
 
     def modifier_carte(self, carte):
         return self._mettre_à_jour_carte(carte)
@@ -49,9 +57,8 @@ class CartesDAO:
 
 
 
-    def supprimer_carte(self, carte_id: int) -> None:
-            for index, carte in enumerate(self.cartes):
-                if carte.id == carte_id:
-                    self.cartes.pop(index)
-                    return
-                return ValueError("Carte absente du stockage lors de la suppression")
+    def supprimer_carte(self, carte_id: int):
+        with self.transaction() as connexion, closing(connexion.cursor()) as curseur:
+            curseur.execute('DELETE FROM Cartes WHERE id=?', (carte_id,))
+            if curseur.rowcount == 0:
+                raise ValueError('Carte absente du stockage lors de la suppression')
