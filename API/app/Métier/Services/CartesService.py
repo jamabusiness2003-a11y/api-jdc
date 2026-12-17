@@ -3,10 +3,12 @@ from app.AccèsAuxDonnées.DAO.CartesDAO import CartesDAO
 from app.Métier.Modèle.Carte import Carte, Rareté, Mot_Clef
 from app.Métier.Exceptions.CartesExceptions import CarteInexistanteException, IdentifiantCarteExistantException, DroitsInsuffisantsException
 from app.Métier.Modèle.Utilisateur import Utilisateur
+from app.Métier.Contrats import CartesDAOContrat
 
 class CartesService:
-    def __init__(self, cartes_dao: CartesDAO | None = None):
-            self.cartes_dao = cartes_dao if cartes_dao is not None else CartesDAO()
+    def __init__(self, carte_dao: CartesDAOContrat):
+        self.cartes_dao = carte_dao
+
 
     def _vérifier_droits(self, utilisateur: Utilisateur,
                          rôles_autorisés: tuple[str, ...],

@@ -19,7 +19,7 @@ def carte():
 
 @pytest.fixture
 def service():
-    return CartesService(CartesDAO([carte()]))
+    return CartesService(CartesDAO())
 
 def test_consulter_carte_existante(service: CartesService):
     assert service.obtenir_carte(1).nom == "Gobelin Fantassin"
