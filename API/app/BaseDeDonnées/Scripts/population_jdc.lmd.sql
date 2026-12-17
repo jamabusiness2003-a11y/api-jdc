@@ -24,7 +24,7 @@ VALUES
 -- -----------------------------------------------------
 
 INSERT INTO Paquets
-    (nom, visibilite, joueur_id)
+    (nom, visibilite, utilisateur_id)
 VALUES
     ('Mon paquet de feu', 'Publique', 1),
     ('Mon paquet secret', 'Privée', 1),

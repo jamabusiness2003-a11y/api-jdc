@@ -27,8 +27,8 @@ services:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-}
     volumes:
       - donnees_bd:/var/lib/mysql
-      - ./BD/vélopartage.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
-      - ./BD/vélopartage.lmd.sql:/docker-entrypoint-initdb.d/02-données.sql:ro
+      - ./app/BaseDeDonnées/Scripts/generation_jdc.ldd.sql:/docker-entrypoint-initdb.d/01-structure.sql:ro
+      - ./app/BaseDeDonnées/Scripts/population_jdc.lmd.sql:/docker-entrypoint-initdb.d/02-données.sql:ro
     healthcheck:
       test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
       interval: 5s

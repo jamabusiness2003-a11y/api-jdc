@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS Cartes (
     texte_effet VARCHAR(255) NULL,
     joueur_id INT NOT NULL,
     paquet_id INT NOT NULL,
-    CONSTRAINT pk_cartes PRIMARY KEY (id),
+    CONSTRAINT pk_cartes PRIMARY KEY (id)
 ) ENGINE = InnoDB;
 
 -- -----------------------------------------------------
@@ -69,7 +69,8 @@ CREATE TABLE IF NOT EXISTS PaquetsCartes (
     id INT AUTO_INCREMENT,
     carte_id INT NOT NULL,
     paquet_id INT NOT NULL,
-    
+
+    CONSTRAINT pk_paquets_cartes PRIMARY KEY (id),
     CONSTRAINT fk_paquets_cartes_cartes
         FOREIGN KEY (carte_id)
         REFERENCES Cartes(id)
