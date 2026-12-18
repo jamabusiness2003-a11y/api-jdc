@@ -2,7 +2,7 @@ from dataclasses import replace
 from app.AccèsAuxDonnées.DAO.CartesDAO import CartesDAO
 from app.Métier.Modèle.Carte import Carte, Rareté, Mot_Clef
 from app.Métier.Exceptions.CartesExceptions import CarteInexistanteException, IdentifiantCarteExistantException, DroitsInsuffisantsException
-from app.Métier.Modèle.Utilisateur import Utilisateur
+from app.Métier.Modèle.Utilisateur import Role, Utilisateur
 from app.Métier.Contrats import CartesDAOContrat
 
 class CartesService:
@@ -11,11 +11,11 @@ class CartesService:
 
 
     def _vérifier_droits(self, utilisateur: Utilisateur,
-                         rôles_autorisés: tuple[str, ...],
+                         rôles_autorisés: tuple[Role, ...],
                          action: str) -> None:
-        if not any(rôle in utilisateur.role for rôle in rôles_autorisés):
+        if utilisateur.role not in rôles_autorisés:
             raise DroitsInsuffisantsException(
-                f"Droits insuffisants pour {action} une station"
+                f"Droits insuffisants pour {action} une carte"
             )
 
 
@@ -33,9 +33,10 @@ class CartesService:
                 raise CarteInexistanteException("Carte inexistante")
             return carte
 
-    def remplacer_carte(self, carte_id: int, carte: Carte) -> tuple[Carte, bool]:
+    def remplacer_carte(self, carte_id: int, carte: Carte, utilisateur: Utilisateur) -> tuple[Carte, bool]:
+            self._vérifier_droits(utilisateur, (Role.ADMINISTRATEUR,), "remplacer")
             carte = replace(carte, id=carte_id)
-            existante = self.obtenir_carte(carte_id)
+            existante = self.cartes_dao.obtenir_carte_par_id(carte_id)
             if existante is None:
                 return self.cartes_dao.créer_carte(carte), True
             return self.cartes_dao.remplacer_carte(carte), False
@@ -48,7 +49,7 @@ class CartesService:
                          puissance: str | None = None,
                          mots_clefs: list[Mot_Clef] | None = None,
                          texte_effet: str | None = None) -> Carte:
-        self._vérifier_droits(utilisateur, ("Administrateur"), "modifier")
+        self._vérifier_droits(utilisateur, (Role.ADMINISTRATEUR,), "modifier")
         carte = self.obtenir_carte(carte_id)
 
         modifiée = replace(
@@ -64,6 +65,7 @@ class CartesService:
         return self.cartes_dao.modifier_carte(modifiée)
 
 
-    def retirer_carte(self, carte_id: int) -> None:
+    def retirer_carte(self, carte_id: int, utilisateur: Utilisateur) -> None:
+            self._vérifier_droits(utilisateur, (Role.ADMINISTRATEUR,), "supprimer")
             self.obtenir_carte(carte_id)
             self.cartes_dao.supprimer_carte(carte_id)

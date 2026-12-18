@@ -1,3 +1,3 @@
-from app.Interface.DTO.CarteDTO import CarteDTO
+from app.Interface.DTO.Carte.CarteDTO import CarteDTO
 class CarteEntrée(CarteDTO):
     pass

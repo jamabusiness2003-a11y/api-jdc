@@ -1,11 +1,42 @@
-from fastapi import APIRouter, HTTPException, status, Response
-from fastapi.responses import JSONResponse
-from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Type, Rareté, Mot_Clef, CarteMiseAJour
+from fastapi import APIRouter, HTTPException, Response, status
+from app.Interface.DTO.Carte.CarteEntrée import CarteEntrée
+from app.Interface.DTO.Carte.CarteModification import CarteModification
+from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse
+from app.Métier.Modèle.Carte import Carte, Mot_Clef, Rareté, Type
 
 routeur = APIRouter(prefix="/cartes", tags=["cartes"])
 
-cartes = [
-    CartesRéponse(
+
+def convertir_en_modèle(dto: CarteEntrée) -> Carte:
+    return Carte(
+        id=dto.id,
+        nom=dto.nom,
+        type=dto.type,
+        code_identifiant=dto.code_identifiant,
+        rareté=dto.rareté,
+        coût=dto.coût,
+        puissance=dto.puissance,
+        mots_clefs=list(dto.mots_clefs),
+        texte_effet=dto.texte_effet,
+    )
+
+
+def convertir_en_réponse(carte: Carte) -> CartesRéponse:
+    return CartesRéponse(
+        id=carte.id,
+        nom=carte.nom,
+        type=carte.type,
+        code_identifiant=carte.code_identifiant,
+        rareté=carte.rareté,
+        coût=carte.coût,
+        puissance=carte.puissance,
+        mots_clefs=list(carte.mots_clefs),
+        texte_effet=carte.texte_effet,
+    )
+
+
+cartes: list[Carte] = [
+    Carte(
         id=1,
         nom="Gobelin Fantassin",
         type=Type.INVOCATION,
@@ -14,9 +45,9 @@ cartes = [
         coût=2,
         puissance="200",
         mots_clefs=[Mot_Clef.L_CAMOUFLÉE],
-        texte_effet=""
+        texte_effet="",
     ),
-    CartesRéponse(
+    Carte(
         id=2,
         nom="Loup Gris",
         type=Type.INVOCATION,
@@ -25,9 +56,9 @@ cartes = [
         coût=2,
         puissance="250",
         mots_clefs=[],
-        texte_effet=""
+        texte_effet="",
     ),
-    CartesRéponse(
+    Carte(
         id=3,
         nom="Écu de Bois",
         type=Type.RELIQUE,
@@ -36,9 +67,9 @@ cartes = [
         coût=1,
         puissance="",
         mots_clefs=[],
-        texte_effet="Lorsqu'une de vos Invocations serait détruite en combat, en détruisant cette carte, votre Invocation ne l'est pas."
+        texte_effet="Lorsqu'une de vos Invocations serait détruite en combat, en détruisant cette carte, votre Invocation ne l'est pas.",
     ),
-    CartesRéponse(
+    Carte(
         id=4,
         nom="Boule de Feu",
         type=Type.SORT,
@@ -47,9 +78,9 @@ cartes = [
         coût=3,
         puissance="",
         mots_clefs=[],
-        texte_effet="Détruisez une Invocation ayant une puissance de 500 ou moins."
+        texte_effet="Détruisez une Invocation ayant une puissance de 500 ou moins.",
     ),
-    CartesRéponse(
+    Carte(
         id=5,
         nom="Foudre Écarlate",
         type=Type.SORT,
@@ -58,9 +89,9 @@ cartes = [
         coût=5,
         puissance="",
         mots_clefs=[],
-        texte_effet="Détruisez toutes les Invocations ayant une puissance de 300 ou moins d'un adversaire ciblé."
+        texte_effet="Détruisez toutes les Invocations ayant une puissance de 300 ou moins d'un adversaire ciblé.",
     ),
-    CartesRéponse(
+    Carte(
         id=6,
         nom="Gobelin Sorcier",
         type=Type.INVOCATION,
@@ -69,9 +100,9 @@ cartes = [
         coût=5,
         puissance="100",
         mots_clefs=[Mot_Clef.L_CAMOUFLÉE],
-        texte_effet="Lorsque cette carte est en jeu, le coût de vos Sorts est réduit de 1 pour chaque Invocation dont le nom contient <Gobelin> autre que <Gobelin Sorcier> en jeu sur votre Terrain."
+        texte_effet="Lorsque cette carte est en jeu, le coût de vos Sorts est réduit de 1 pour chaque Invocation dont le nom contient <Gobelin> autre que <Gobelin Sorcier> en jeu sur votre Terrain.",
     ),
-    CartesRéponse(
+    Carte(
         id=7,
         nom="Gobelin Pilleur",
         type=Type.INVOCATION,
@@ -80,9 +111,9 @@ cartes = [
         coût=3,
         puissance="300",
         mots_clefs=[Mot_Clef.L_TRANCHANTE],
-        texte_effet="Lorsque cette carte inflige des dégâts à un adversaire, celui-ci doit défausser une carte. S'il l'a fait, piochez une carte."
+        texte_effet="Lorsque cette carte inflige des dégâts à un adversaire, celui-ci doit défausser une carte. S'il l'a fait, piochez une carte.",
     ),
-    CartesRéponse(
+    Carte(
         id=8,
         nom="Roi Gobelin",
         type=Type.INVOCATION,
@@ -91,9 +122,9 @@ cartes = [
         coût=6,
         puissance="300",
         mots_clefs=[Mot_Clef.L_RÉSISTANTE],
-        texte_effet="Toutes vos Invocations dont le nom contient <Gobelin> gagnent +300 de puissance."
+        texte_effet="Toutes vos Invocations dont le nom contient <Gobelin> gagnent +300 de puissance.",
     ),
-    CartesRéponse(
+    Carte(
         id=9,
         nom="Gobelin de Front",
         type=Type.INVOCATION,
@@ -102,9 +133,9 @@ cartes = [
         coût=1,
         puissance="100",
         mots_clefs=[],
-        texte_effet=""
+        texte_effet="",
     ),
-    CartesRéponse(
+    Carte(
         id=10,
         nom="Fétiche Gobelin",
         type=Type.RELIQUE,
@@ -113,9 +144,9 @@ cartes = [
         coût=1,
         puissance="",
         mots_clefs=[],
-        texte_effet="Toutes vos Invocations dont le nom contient <Gobelin> gagnent +50 de puissance."
+        texte_effet="Toutes vos Invocations dont le nom contient <Gobelin> gagnent +50 de puissance.",
     ),
-    CartesRéponse(
+    Carte(
         id=11,
         nom="Épée Tranchante",
         type=Type.RELIQUE,
@@ -124,9 +155,9 @@ cartes = [
         coût=1,
         puissance="",
         mots_clefs=[Mot_Clef.L_TRANCHANTE],
-        texte_effet="Lorsqu'une de vos Invocations déclare une attaque, en détruisant cette carte, cette Invocation gagne +100 de puissance et l'effet [Tranchante] pour la durée de l'attaque."
+        texte_effet="Lorsqu'une de vos Invocations déclare une attaque, en détruisant cette carte, cette Invocation gagne +100 de puissance et l'effet [Tranchante] pour la durée de l'attaque.",
     ),
-    CartesRéponse(
+    Carte(
         id=12,
         nom="Gobelin Enragé",
         type=Type.INVOCATION,
@@ -135,9 +166,9 @@ cartes = [
         coût=3,
         puissance="300",
         mots_clefs=[Mot_Clef.L_RÉSISTANTE, Mot_Clef.L_TRANCHANTE],
-        texte_effet=""
+        texte_effet="",
     ),
-    CartesRéponse(
+    Carte(
         id=13,
         nom="Mercenaire du Royaume",
         type=Type.INVOCATION,
@@ -146,9 +177,9 @@ cartes = [
         coût=3,
         puissance="350",
         mots_clefs=[],
-        texte_effet=""
+        texte_effet="",
     ),
-    CartesRéponse(
+    Carte(
         id=14,
         nom="Paysan du Royaume",
         type=Type.INVOCATION,
@@ -157,9 +188,9 @@ cartes = [
         coût=2,
         puissance="200",
         mots_clefs=[Mot_Clef.L_RÉSISTANTE],
-        texte_effet=""
+        texte_effet="",
     ),
-    CartesRéponse(
+    Carte(
         id=15,
         nom="Prêtre du Royaume",
         type=Type.INVOCATION,
@@ -168,9 +199,9 @@ cartes = [
         coût=3,
         puissance="200",
         mots_clefs=[],
-        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +150 de puissance."
+        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +150 de puissance.",
     ),
-    CartesRéponse(
+    Carte(
         id=16,
         nom="Chevalier du Royaume",
         type=Type.INVOCATION,
@@ -179,9 +210,9 @@ cartes = [
         coût=6,
         puissance="800",
         mots_clefs=[Mot_Clef.L_RÉSISTANTE, Mot_Clef.L_TRANCHANTE],
-        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +50 de puissance."
+        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +50 de puissance.",
     ),
-    CartesRéponse(
+    Carte(
         id=17,
         nom="Monarque du Royaume",
         type=Type.INVOCATION,
@@ -190,54 +221,76 @@ cartes = [
         coût=8,
         puissance="250",
         mots_clefs=[Mot_Clef.L_CAMOUFLÉE, Mot_Clef.L_RÉSISTANTE],
-        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +300 de puissance. Lorsque cette carte est en jeu, le coût de vos Invocations dont le nom contient <Royaume> est réduit de 1."
-    )
+        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +300 de puissance. Lorsque cette carte est en jeu, le coût de vos Invocations dont le nom contient <Royaume> est réduit de 1.",
+    ),
 ]
+
 
 @routeur.get("/", response_model=list[CartesRéponse])
 def obtenirCartes():
-    return cartes
+    return [convertir_en_réponse(carte) for carte in cartes]
+
 
 @routeur.post("/", response_model=CartesRéponse, status_code=status.HTTP_201_CREATED)
-def créerCarte(nouvelle_carte: CartesRéponse):
+def créerCarte(nouvelle_carte: CarteEntrée):
     if any(c.id == nouvelle_carte.id for c in cartes):
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="une carte avec cet identifiant existe déjà.")
-    cartes.append(nouvelle_carte)
-    return nouvelle_carte
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="une carte avec cet identifiant existe déjà.",
+        )
+    carte_modèle = convertir_en_modèle(nouvelle_carte)
+    cartes.append(carte_modèle)
+    return convertir_en_réponse(carte_modèle)
 
 
 @routeur.get("/{carte_id}", response_model=CartesRéponse)
 def obtenirCarteParID(carte_id: int):
     for carte in cartes:
         if carte.id == carte_id:
-            return carte
+            return convertir_en_réponse(carte)
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="carte inexistante")
+
 
 @routeur.put("/{carte_id}", response_model=CartesRéponse)
-def remplacerCarte(carte_id: int, nouvelle_carte: CartesRéponse, response: Response):
+def remplacerCarte(carte_id: int, nouvelle_carte: CarteEntrée, response: Response):
     nouvelle_carte.id = carte_id
+    carte_modèle = convertir_en_modèle(nouvelle_carte)
 
     for index, carte in enumerate(cartes):
         if carte.id == carte_id:
-            cartes[index] = nouvelle_carte
+            cartes[index] = carte_modèle
             response.status_code = status.HTTP_200_OK
-            return nouvelle_carte
-    
-    cartes.append(nouvelle_carte)
-    response.status_code = status.HTTP_201_CREATED 
-    return nouvelle_carte
+            return convertir_en_réponse(carte_modèle)
+
+    cartes.append(carte_modèle)
+    response.status_code = status.HTTP_201_CREATED
+    return convertir_en_réponse(carte_modèle)
+
 
 @routeur.patch("/{carte_id}", response_model=CartesRéponse)
-def modifierCarte(carte_id: int, nouvelle_carte: CarteMiseAJour):
+def modifierCarte(carte_id: int, modifications: CarteModification):
+    mise_a_jour = modifications.model_dump(exclude_unset=True)
+
     for index, carte in enumerate(cartes):
         if carte.id == carte_id:
-            mise_a_jour = nouvelle_carte.model_dump(exclude_unset=True)
-            carte_actuelle =  carte.model_dump()
-            carte_actuelle.update(mise_a_jour)
-            carte_mise_a_jour = CartesRéponse(**carte_actuelle)
-            cartes[index]=carte_mise_a_jour
-            return carte_mise_a_jour
+            données = {
+                "id": carte.id,
+                "nom": carte.nom,
+                "type": carte.type,
+                "code_identifiant": carte.code_identifiant,
+                "rareté": carte.rareté,
+                "coût": carte.coût,
+                "puissance": carte.puissance,
+                "mots_clefs": list(carte.mots_clefs),
+                "texte_effet": carte.texte_effet,
+            }
+            données.update(mise_a_jour)
+            carte_mise_a_jour = Carte(**données)
+            cartes[index] = carte_mise_a_jour
+            return convertir_en_réponse(carte_mise_a_jour)
+
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="carte inexistante")
+
 
 @routeur.delete("/{carte_id}", status_code=status.HTTP_204_NO_CONTENT)
 def supprimerCarte(carte_id: int):
