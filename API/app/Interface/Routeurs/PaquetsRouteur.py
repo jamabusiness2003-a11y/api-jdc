@@ -4,8 +4,41 @@ from fastapi.responses import JSONResponse
 from app.Interface.ModèlesRéponses.PaquetsRéponse import PaquetsRéponse, Visibilité, PaquetMiseAJour 
 from app.Interface.Routeurs.CartesRouteur import cartes
 from app.Interface.ModèlesRéponses.CartesRéponse import CartesRéponse, Type, Rareté, Mot_Clef, CarteMiseAJour
+from app.Interface.DTO.Paquet.PaquetEntrée import PaquetEntrée
+from app.Métier.Modèle.Paquet import Paquet, Visibilité
+from app.Métier.Modèle.Carte import Carte
 
 routeur = APIRouter(prefix="/paquets", tags=["paquets"])
+
+
+def convertir_en_modèle(dto: PaquetEntrée) -> Paquet:
+    return Paquet(
+        id=dto.id, 
+        nom=dto.nom, 
+        visibilité=dto.visibilité, 
+        cartes=list(dto.cartes))
+
+def convertir_carte_en_réponse(carte: Carte) -> CartesRéponse:
+    return CartesRéponse(
+        id=carte.id,
+        nom=carte.nom,
+        type=carte.type,
+        code_identifiant=carte.code_identifiant,
+        rareté=carte.rareté,
+        coût=carte.coût,
+        puissance=carte.puissance,
+        mots_clefs=carte.mots_clefs,
+        texte_effet=carte.texte_effet,
+    )
+
+
+def convertir_en_réponse(paquet: Paquet) -> PaquetsRéponse:
+    return PaquetsRéponse(
+        id=paquet.id,
+        nom=paquet.nom,
+        visibilité=paquet.visibilité, 
+        cartes=[convertir_carte_en_réponse(c) for c in paquet.cartes],
+    )
 
 paquets = [
     PaquetsRéponse(

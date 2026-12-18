@@ -1,5 +1,7 @@
 from app.AccèsAuxDonnées.DonnéesMémoire import PaquetsDonnées
-from app.Métier.Modèle.Paquet import Paquet
+from app.Métier.Modèle.Paquet import Paquet, Visibilité
+from app.Métier.Modèle.Carte import Carte
+from app.Métier.Exceptions.PaquetsExceptions import PaquetInexistantException, NomPaquetExistantException, IdentifiantPaquetExistantException
 
 class PaquetsDAO:
     def __init__(self, paquets: list[Paquet] | None = None):
@@ -18,8 +20,13 @@ class PaquetsDAO:
         self.paquets.append(paquet)
         return paquet
 
-    # ajouter patch(modifier carte(jtai eu je sais que c'est paquet))
-
+    def modifier_paquet(self, paquet: Paquet) -> Paquet:
+        for index, existant in enumerate(self.paquets):
+            if existant.id == paquet.id:
+                self.paquets[index] = paquet
+                return paquet
+        raise ValueError("Paquet absent du stockage lors de la modification")
+    
     def supprimer_paquet(self, paquet_id: int) -> None:
         for index, paquet in enumerate(self.paquets):
             if paquet.id == paquet_id:

@@ -15,6 +15,10 @@ class PaquetDTO(BaseModel):
         if not valeur.strip():
             raise ValueError("Le nom ne peut pas être vide ou composé uniquement d'escape.")
         return valeur
-    def valider_carte(self):
-        if not self.cartes:
+    
+    @field_validator("cartes")
+    @classmethod
+    def valider_carte(cls, valeur: list[Carte]) -> list[Carte]:
+        if not valeur:
             raise ValueError("Un paquet doit contenir au moins une carte.")
+        return valeur

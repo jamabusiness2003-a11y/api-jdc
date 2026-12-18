@@ -1,6 +1,7 @@
 from dataclasses import replace
 from app.AccèsAuxDonnées.DAO.PaquetsDAO import PaquetsDAO
-from app.Métier.Modèle.Paquet import Paquet
+from app.Métier.Modèle.Paquet import Paquet, Visibilité
+from app.Métier.Modèle.Carte import Carte
 from app.Métier.Exceptions.PaquetsExceptions import PaquetInexistantException, IdentifiantPaquetExistantException, NomPaquetExistantException
 
 class PaquetsService:
@@ -23,6 +24,28 @@ class PaquetsService:
             raise NomPaquetExistantException("Un paquet avec ce nom existe déja.")    
         return self.paquets_dao.ajouter_paquet(paquet)
 
+    def modifier_paquet(self, paquet_id: int, nom: str | None = None,
+                        visibilité: Visibilité | None = None,
+                        cartes: list[Carte] | None = None) -> Paquet:
+            existant = self.paquets_dao.obtenir_paquet_par_id(paquet_id)
+            if existant is None:
+                raise PaquetInexistantException()
+    
+            # Si même nom avec un autre paquet
+            if nom is not None:
+                autre = self.paquets_dao.obtenir_paquet_par_nom(nom)
+                if autre is not None and autre.id != paquet_id:
+                    raise NomPaquetExistantException()
+    
+            # construit un nouveau paquet
+            modifié = Paquet(
+                id=existant.id,
+                nom=nom if nom is not None else existant.nom,
+                visibilité=visibilité if visibilité is not None else existant.visibilité,
+                cartes=cartes if cartes is not None else existant.cartes,
+            )
+            return self.paquets_dao.modifier_paquet(modifié)
+    
 
     def retirer_paquet(self, paquet_id: int) -> None:
         self.obtenir_paquet(paquet_id) # Déclenche l'exception métier si absente.
