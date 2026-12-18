@@ -43,6 +43,19 @@ CREATE TABLE IF NOT EXISTS Paquets (
 ) ENGINE = InnoDB;
 
 -- -----------------------------------------------------
+-- Table : Restrictions
+-- -----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS Restrictions (
+    id INT AUTO_INCREMENT,
+    nom VARCHAR(100) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+
+    CONSTRAINT pk_restrictions PRIMARY KEY (id),
+    CONSTRAINT uq_restrictions_nom UNIQUE (nom)
+) ENGINE = InnoDB;
+
+-- -----------------------------------------------------
 -- Table : Cartes
 -- -----------------------------------------------------
 
@@ -56,9 +69,14 @@ CREATE TABLE IF NOT EXISTS Cartes (
     puissance VARCHAR(255) NULL,
     mots_cles JSON,
     texte_effet VARCHAR(255) NULL,
-    joueur_id INT NOT NULL,
-    paquet_id INT NOT NULL,
-    CONSTRAINT pk_cartes PRIMARY KEY (id)
+    restriction_id INT NOT NULL,
+
+    CONSTRAINT pk_cartes PRIMARY KEY (id),
+    CONSTRAINT fk_cartes_restrictions
+        FOREIGN KEY (restriction_id)
+        REFERENCES Restrictions(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
 ) ENGINE = InnoDB;
 
 -- -----------------------------------------------------
@@ -71,6 +89,7 @@ CREATE TABLE IF NOT EXISTS PaquetsCartes (
     paquet_id INT NOT NULL,
 
     CONSTRAINT pk_paquets_cartes PRIMARY KEY (id),
+    CONSTRAINT uq_paquets_cartes UNIQUE (carte_id, paquet_id),
     CONSTRAINT fk_paquets_cartes_cartes
         FOREIGN KEY (carte_id)
         REFERENCES Cartes(id)
@@ -79,25 +98,6 @@ CREATE TABLE IF NOT EXISTS PaquetsCartes (
     CONSTRAINT fk_paquets_cartes_paquets
         FOREIGN KEY (paquet_id)
         REFERENCES Paquets(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
-) ENGINE = InnoDB;
-
-
--- -----------------------------------------------------
--- Table : Restrictions
--- -----------------------------------------------------
-
-CREATE TABLE IF NOT EXISTS Restrictions (
-    id INT AUTO_INCREMENT,
-    nom VARCHAR(100) NOT NULL,
-    description VARCHAR(255) NOT NULL,
-    carte_id INT NOT NULL,
-
-    CONSTRAINT pk_restrictions PRIMARY KEY (id),
-    CONSTRAINT fk_restrictions_cartes
-        FOREIGN KEY (carte_id)
-        REFERENCES Cartes(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
 ) ENGINE = InnoDB;

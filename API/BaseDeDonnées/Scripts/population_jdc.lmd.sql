@@ -6,7 +6,9 @@
 USE database_jdc;
 
 -- Les insertions respectent l'ordre des dependances :
--- Utilisateurs -> Paquets -> Cartes -> Restrictions
+-- Utilisateurs -> Paquets
+-- Restrictions -> Cartes
+-- Paquets + Cartes -> PaquetsCartes
 
 -- -----------------------------------------------------
 -- Table : Utilisateurs
@@ -32,12 +34,36 @@ VALUES
     ('Paquet de terre', 'Privée', 3);
 
 -- -----------------------------------------------------
+-- Table : Restrictions
+-- -----------------------------------------------------
+
+INSERT INTO Restrictions
+    (nom, description)
+VALUES
+    (
+        'Interdiction de duplication',
+        'Cette carte ne peut pas etre presente plusieurs fois dans un paquet.'
+    ),
+    (
+        'Limite de trois',
+        'Un maximum de trois exemplaires est autorise.'
+    ),
+    (
+        'Carte legendaire',
+        'Un seul exemplaire de cette carte est autorise.'
+    ),
+    (
+        'Restriction de puissance',
+        'Cette carte ne peut pas etre utilisee dans certains modes de jeu.'
+    );
+
+-- -----------------------------------------------------
 -- Table : Cartes
 -- -----------------------------------------------------
 
 INSERT INTO Cartes
     (nom, type, code_identifiant, rarete, cout,
-     puissance, mots_cles, texte_effet, joueur_id, paquet_id)
+     puissance, mots_cles, texte_effet, restriction_id)
 VALUES
     (
         'Dragon de feu',
@@ -48,7 +74,6 @@ VALUES
         '3000 ATK / 2500 DEF',
         JSON_ARRAY('Vol', 'Feu'),
         'Inflige des degats a un adversaire.',
-        1,
         1
     ),
     (
@@ -60,7 +85,6 @@ VALUES
         NULL,
         JSON_ARRAY('Feu', 'Degats'),
         'Inflige 1000 degats a une cible.',
-        1,
         1
     ),
     (
@@ -72,8 +96,7 @@ VALUES
         '2500 ATK / 2000 DEF',
         JSON_ARRAY('Tenebres', 'Guerrier'),
         'Augmente sa puissance pendant le combat.',
-        1,
-        2
+        4
     ),
     (
         'Mage de glace',
@@ -84,7 +107,6 @@ VALUES
         '1800 ATK / 1500 DEF',
         JSON_ARRAY('Glace', 'Magie'),
         'Peut ralentir un adversaire.',
-        2,
         3
     ),
     (
@@ -96,37 +118,20 @@ VALUES
         NULL,
         JSON_ARRAY('Terre', 'Zone'),
         'Inflige des degats a toutes les unites.',
-        3,
-        4
-    );
-
--- -----------------------------------------------------
--- Table : Restrictions
--- -----------------------------------------------------
-
-INSERT INTO Restrictions
-    (nom, description, carte_id)
-VALUES
-    (
-        'Interdiction de duplication',
-        'Cette carte ne peut pas etre presente plusieurs fois dans un paquet.',
-        1
-    ),
-    (
-        'Limite de trois',
-        'Un maximum de trois exemplaires est autorise.',
         2
-    ),
-    (
-        'Carte legendaire',
-        'Un seul exemplaire de cette carte est autorise.',
-        3
-    ),
-    (
-        'Restriction de puissance',
-        'Cette carte ne peut pas etre utilisee dans certains modes de jeu.',
-        4
     );
+
+-- -----------------------------------------------------
+-- Table : PaquetsCartes
+-- -----------------------------------------------------
+
+INSERT INTO PaquetsCartes (carte_id, paquet_id)
+VALUES
+    (1, 1), -- Dragon de feu dans Mon paquet de feu
+    (2, 1), -- Boule de feu dans Mon paquet de feu
+    (3, 2), -- Chevalier sombre dans Mon paquet secret
+    (4, 3), -- Mage de glace dans Paquet de glace
+    (5, 4); -- Seisme dans Paquet de terre
 
 -- -----------------------------------------------------
 -- Verification rapide des insertions

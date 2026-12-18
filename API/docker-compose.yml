@@ -20,9 +20,11 @@ services:
         condition: service_healthy
   bd:
     image: mariadb:11.4.14
+    ports:
+      - "3306:3306"
     environment:
-      MARIADB_DATABASE: ${DB_NAME:-apijdc}
-      MARIADB_USER: ${DB_USER:-api}
+      MARIADB_DATABASE: ${DB_NAME:-}
+      MARIADB_USER: ${DB_USER:-}
       MARIADB_PASSWORD: ${DB_PASSWORD:-}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-}
     volumes:

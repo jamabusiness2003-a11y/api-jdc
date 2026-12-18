@@ -1,3 +1,4 @@
+from app.configuration import paramètres_bd
 from app.AccèsAuxDonnées.DAO.RestrictionsDAO import RestrictionsDAO
 from app.AccèsAuxDonnées.DonnéesMémoire import RestrictionsDonnées
 from app.Métier.Services.RestrictionsService import RestrictionsService
