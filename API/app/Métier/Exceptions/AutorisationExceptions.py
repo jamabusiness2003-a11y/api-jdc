@@ -1,0 +1,2 @@
+class DroitsInsuffisantsException(Exception):
+    pass

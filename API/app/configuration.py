@@ -8,3 +8,7 @@ def paramètres_bd():
         user=os.environ['DB_USER'],
         password=os.environ['DB_PASSWORD']
     )
+
+def paramètres_jwt():
+    return dict(issuer=os.environ['JWT_ISSUER'], audience=os.environ['JWT_AUDIENCE'],
+                jwks_url=os.environ['JWT_JWKS_URL'], roles_claim=os.environ['JWT_ROLES_CLAIM'])

@@ -1,9 +1,10 @@
 import mariadb
 from contextlib import closing
+from .DAOMariaDB import DAOMariaDB
 from app.Métier.Modèle.Carte import Carte
 from app.Métier.Exceptions.CartesExceptions import CarteInexistanteException, IdentifiantCarteExistantException
 
-class CartesDAO:
+class CartesDAO(DAOMariaDB):
     def _lire(self, filtre='', paramètres=()):
         with self.connexion() as connexion, closing(connexion.cursor()) as curseur:
             curseur.execute('SELECT c.id,c.nom,c.code_identifiant,c.rareté,c.coût,c.puissance,c.mots_clefs,c.texte_effet '
