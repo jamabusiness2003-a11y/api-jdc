@@ -2,7 +2,7 @@ import mariadb
 from contextlib import closing
 from .DAOMariaDB import DAOMariaDB
 from app.Métier.Modèle.Restriction import Restriction
-from app.Métier.Modèle.Carte import Carte
+from app.Métier.Modèle.Carte import Carte, Type, Rareté
 from app.Métier.Exceptions.RestrictionsExceptions import (
     IdentifiantRestrictionExistantException,
     NomRestrictionExistantException
@@ -11,12 +11,20 @@ from app.Métier.Exceptions.RestrictionsExceptions import (
 class RestrictionsDAOMariaDB(DAOMariaDB):
     def _lire(self, filtre='', paramètres=()):
         with self.connexion() as c, closing(c.cursor()) as q:
-            q.execute('SELECT r.id, r.nom, r.description, c.id '
-                      'FROM Restrictions r LEFT JOIN Cartes c ON r.id=c.restriction_id '
-                      + filtre + ' ORDER BY r.id, c.id', paramètres)
+            q.execute(
+                'SELECT r.id, r.nom, r.description, '
+                'c.id, c.nom, c.type, c.code_identifiant, '
+                'c.rarete, c.cout, c.puissance, '
+                'c.mots_cles, c.texte_effet '
+                'FROM Restrictions r '
+                'LEFT JOIN Cartes c ON r.id=c.restriction_id '
+                + filtre +
+                ' ORDER BY r.id, c.id',
+                paramètres
+            )
             restrictions = {}
             for (id, nom, description, 
-                carte_id, carte_nom, type,
+                carte_id, carte_nom, carte_type,
                 code_identifiant, rarete, cout,
                 puissance, mots_cles, texte_effet) in q.fetchall():
                 if id not in restrictions:
@@ -25,13 +33,13 @@ class RestrictionsDAOMariaDB(DAOMariaDB):
                     restrictions[id].cartes.append(Carte(
                         id=carte_id,
                         nom=carte_nom,
-                        type=type,
+                        type=Type(carte_type),
                         code_identifiant=code_identifiant,
-                        rareté=rarete,
-                        coût=cout,
-                        puissance=puissance,
-                        mots_clefs=mots_cles,
-                        texte_effet=texte_effet
+                        rareté=Rareté(rarete),
+                        coût=int(cout),
+                        puissance=puissance or "",
+                        mots_clefs=mots_cles or [],
+                        texte_effet=texte_effet or ""
                     ))
             return list(restrictions.values())
 
@@ -39,10 +47,10 @@ class RestrictionsDAOMariaDB(DAOMariaDB):
         return self._lire()
 
     def obtenir_restriction_par_id(self, restriction_id: int):
-        return next(iter(self._lire('WHERE r.id=?', (restriction_id))), None)
+        return next(iter(self._lire('WHERE r.id=?', (restriction_id,))), None)
 
     def obtenir_restriction_par_nom(self, nom: str):
-        return next(iter(self._lire('WHERE r.nom=?', (nom))), None)
+        return next(iter(self._lire('WHERE r.nom=?', (nom,))), None)
 
     @staticmethod
     def _écrire_restriction(q, sql, paramètres):
@@ -63,8 +71,8 @@ class RestrictionsDAOMariaDB(DAOMariaDB):
 
     def ajouter_restriction(self, restriction: Restriction):
         with self.transaction() as c, closing(c.cursor()) as q:
-            self._écrire_restriction(q, 'INSERT INTO Restrictions (id, nom, description) VALUES (?, ?, ?)',
-                                     (restriction.id, restriction.nom, restriction.description))
+            self._écrire_restriction(q, 'INSERT INTO Restrictions (nom, description) VALUES (?, ?)',
+                                     (restriction.nom, restriction.description))
             for carte in restriction.cartes:
                 q.execute('INSERT INTO Cartes (id, nom, type, code_identifiant, ' \
                 'rarete, cout, puissance, mots_cles, texte_effet, restriction_id) ' \
@@ -89,12 +97,13 @@ class RestrictionsDAOMariaDB(DAOMariaDB):
     def modifier_restriction(self, restriction: Restriction):
         with self.transaction() as c, closing(c.cursor()) as q:
             q.execute('SELECT id FROM Restrictions WHERE id=? FOR UPDATE', (restriction.id,))
-            if q.fetchone is None:
+            if q.fetchone() is None:
                 raise ValueError(
                     "Restriction absente du stockage lors de la modification"
                 )
             self._écrire_restriction(q, 'UPDATE Restrictions SET nom=?, description=? WHERE id=?',
                     (restriction.nom, restriction.description, restriction.id))
+            
         return restriction
             
 
