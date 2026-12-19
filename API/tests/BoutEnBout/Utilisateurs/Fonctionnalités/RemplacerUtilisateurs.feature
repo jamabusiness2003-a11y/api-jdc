@@ -16,4 +16,5 @@ Fonctionnalité: Remplacer les informations d'un utilisateur
     Étant donné aucun utilisateur existant avec l'identifiant 9999
     Et les informations d'un nouveau utilisateur valide à créer
     Lorsque je remplace l'utilisateur 9999
-    Alors le code de retour est 404
+    Alors le code de retour est 201
+    Et la réponse contient les informations de l'utilisateur

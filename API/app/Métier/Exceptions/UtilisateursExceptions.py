@@ -6,3 +6,6 @@ class IdentifiantUtilisateurExistantException(Exception):
 
 class NomUtilisateurExistantException(Exception):
     pass
+
+class droitInsuffisantException(Exception):
+    pass

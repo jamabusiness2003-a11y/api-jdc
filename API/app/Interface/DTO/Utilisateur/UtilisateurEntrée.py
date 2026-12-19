@@ -6,12 +6,13 @@ from app.Métier.Modèle.Utilisateur import Role
 class UtilisateurEntree(UtilisateurDTO):
     pass
 """
-#à vérifier
+
 class UtilisateurEntree(BaseModel):
     nom: str = Field(min_length=1)
     courriel: str = Field(min_length=1)
     mot_de_passe: str = Field(min_length=1)
-    #role: Role
+    date_de_creation: str = Field(min_length=1)
+    role: Role
 
     @field_validator("nom")
     @classmethod

@@ -27,6 +27,7 @@ def modifierUtilisateur(utilisateurAttendue, id):
         nom=utilisateurAttendue.nom,
         courriel=utilisateurAttendue.courriel,
         mot_de_passe=utilisateurAttendue.mot_de_passe,
+        date_de_creation=utilisateurAttendue.date_de_creation,
         role=utilisateurAttendue.role
     )
     return client.patch(f"/utilisateurs/{id}", json=définirNouvelleUtilisateur.model_dump(mode="json"))

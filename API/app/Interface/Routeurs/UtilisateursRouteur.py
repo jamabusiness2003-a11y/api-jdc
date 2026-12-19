@@ -1,9 +1,32 @@
+from app.Interface.DTO.Utilisateur.UtilisateurRéponse import UtilisateurReponse
+from app.Interface.DTO.Utilisateur.UtilisateurEntrée import UtilisateurEntree
+from app.Métier.Modèle.Utilisateur import Utilisateur, Role
 from fastapi import FastAPI, APIRouter, HTTPException, status
-from fastapi.responses import JSONResponse
+#from fastapi.responses import JSONResponse
 from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase, Role, UtilisateurModification
 
 #app = FastAPI()
 routeur = APIRouter(prefix="/utilisateurs", tags=["utilisateurs"])
+
+def convertir_en_modèle(dto: UtilisateurEntree) -> Utilisateur:
+    return Utilisateur(
+        id=dto.id, 
+        nom=dto.nom, 
+        courriel=dto.courriel, 
+        mot_de_passe=dto.mot_de_passe, 
+        date_de_creation=dto.date_de_creation, 
+        role=dto.role,
+    )
+
+def convertir_en_réponse(utilisateur: Utilisateur) -> UtilisateurReponse:
+    return UtilisateurReponse(
+        id=utilisateur.id, 
+        nom=utilisateur.nom, 
+        courriel=utilisateur.courriel, 
+        mot_de_passe=utilisateur.mot_de_passe, 
+        date_de_creation=utilisateur.date_de_creation, 
+        role=utilisateur.role,
+    )
 
 utilisateurs = [
     UtilisateurBase(
