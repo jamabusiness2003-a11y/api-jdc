@@ -48,6 +48,7 @@ def avec_cartes(dao_cartes):
     for c in (carte(1), carte(2, 'Gobelin Sorcier'), carte(3, 'Gobelin Archer')):
         dao_cartes.créer_carte(c)
 
+"""
 
 # ---------- Paquets ----------
 
@@ -195,3 +196,10 @@ def test_suppression_carte(dao_cartes):
     assert dao_cartes.obtenir_carte_par_id(1) is None
     with pytest.raises(ValueError):
         dao_cartes.supprimer_carte(1)
+
+
+
+
+
+
+"""

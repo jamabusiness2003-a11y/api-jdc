@@ -1,3 +1,4 @@
+name: jdc
 services:
   api:
     build:
