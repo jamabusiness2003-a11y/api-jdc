@@ -1,6 +1,5 @@
 from dataclasses import replace
-from typing import Optional
-from app.AccèsAuxDonnées.DAO.RestrictionsDAO import RestrictionsDAO
+from app.Métier.Contrats.RestrictionsDAOContrat import RestrictionsDAOContrat
 from app.Métier.Modèle.Restriction import Restriction
 from app.Métier.Exceptions.RestrictionsExceptions import (
     RestrictionInexistantException,
@@ -10,8 +9,8 @@ from app.Métier.Exceptions.RestrictionsExceptions import (
 )
 
 class RestrictionsService:
-    def __init__(self, restrictions_dao: Optional[RestrictionsDAO] = None):
-        self.restrictions_dao = restrictions_dao if restrictions_dao is not None else RestrictionsDAO()
+    def __init__(self, restrictions_dao: RestrictionsDAOContrat):
+        self.restrictions_dao = restrictions_dao
 
     def lister_restrictions(self) -> list[Restriction]:
         return self.restrictions_dao.obtenir_restrictions()
@@ -39,7 +38,7 @@ class RestrictionsService:
                 "Une restriction avec ce nom existe déjà"
             )
         existante = self.restrictions_dao.obtenir_restriction_par_id(restriction_id)
-        if existante is not None and existante.nb_cartes_disponible > 0:
+        if existante is not None and existante.cartes:
             raise RestrictionContenantDesCartesException(
                 "Impossible de remplacer une restriction contenant des cartes"
             )
@@ -61,7 +60,7 @@ class RestrictionsService:
 
     def retirer_restriction(self, restriction_id: int) -> None:
         restriction = self.obtenir_restriction(restriction_id)
-        if restriction is not None and restriction.nb_cartes_disponible > 0:
+        if restriction is not None and restriction.cartes:
             raise RestrictionContenantDesCartesException(
                 "Impossible de supprimer une restriction contenant des cartes"
             )

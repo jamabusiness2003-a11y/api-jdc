@@ -1,5 +1,5 @@
-from API.app.Interface.DTO.Utilisateur import UtilisateurEntrée
-from API.app.Métier.Modèle.Utilisateur import Utilisateur
+from app.Interface.DTO.Utilisateur import UtilisateurEntrée
+from app.Métier.Modèle.Utilisateur import Utilisateur
 from app.Interface.DTO.Utilisateur.UtilisateurEntrée import UtilisateurEntree
 from app.Interface.Routeurs.UtilisateursRouteur import Role, convertir_en_modèle, convertir_en_réponse
 
