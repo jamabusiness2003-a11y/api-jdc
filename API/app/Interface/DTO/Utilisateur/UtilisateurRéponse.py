@@ -9,7 +9,7 @@ class UtilisateurReponse(BaseModel):
     id: int
     nom: str
     courriel: str
-    mot_de_passe: str
+    #mot_de_passe: str
     date_de_creation: str
     role: Role
 

@@ -23,7 +23,7 @@ def convertir_en_réponse(utilisateur: Utilisateur) -> UtilisateurReponse:
         id=utilisateur.id, 
         nom=utilisateur.nom, 
         courriel=utilisateur.courriel, 
-        mot_de_passe=utilisateur.mot_de_passe, 
+        #mot_de_passe=utilisateur.mot_de_passe, 
         date_de_creation=utilisateur.date_de_creation, 
         role=utilisateur.role,
     )

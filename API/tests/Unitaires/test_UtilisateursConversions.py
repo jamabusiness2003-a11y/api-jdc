@@ -46,8 +46,9 @@ def test_vers_réponse():
             "id": 2,
             "nom": "Marc-André Gagnon",
             "courriel": "marc-andre.gagnon@example.com",
-            "mot_de_passe": "Admin#Secure42",
+            #"mot_de_passe": "Admin#Secure42",
             "date_de_creation": "2025-02-03",
             "role": Role.ADMINISTRATEUR,
         }
+    assert "mot_de_passe" not in réponse.model_dump()
     

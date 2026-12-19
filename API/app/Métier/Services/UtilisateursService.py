@@ -31,6 +31,8 @@ class UtilisateursService:
     def créer_utilisateur(self, utilisateur: Utilisateur) -> Utilisateur:
         if self.utilisateurs_dao.obtenir_utilisateur_par_id(utilisateur.id) is not None:
             raise IdentifiantUtilisateurExistantException("Un utilisateur avec cet identifiant existe déjà.")
+        if self.utilisateurs_dao.obtenir_utilisateur_par_nom(utilisateur.nom) is not None:
+            raise NomUtilisateurExistantException("Un utilisateur avec ce nom existe déjà.")
         return self.utilisateurs_dao.créer_utilisateur(utilisateur)
 
     #put remplacer un utilisateur

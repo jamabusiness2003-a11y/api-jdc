@@ -8,6 +8,7 @@ class UtilisateurEntree(UtilisateurDTO):
 """
 
 class UtilisateurEntree(BaseModel):
+    id: int
     nom: str = Field(min_length=1)
     courriel: str = Field(min_length=1)
     mot_de_passe: str = Field(min_length=1)

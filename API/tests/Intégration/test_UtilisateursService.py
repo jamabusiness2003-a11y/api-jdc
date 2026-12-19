@@ -34,7 +34,7 @@ def service():
 
 
 def test_consulter_utilisateur_présent(service: UtilisateursService):
-    assert service.obtenir_utilisateur(1).nom == "test"
+    assert service.obtenir_utilisateur(2).nom == "Marc-André Gagnon"
 
 
 
@@ -50,32 +50,32 @@ def test_lister_utilisateurs(service: UtilisateursService):
 
 def test_créer_identifiant_existant(service: UtilisateursService):
     with pytest.raises(IdentifiantUtilisateurExistantException):
-        service.créer_utilisateur(utilisateur(1, "autre"))
+        service.créer_utilisateur(utilisateur(2, "autre", courriel="autre@example.com"))
     assert len(service.lister_utilisateurs()) == 1
 
 
 def test_créer_nom_existant_insensible_casse(service: UtilisateursService):
     with pytest.raises(NomUtilisateurExistantException):
-        service.créer_utilisateur(utilisateur(2, "TEST"))
+        service.créer_utilisateur(utilisateur(3, "MARC-ANDRÉ GAGNON", courriel="autre@example.com"))
     assert len(service.lister_utilisateurs()) == 1
 
 
 def test_créer_utilisateur_valide(service: UtilisateursService):
-    service.créer_utilisateur(utilisateur(2, "toto"))
-    assert service.obtenir_utilisateur(2).nom == "toto"
+    service.créer_utilisateur(utilisateur(3, "toto", courriel="toto@example.com"))
+    assert service.obtenir_utilisateur(3).nom == "toto"
     assert len(service.lister_utilisateurs()) == 2
 
 
 def test_création_conserve_identifiant_fourni(service: UtilisateursService):
-    créé = service.créer_utilisateur(utilisateur(7107, "choisi", Role.ADMINISTRATEUR))
+    créé = service.créer_utilisateur(utilisateur(7107, "choisi", courriel="choisi@example.com", role=Role.ADMINISTRATEUR))
     assert créé.id == 7107 and créé.role == Role.ADMINISTRATEUR
     assert service.obtenir_utilisateur(7107) is créé
 
 
 def test_supprimer_utilisateur_présent(service: UtilisateursService):
-    service.retirer_utilisateur(1)
+    service.retirer_utilisateur(2)
     with pytest.raises(UtilisateurInexistantException):
-        service.obtenir_utilisateur(1)
+        service.obtenir_utilisateur(2)
 
 
 def test_supprimer_utilisateur_absent(service: UtilisateursService):
@@ -88,4 +88,4 @@ def test_instances_dao_indépendantes():
     premier = UtilisateursDAO()
     second = UtilisateursDAO()
     premier.créer_utilisateur(utilisateur())
-    assert second.obtenir_utilisateurs() == []
+    assert second.obtenir_tous_utilisateurs() == []
