@@ -47,6 +47,20 @@ Ces fonctionnalités dans l'application communiquent avec l'API qui fournit une 
 
 ## Licence:
 
-Ce projet est distribué sous licence **[Creative Commons Attribution – Pas d'Utilisation Commerciale – Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)**.
+Ce projet est distribué sous licence **[Creative Commons Attribution – Pas d'Utilisation Commerciale – Partage dans les Mêmes 
+Conditions 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)**.
+
+
+## Déclaration d’utilisation de l’intelligence artificielle générative (IAg)
+
+![Production partagée avec l’IAg](IAg_partagee.png){width=50%}
+
+**Niveau 3 — Production partagée avec l’IAg (Assistance partagée).**
+
+Ce projet et son matériel pédagogique ont été élaborés en collaboration avec ChatGPT (OpenAI, notamment le modèle GPT-6.2), Claude Ai (le modèle 5.5) et Gemini. L’IAg a contribué à la conception, à la production et à la refactorisation du code, à l’élaboration des tests, des diagrammes et des documents pédagogiques. Les orientations pédagogiques, les choix d’architecture, la révision et la validation des propositions relèvent de l’enseignante responsable du projet.
+
+Cette déclaration se réfère au niveau 3 du cadre de l’Université du Québec à Chicoutimi (UQAC), qui décrit une contribution importante de l’IAg à une production élaborée en collaboration avec une personne.
+
+Référence : Services de la bibliothèque – Accompagnement pédagogique et en technologies éducatives (APTE). (2025). [Pictogrammes de déclaration des niveaux d’utilisation de l’intelligence artificielle générative (IAg)](https://www.uqac.ca/ressourcespedago/iag/). Université du Québec à Chicoutimi.
 
 Cette licence permet de partager et d'adapter le contenu du projet, à condition d'en attribuer la provenance, de ne pas l'utiliser à des fins commerciales et de distribuer les œuvres dérivées sous la même licence.
