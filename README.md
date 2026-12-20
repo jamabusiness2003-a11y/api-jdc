@@ -57,7 +57,7 @@ Conditions 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/lice
 
 **Niveau 3 — Production partagée avec l’IAg (Assistance partagée).**
 
-Ce projet et son matériel pédagogique ont été élaborés en collaboration avec ChatGPT (OpenAI, notamment le modèle GPT-6.2), Claude Ai (notamment le modèle 5.5) et Gemini (notamment le modèle 4). L’IAg a contribué à la conception, à la production et à la refactorisation du code, à l’élaboration des tests, des diagrammes et des documents pédagogiques. Les orientations pédagogiques, les choix d’architecture, la révision et la validation des propositions relèvent de l’enseignante responsable du projet.
+Ce projet et son matériel pédagogique ont été élaborés en collaboration avec ChatGPT (OpenAI, notamment le modèle GPT-6.2), Claude Ai (notamment le modèle 5.5) et Gemini (notamment le modèle automatique gratuit). L’IAg a contribué à la conception, à la production et à la refactorisation du code, à l’élaboration des tests, des diagrammes et des documents pédagogiques. Les orientations pédagogiques, les choix d’architecture, la révision et la validation des propositions relèvent de l’enseignante responsable du projet.
 
 Cette déclaration se réfère au niveau 3 du cadre de l’Université du Québec à Chicoutimi (UQAC), qui décrit une contribution importante de l’IAg à une production élaborée en collaboration avec une personne.
 
