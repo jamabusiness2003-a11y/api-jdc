@@ -538,13 +538,10 @@ La matrice complète est conservée dans ```documentation/droits-acces.md```.
 
 # Bilan final
 **Ce que le sprint nous a permis de définir**
--Tristan, à toi de le faire XD
+- Nous avons appris la structure d'une API
+- Nous avons appris comment une API fonctionne
+- Nous avons appris biens des choses sur Python
 
----
-
-# Bilan du sprint 1
-## Ce qui reste à définir ou à valider
--Tristan à toi de répondre aussi XD
 
 ---
 
