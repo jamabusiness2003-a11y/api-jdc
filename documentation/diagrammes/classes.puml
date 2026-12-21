@@ -1,0 +1,49 @@
+@startuml
+' Définition des classes principales
+class Utilisateurs {
+    +id: int
+    +nom: str
+    +courriel: str
+    +mot_de_passe: str
+    +date_de_creation: str
+    +role: Role
+    
+}
+
+class Paquets {
+    +id: int
+    +nom: str
+    +visibilité: Visibilité
+    +cartes: List<Cartes>
+}
+
+class Restrictions {
+    +id: int
+    +nom: str
+    +description: str
+    +cartes_restriction_disponibles: int
+}
+
+class Cartes {
+    +id: int
+    +nom: str
+    +type: type
+    +code_identifiant: str
+    +rareté: rareté
+    +coût: int
+    +puissance: str
+    +mots_clefs: List<Mot_Clef>
+    +texte_effet: str
+    
+}
+
+' Relations d'héritage
+Paquets <|-- Restrictions
+
+' Relation entre Paquets et Cartes
+Paquets "1" o-- "*" Cartes : contient
+
+' Relation entre Utilisateurs et Paquets
+Utilisateurs "1" o-- "*" Paquets : possède
+
+@enduml

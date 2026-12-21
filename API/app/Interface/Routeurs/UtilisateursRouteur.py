@@ -1,9 +1,32 @@
-from fastapi import FastAPI, APIRouter, HTTPException, status
-from fastapi.responses import JSONResponse
+from app.Interface.DTO.Utilisateur.UtilisateurRéponse import UtilisateurReponse
+from app.Interface.DTO.Utilisateur.UtilisateurEntrée import UtilisateurEntree
+from app.Métier.Modèle.Utilisateur import Utilisateur, Role
+from fastapi import FastAPI, APIRouter, HTTPException, status, Response
+#from fastapi.responses import JSONResponse
 from app.Interface.ModèlesRéponses.UtilisateursRéponse import UtilisateurBase, Role, UtilisateurModification
 
 #app = FastAPI()
 routeur = APIRouter(prefix="/utilisateurs", tags=["utilisateurs"])
+
+def convertir_en_modèle(dto: UtilisateurEntree) -> Utilisateur:
+    return Utilisateur(
+        id=dto.id, 
+        nom=dto.nom, 
+        courriel=dto.courriel, 
+        mot_de_passe=dto.mot_de_passe, 
+        date_de_creation=dto.date_de_creation, 
+        role=dto.role,
+    )
+
+def convertir_en_réponse(utilisateur: Utilisateur) -> UtilisateurReponse:
+    return UtilisateurReponse(
+        id=utilisateur.id, 
+        nom=utilisateur.nom, 
+        courriel=utilisateur.courriel, 
+        #mot_de_passe=utilisateur.mot_de_passe, 
+        date_de_creation=utilisateur.date_de_creation, 
+        role=utilisateur.role,
+    )
 
 utilisateurs = [
     UtilisateurBase(
@@ -63,29 +86,29 @@ def creer_utilisateur(utilisateur: UtilisateurBase):
     utilisateurs.append(utilisateur)
     return utilisateur
 
-# put, remplacer un utilisateur
+#put, remplacer un utilisateur
 @routeur.put("/{utilisateur_id}", response_model=UtilisateurBase)
-def modifier_utilisateur(utilisateur_id: int, nouveau_utilisateur: UtilisateurBase):
+def modifier_utilisateur(utilisateur_id: int, nouveau_utilisateur: UtilisateurBase, response: Response):
+    # Le nom ne doit pas appartenir à un autre utilisateur
+    if any(
+        u.nom.lower() == nouveau_utilisateur.nom.lower() and u.id != utilisateur_id
+        for u in utilisateurs
+    ):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT,
+                            detail="un utilisateur avec ce nom existe déjà")
+
+    # L'identifiant de l'URL prévaut
+    nouveau_utilisateur.id = utilisateur_id
+
     for index, utilisateur in enumerate(utilisateurs):
         if utilisateur.id == utilisateur_id:
-
-            # Vérifier si le nom est déjà utilisé
-            if any(
-                u.nom.lower() == nouveau_utilisateur.nom.lower()
-                and u.id != utilisateur_id
-                for u in utilisateurs
-            ):
-                raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Un utilisateur avec un identifiant déjà existant")
-
-            # Conserver l'identifiant de l'URL
-            nouveau_utilisateur.id = utilisateur_id
-
-            # Remplacer l'ancien utilisateur
             utilisateurs[index] = nouveau_utilisateur
-
+            response.status_code = status.HTTP_200_OK
             return nouveau_utilisateur
 
-    raise HTTPException( status_code=status.HTTP_404_NOT_FOUND, detail="utilisateur inexistant")
+    utilisateurs.append(nouveau_utilisateur)
+    response.status_code = status.HTTP_201_CREATED
+    return nouveau_utilisateur
 
 
 #patch, modifier partiellement un compte utilisateur/ un champ de l'utilisateur

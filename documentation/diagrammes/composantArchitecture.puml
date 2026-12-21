@@ -1,0 +1,16 @@
+frame "API JDC" {
+    frame "Couche interface" {
+        frame "ModèlesRéponses" {
+            class CartesRéponse
+            class PaquetsRéponse
+            class RestrictionsRéponse
+            class UtilisateursRéponse
+        }
+        frame "Routeurs" {
+            class CartesRouteur
+            class PaquetsRouteur
+            class RestrictionsRouteur
+            class UtilisateursRouteur
+        }
+    }
+}

@@ -1,6 +1,6 @@
 import pytest
 from pytest_bdd import given, then, parsers
-from tests.Collections.Cartes.DonnéesTest.donnéesCartes import cartes
+from tests.BoutEnBout.Cartes.DonnéesTest.donnéesCartes import cartes
 
 @given(parsers.parse("une carte existante avec l'identifiant 1"), target_fixture="carteAttendue")
 def documenterCarte():

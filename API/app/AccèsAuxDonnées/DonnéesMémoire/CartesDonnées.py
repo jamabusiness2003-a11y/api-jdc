@@ -1,0 +1,191 @@
+from app.Métier.Modèle.Carte import Carte, Rareté, Type, Mot_Clef
+
+cartes = [
+    Carte(
+        id=1,
+        nom="Gobelin Fantassin",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-001",
+        rareté=Rareté.COMMUNE,
+        coût=2,
+        puissance="200",
+        mots_clefs=[Mot_Clef.L_CAMOUFLÉE],
+        texte_effet=""
+    ),
+    Carte(
+        id=2,
+        nom="Loup Gris",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-002",
+        rareté=Rareté.COMMUNE,
+        coût=2,
+        puissance="250",
+        mots_clefs=[],
+        texte_effet=""
+    ),
+    Carte(
+        id=3,
+        nom="Écu de Bois",
+        type=Type.RELIQUE,
+        code_identifiant="PP01-003",
+        rareté=Rareté.COMMUNE,
+        coût=1,
+        puissance="",
+        mots_clefs=[],
+        texte_effet="Lorsqu'une de vos Invocations serait détruite en combat, en détruisant cette carte, votre Invocation ne l'est pas."
+    ),
+    Carte(
+        id=4,
+        nom="Boule de Feu",
+        type=Type.SORT,
+        code_identifiant="PP01-004",
+        rareté=Rareté.RARE,
+        coût=3,
+        puissance="",
+        mots_clefs=[],
+        texte_effet="Détruisez une Invocation ayant une puissance de 500 ou moins."
+    ),
+    Carte(
+        id=5,
+        nom="Foudre Écarlate",
+        type=Type.SORT,
+        code_identifiant="PP01-005",
+        rareté=Rareté.ÉPIQUE,
+        coût=5,
+        puissance="",
+        mots_clefs=[],
+        texte_effet="Détruisez toutes les Invocations ayant une puissance de 300 ou moins d'un adversaire ciblé."
+    ),
+    Carte(
+        id=6,
+        nom="Gobelin Sorcier",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-006",
+        rareté=Rareté.COMMUNE,
+        coût=5,
+        puissance="100",
+        mots_clefs=[Mot_Clef.L_CAMOUFLÉE],
+        texte_effet="Lorsque cette carte est en jeu, le coût de vos Sorts est réduit de 1 pour chaque Invocation dont le nom contient <Gobelin> autre que <Gobelin Sorcier> en jeu sur votre Terrain."
+    ),
+    Carte(
+        id=7,
+        nom="Gobelin Pilleur",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-007",
+        rareté=Rareté.COMMUNE,
+        coût=3,
+        puissance="300",
+        mots_clefs=[Mot_Clef.L_TRANCHANTE],
+        texte_effet="Lorsque cette carte inflige des dégâts à un adversaire, celui-ci doit défausser une carte. S'il l'a fait, piochez une carte."
+    ),
+    Carte(
+        id=8,
+        nom="Roi Gobelin",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-008",
+        rareté=Rareté.ÉPIQUE,
+        coût=6,
+        puissance="300",
+        mots_clefs=[Mot_Clef.L_RÉSISTANTE],
+        texte_effet="Toutes vos Invocations dont le nom contient <Gobelin> gagnent +300 de puissance."
+    ),
+    Carte(
+        id=9,
+        nom="Gobelin de Front",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-009",
+        rareté=Rareté.COMMUNE,
+        coût=1,
+        puissance="100",
+        mots_clefs=[],
+        texte_effet=""
+    ),
+    Carte(
+        id=10,
+        nom="Fétiche Gobelin",
+        type=Type.RELIQUE,
+        code_identifiant="PP01-010",
+        rareté=Rareté.RARE,
+        coût=1,
+        puissance="",
+        mots_clefs=[],
+        texte_effet="Toutes vos Invocations dont le nom contient <Gobelin> gagnent +50 de puissance."
+    ),
+    Carte(
+        id=11,
+        nom="Épée Tranchante",
+        type=Type.RELIQUE,
+        code_identifiant="PP01-011",
+        rareté=Rareté.COMMUNE,
+        coût=1,
+        puissance="",
+        mots_clefs=[Mot_Clef.L_TRANCHANTE],
+        texte_effet="Lorsqu'une de vos Invocations déclare une attaque, en détruisant cette carte, cette Invocation gagne +100 de puissance et l'effet [Tranchante] pour la durée de l'attaque."
+    ),
+    Carte(
+        id=12,
+        nom="Gobelin Enragé",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-012",
+        rareté=Rareté.COMMUNE,
+        coût=3,
+        puissance="300",
+        mots_clefs=[Mot_Clef.L_RÉSISTANTE, Mot_Clef.L_TRANCHANTE],
+        texte_effet=""
+    ),
+    Carte(
+        id=13,
+        nom="Mercenaire du Royaume",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-013",
+        rareté=Rareté.COMMUNE,
+        coût=3,
+        puissance="350",
+        mots_clefs=[],
+        texte_effet=""
+    ),
+    Carte(
+        id=14,
+        nom="Paysan du Royaume",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-014",
+        rareté=Rareté.COMMUNE,
+        coût=2,
+        puissance="200",
+        mots_clefs=[Mot_Clef.L_RÉSISTANTE],
+        texte_effet=""
+    ),
+    Carte(
+        id=15,
+        nom="Prêtre du Royaume",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-015",
+        rareté=Rareté.RARE,
+        coût=3,
+        puissance="200",
+        mots_clefs=[],
+        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +150 de puissance."
+    ),
+    Carte(
+        id=16,
+        nom="Chevalier du Royaume",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-016",
+        rareté=Rareté.ÉPIQUE,
+        coût=6,
+        puissance="800",
+        mots_clefs=[Mot_Clef.L_RÉSISTANTE, Mot_Clef.L_TRANCHANTE],
+        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +50 de puissance."
+    ),
+    Carte(
+        id=17,
+        nom="Monarque du Royaume",
+        type=Type.INVOCATION,
+        code_identifiant="PP01-017",
+        rareté=Rareté.LÉGENDAIRE,
+        coût=8,
+        puissance="250",
+        mots_clefs=[Mot_Clef.L_CAMOUFLÉE, Mot_Clef.L_RÉSISTANTE],
+        texte_effet="Toutes vos Invocations dont le nom contient <Royaume> gagnent +300 de puissance. Lorsque cette carte est en jeu, le coût de vos Invocations dont le nom contient <Royaume> est réduit de 1."
+    )
+]
