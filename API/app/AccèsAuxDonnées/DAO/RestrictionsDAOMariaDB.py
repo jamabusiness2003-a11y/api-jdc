@@ -71,8 +71,8 @@ class RestrictionsDAOMariaDB(DAOMariaDB):
 
     def ajouter_restriction(self, restriction: Restriction):
         with self.transaction() as c, closing(c.cursor()) as q:
-            self._écrire_restriction(q, 'INSERT INTO Restrictions (nom, description) VALUES (?, ?)',
-                                     (restriction.nom, restriction.description))
+            self._écrire_restriction(q, 'INSERT INTO Restrictions (id, nom, description) VALUES (?, ?, ?)',
+                                     (restriction.id, restriction.nom, restriction.description))
             for carte in restriction.cartes:
                 q.execute('INSERT INTO Cartes (id, nom, type, code_identifiant, ' \
                 'rarete, cout, puissance, mots_cles, texte_effet, restriction_id) ' \
