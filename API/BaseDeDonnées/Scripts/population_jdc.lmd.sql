@@ -38,21 +38,25 @@ VALUES
 -- -----------------------------------------------------
 
 INSERT INTO Restrictions
-    (nom, description)
+    (id, nom, description)
 VALUES
     (
+        1,
         'Interdiction de duplication',
         'Cette carte ne peut pas etre presente plusieurs fois dans un paquet.'
     ),
     (
+        2,
         'Limite de trois',
         'Un maximum de trois exemplaires est autorise.'
     ),
     (
+        3,
         'Carte legendaire',
         'Un seul exemplaire de cette carte est autorise.'
     ),
     (
+        4,
         'Restriction de puissance',
         'Cette carte ne peut pas etre utilisee dans certains modes de jeu.'
     );

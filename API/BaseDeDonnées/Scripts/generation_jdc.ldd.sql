@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS Paquets (
 -- -----------------------------------------------------
 
 CREATE TABLE IF NOT EXISTS Restrictions (
-    id INT AUTO_INCREMENT,
+    id INT,
     nom VARCHAR(100) NOT NULL,
     description VARCHAR(255) NOT NULL,
 
